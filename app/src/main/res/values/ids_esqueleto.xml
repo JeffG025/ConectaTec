@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_esqueleto" type="id" />
+    <item name="tag_avatar_fondo" type="id" />
+    <item name="tag_avatar_usuario" type="id" />
+</resources>

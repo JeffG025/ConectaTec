@@ -8,6 +8,9 @@ public class Grupo {
     public final String fechaCreacion;
     public final String codigoUnion;
     public final boolean activo;
+    // Resumen para las tarjetas del Docente: tareas publicadas y entregas por calificar
+    public int totalTareas;
+    public int porCalificar;
 
     public Grupo(int id, String nombre, String materia, int totalAlumnos,
                  String fechaCreacion, String codigoUnion, boolean activo) {

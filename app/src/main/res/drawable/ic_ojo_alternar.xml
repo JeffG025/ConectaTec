@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono final de contraseña: ojo para mostrar y ojo cruzado para ocultar (UX-A2). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_ojo_cerrado" android:state_checked="true" />
+    <item android:drawable="@drawable/ic_ojo" />
+</selector>

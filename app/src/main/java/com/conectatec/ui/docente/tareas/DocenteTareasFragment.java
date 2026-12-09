@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.tareas;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,28 +16,27 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.conectatec.R;
 import com.conectatec.data.model.Grupo;
 import com.conectatec.databinding.FragmentDocenteTareasBinding;
-import com.conectatec.ui.common.EntradaAnimator;
-import com.conectatec.ui.common.ScrollRevealAnimator;
+import com.conectatec.databinding.ItemGrupoBinding;
 import com.conectatec.ui.common.UiState;
-import com.conectatec.ui.docente.tareas.adapter.GrupoTareasDocenteAdapter;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.AdaptadorSimple;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstadoVacio;
+import com.conectatec.ui.common.componentes.Margenes;
+import com.conectatec.ui.docente.TarjetaGrupoDocente;
 
 import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-08 Tareas: primer nivel del recorrido Tareas → Grupo → Bloque → Tarea (UX-A3, UX-B13).
 @AndroidEntryPoint
 public class DocenteTareasFragment extends Fragment {
 
     private FragmentDocenteTareasBinding binding;
-    private GrupoTareasDocenteAdapter adapter;
-    private ScrollRevealAnimator scrollRevealAnimator;
-    private DocenteTareasViewModel viewModel;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteTareasBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -45,53 +45,37 @@ public class DocenteTareasFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        setupRecyclerView();
-        scrollRevealAnimator = new ScrollRevealAnimator(binding.rvTareasGrupos);
-        viewModel = new ViewModelProvider(this).get(DocenteTareasViewModel.class);
-        observeViewModel();
-        viewModel.cargarDatos();
-        EntradaAnimator.animar(
-            binding.tvHeaderTotalGruposTareas,
-            binding.rvTareasGrupos
-        );
-    }
+        Encabezado.principal(binding.encabezado, getString(R.string.nav_tareas), getString(R.string.doc_tareas_subtitulo));
+        Margenes.sobreNavegacion(binding.listaGrupos);
 
-    private void setupRecyclerView() {
-        adapter = new GrupoTareasDocenteAdapter();
-        adapter.setOnClickListener(g -> {
-            Bundle args = new Bundle();
-            args.putInt("grupoId", g.id);
-            Navigation.findNavController(requireView())
-                    .navigate(R.id.action_tareas_to_bloques, args);
-        });
-        binding.rvTareasGrupos.setLayoutManager(new LinearLayoutManager(requireContext()));
-        binding.rvTareasGrupos.setAdapter(adapter);
-    }
+        AdaptadorSimple<Grupo, ItemGrupoBinding> adaptador = new AdaptadorSimple<>(ItemGrupoBinding::inflate,
+                (b, g, pos, total) -> TarjetaGrupoDocente.enlazar(b, g, true, v -> {
+                    Bundle args = new Bundle();
+                    args.putInt("grupoId", g.id);
+                    Navigation.findNavController(v).navigate(R.id.action_tareas_to_bloques, args);
+                }));
+        binding.listaGrupos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.listaGrupos.setAdapter(adaptador);
 
-    private void observeViewModel() {
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            binding.progressBarTareasGrupos.setVisibility(
-                    state instanceof UiState.Loading ? View.VISIBLE : View.GONE);
-            if (state instanceof UiState.Success) {
-                List<Grupo> grupos = ((UiState.Success<List<Grupo>>) state).data;
-                adapter.setLista(grupos);
-                int total = adapter.conteo();
-                binding.tvHeaderTotalGruposTareas.setText(total + " grupos");
-                binding.rvTareasGrupos.setVisibility(total > 0 ? View.VISIBLE : View.GONE);
-                binding.emptyStateTareasGrupos.getRoot()
-                        .setVisibility(total > 0 ? View.GONE : View.VISIBLE);
-                scrollRevealAnimator.triggerInicial();
-            } else if (state instanceof UiState.Error) {
-                Snackbar.make(binding.getRoot(),
-                        ((UiState.Error<?>) state).mensaje, Snackbar.LENGTH_LONG).show();
+        DocenteTareasViewModel viewModel = new ViewModelProvider(this).get(DocenteTareasViewModel.class);
+        viewModel.getState().observe(getViewLifecycleOwner(), estado -> {
+            Esqueleto.segun(binding.listaGrupos, adaptador, estado);
+            if (!(estado instanceof UiState.Success)) return;
+            List<Grupo> grupos = ((UiState.Success<List<Grupo>>) estado).data;
+            adaptador.setDatos(grupos);
+            if (grupos.isEmpty()) {
+                EstadoVacio.mostrar(binding.estadoVacio, R.drawable.ic_empty_grupos,
+                        getString(R.string.vacio_grupos_docente), null, null, null);
+            } else {
+                EstadoVacio.ocultar(binding.estadoVacio);
             }
         });
+        viewModel.cargarDatos();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        scrollRevealAnimator = null;
         binding = null;
     }
 }

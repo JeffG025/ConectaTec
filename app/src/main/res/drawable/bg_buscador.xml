@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buscador de 48 dp con esquinas de 24 dp y relleno de campo (UX-A5). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorSurfaceVariant" />
+    <corners android:radius="@dimen/esquina_buscador" />
+</shape>

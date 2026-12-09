@@ -1,32 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta del tema oscuro según el documento UX (UX-B2, B6–B8, B15). Solo cambia lo que difiere del claro. -->
 <resources>
 
-    <!-- Fondos (oscuro) -->
+    <!-- Fondos y superficies -->
     <color name="colorBackground">#262625</color>
     <color name="colorSurface">#1E1E1E</color>
     <color name="colorSurfaceVariant">#2C2C2C</color>
+    <color name="colorSurfaceElevated">#2C2C2C</color>
 
-    <!-- Texto (oscuro) -->
+    <!-- Texto e íconos -->
     <color name="colorOnSurface">#FFFFFF</color>
     <color name="colorOnSurfaceVariant">#AAAAAA</color>
+    <color name="colorLink">#42A5F5</color>
 
-    <!-- Divisores (oscuro) -->
-    <color name="colorDivider">#2C2C2C</color>
+    <!-- Campos de texto y chips de filtro -->
+    <color name="colorFieldStroke">#8A8A8A</color>
+    <color name="colorFieldFocus">#42A5F5</color>
+    <color name="colorChipOutline">#8A8A8A</color>
+    <color name="colorHandle">#AAAAAA</color>
+
+    <!-- Bordes y divisores -->
+    <color name="colorDivider">#333333</color>
     <color name="colorBorder">#333333</color>
 
-    <!-- Chat (oscuro) -->
-    <color name="colorMensajeEnviado">#2C2C2C</color>
-    <color name="colorMensajeRecibido">#1E1E1E</color>
+    <!-- Mensajes del sistema -->
+    <color name="colorError">#F28B82</color>
+    <color name="colorSuccess">#81C784</color>
+    <color name="colorWarning">#FFB74D</color>
 
-    <!-- Navegación (oscuro) -->
-    <color name="nav_screen_bg">#0A0A0A</color>
+    <!-- Fondos tenues para avisos de error y de espera -->
+    <color name="colorErrorFondo">#3A2424</color>
+    <color name="colorWarningFondo">#3A2E20</color>
+
+    <!-- Insignia con el número de bloque -->
+    <color name="colorInsigniaFondo">#1E3A5F</color>
+
+    <!-- Chips de rol delineados (UX-B6) -->
+    <color name="colorRolAdmin">#CE93D8</color>
+    <color name="colorRolDocente">#90CAF9</color>
+    <color name="colorRolEstudiante">#81C784</color>
+    <color name="colorRolPendiente">#FFB74D</color>
+
+    <!-- Tipos de tarea (UX-B7) -->
+    <color name="colorTipoTarea">#90CAF9</color>
+    <color name="colorTipoTrabajo">#4DB6AC</color>
+    <color name="colorTipoExamen">#F48FB1</color>
+    <color name="colorTipoProyecto">#9FA8DA</color>
+
+    <!-- Rangos de calificación en gráficas (UX-B8) -->
+    <color name="colorCalifBaja">#EF9A9A</color>
+    <color name="colorCalifMedia">#FFB74D</color>
+    <color name="colorCalifBuena">#90CAF9</color>
+    <color name="colorCalifAlta">#81C784</color>
+    <color name="colorDonaVacia">#333333</color>
+
+    <!-- Chat (UX-B8) -->
+    <color name="colorBurbujaRecibida">#2C2C2C</color>
+
+    <!-- Snackbar (UX-B15) -->
+    <color name="colorSnackbarFondo">#E3E8EF</color>
+    <color name="colorSnackbarTexto">#1A1A1A</color>
+    <color name="colorSnackbarAccion">#1565C0</color>
+
+    <!-- Barra de navegación (UX-A1) -->
+    <color name="nav_screen_bg">#262625</color>
     <color name="nav_container_bg">#1A1A1A</color>
-    <color name="nav_item_active_bg">#2A2A2A</color>
-    <color name="nav_item_border_bg">#2F2F2F</color>
+    <color name="nav_container_stroke">#1A1A1A</color>
     <color name="nav_circle_inactive">#2A2A2A</color>
     <color name="nav_circle_active">#1565C0</color>
     <color name="nav_icon_inactive">#B0B0B0</color>
     <color name="nav_icon_active">#FFFFFF</color>
-    <color name="nav_label">#F5F5F5</color>
+    <color name="nav_label">#B0B0B0</color>
+    <color name="nav_label_active">#FFFFFF</color>
+    <color name="nav_item_active_bg">#2A2A2A</color>
+    <color name="nav_item_border_bg">#2F2F2F</color>
+
+    <!-- Heredados: se retiran conforme se rehacen las pantallas que los usan -->
+    <color name="colorMensajeEnviado">#2C2C2C</color>
+    <color name="colorMensajeRecibido">#1E1E1E</color>
 
 </resources>

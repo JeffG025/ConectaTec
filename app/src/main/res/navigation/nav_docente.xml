@@ -10,7 +10,35 @@
     <fragment
         android:id="@+id/docenteDashboardFragment"
         android:name="com.conectatec.ui.docente.dashboard.DocenteDashboardFragment"
-        android:label="@string/title_docente_dashboard" />
+        android:label="@string/title_docente_dashboard" >
+        <action
+            android:id="@+id/action_dashboard_to_crear_tarea"
+            app:destination="@id/docenteCrearTareaFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_dashboard_to_por_calificar"
+            app:destination="@id/docentePorCalificarFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/docentePorCalificarFragment"
+        android:name="com.conectatec.ui.docente.tareas.DocentePorCalificarFragment"
+        android:label="@string/doc_por_calificar_titulo">
+        <action
+            android:id="@+id/action_por_calificar_to_calificar"
+            app:destination="@id/docenteCalificarEntregaFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
 
     <!-- 1 · Grupos -->
     <fragment
@@ -182,6 +210,10 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+        <argument
+            android:name="nombreGrupo"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <!-- ───────────── Sub-destinos: Tareas ───────────── -->
@@ -222,6 +254,10 @@
             android:name="siguienteNumero"
             app:argType="integer"
             android:defaultValue="1" />
+        <argument
+            android:name="nombreGrupo"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <fragment
@@ -250,6 +286,14 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+        <argument
+            android:name="nombreBloque"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="nombreGrupo"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <fragment
@@ -264,6 +308,14 @@
             android:name="bloqueId"
             app:argType="integer"
             android:defaultValue="0" />
+        <argument
+            android:name="nombreBloque"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="nombreGrupo"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <fragment
@@ -281,6 +333,10 @@
             app:exitAnim="@anim/slide_out_left"
             app:popEnterAnim="@anim/slide_in_left"
             app:popExitAnim="@anim/slide_out_right" />
+        <argument
+            android:name="nombreBloque"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <fragment
@@ -295,6 +351,10 @@
             android:name="alumnoId"
             app:argType="integer"
             android:defaultValue="0" />
+        <argument
+            android:name="tituloTarea"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <!-- ───────────── Sub-destinos: Chat ───────────── -->
@@ -307,6 +367,10 @@
             android:name="salaId"
             app:argType="integer"
             android:defaultValue="0" />
+        <argument
+            android:name="nombreSala"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
 </navigation>

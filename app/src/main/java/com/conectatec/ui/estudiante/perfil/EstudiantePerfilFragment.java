@@ -1,6 +1,5 @@
 package com.conectatec.ui.estudiante.perfil;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,15 +8,18 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.Navigation;
 
 import com.conectatec.R;
+import com.conectatec.data.SessionManager;
 import com.conectatec.databinding.FragmentEstudiantePerfilBinding;
-import com.conectatec.ui.auth.LoginActivity;
-import com.conectatec.ui.common.EntradaAnimator;
+import com.conectatec.ui.common.Sesion;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.Margenes;
+import com.conectatec.ui.common.componentes.PerfilComun;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// EST-11 Perfil del Alumno: Notificaciones, Tema, Reducir animaciones y Cerrar sesión (UX-E1).
 @AndroidEntryPoint
 public class EstudiantePerfilFragment extends Fragment {
 
@@ -25,8 +27,7 @@ public class EstudiantePerfilFragment extends Fragment {
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentEstudiantePerfilBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -35,34 +36,15 @@ public class EstudiantePerfilFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        setupListeners();
-        EntradaAnimator.animar(
-                binding.cardHeroPerfilEstudiante,
-                binding.cardInfoAcademicaEstudiante,
-                binding.cardConfigEstudiante,
-                binding.btnCerrarSesionEstudiante
-        );
-    }
+        Encabezado.principal(binding.encabezado, getString(R.string.nav_perfil), null);
+        Margenes.sobreNavegacion(binding.scrollPerfil);
 
-    private void setupListeners() {
-        binding.rowNotificacionesEstudiante.setOnClickListener(v -> { /* placeholder */ });
-
-        binding.rowTemaEstudiante.setOnClickListener(v ->
-                Navigation.findNavController(requireView())
-                        .navigate(R.id.action_estudiante_perfil_to_ajustes));
-
-        binding.rowIdiomaEstudiante.setOnClickListener(v -> { /* placeholder */ });
-
-        binding.btnCerrarSesionEstudiante.setOnClickListener(v -> cerrarSesion());
-    }
-
-    private void cerrarSesion() {
-        // TODO: llamar a SessionService.cerrarSesion()
-        Intent intent = new Intent(requireActivity(), LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        requireActivity().overridePendingTransition(
-                android.R.anim.fade_in, android.R.anim.fade_out);
+        // TODO: llamar a UsuariosService.miPerfil() para el nombre, el correo y la foto
+        SessionManager sesion = Sesion.manager(requireContext());
+        String nombre = sesion.getNombre() == null ? "Ana López Ruiz" : sesion.getNombre();
+        String correo = sesion.getCorreo() == null ? "ana.lopez@tecnm.mx" : sesion.getCorreo();
+        PerfilComun.configurar(this, binding.perfil, nombre, correo, "ESTUDIANTE", () -> androidx.navigation.Navigation.findNavController(view)
+                .navigate(R.id.action_estudiante_perfil_to_ajustes));
     }
 
     @Override

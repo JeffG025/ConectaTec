@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Página del carrusel de gráficas (UX-C6): título, dona de 160 dp con el total al centro y leyenda en dos columnas. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/relleno_tarjeta"
+    android:paddingTop="@dimen/relleno_tarjeta"
+    android:paddingEnd="@dimen/relleno_tarjeta">
+
+    <TextView
+        android:id="@+id/tvTituloGrafica"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
+        tools:text="Usuarios por rol" />
+
+    <FrameLayout
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp">
+
+        <com.github.mikephil.charting.charts.PieChart
+            android:id="@+id/dona"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:textColor="@color/colorOnSurface"
+                android:textSize="@dimen/texto_dona_total"
+                android:textStyle="bold"
+                tools:text="24" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/graf_total"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <GridLayout
+        android:id="@+id/leyenda"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:columnCount="2" />
+
+</LinearLayout>

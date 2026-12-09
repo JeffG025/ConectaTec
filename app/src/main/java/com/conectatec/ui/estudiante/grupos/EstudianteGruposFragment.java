@@ -1,5 +1,6 @@
 package com.conectatec.ui.estudiante.grupos;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,30 +10,33 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.conectatec.R;
+import com.conectatec.data.model.GrupoEstudiante;
 import com.conectatec.databinding.FragmentEstudianteGruposBinding;
+import com.conectatec.databinding.ItemGrupoBinding;
 import com.conectatec.ui.common.UiState;
-import com.conectatec.ui.estudiante.grupos.adapter.GrupoEstudianteAdapter;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.AdaptadorSimple;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstadoVacio;
+import com.conectatec.ui.common.componentes.EstilosChip;
+import com.conectatec.ui.common.componentes.Margenes;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// EST-02 Grupos del Alumno con acceso a Unirme a un grupo (UX-B11, UX-B13, UX-A6).
 @AndroidEntryPoint
 public class EstudianteGruposFragment extends Fragment {
 
     private FragmentEstudianteGruposBinding binding;
-    private EstudianteGruposViewModel viewModel;
-    private GrupoEstudianteAdapter adapter;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentEstudianteGruposBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -41,39 +45,46 @@ public class EstudianteGruposFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        Encabezado.principal(binding.encabezado, getString(R.string.nav_grupos), null);
+        Margenes.sobreNavegacion(binding.listaGrupos);
+        binding.btnUnirme.setOnClickListener(v -> unirme());
 
-        viewModel = new ViewModelProvider(this).get(EstudianteGruposViewModel.class);
+        AdaptadorSimple<GrupoEstudiante, ItemGrupoBinding> adaptador = new AdaptadorSimple<>(ItemGrupoBinding::inflate,
+                (b, g, pos, total) -> {
+                    b.tvNombre.setText(g.nombre);
+                    b.tvMateria.setText(g.materia);
+                    b.tvAlumnos.setText(getString(R.string.adm_alumnos_docente, getResources().getQuantityString(
+                            R.plurals.plural_alumnos, g.totalAlumnos, g.totalAlumnos), "Prof. " + g.docente));
+                    EstilosChip.estado(b.chipEstado, "ACTIVO");
+                    b.tarjetaGrupo.setOnClickListener(v -> {
+                        Bundle args = new Bundle();
+                        args.putInt("grupoId", g.id);
+                        Navigation.findNavController(v).navigate(R.id.action_estudiante_grupos_to_detalle, args);
+                    });
+                });
+        binding.listaGrupos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.listaGrupos.setAdapter(adaptador);
 
-        adapter = new GrupoEstudianteAdapter(new ArrayList<>(), grupo -> {
-            android.os.Bundle args = new android.os.Bundle();
-            args.putInt("grupoId", grupo.id);
-            NavHostFragment.findNavController(this)
-                    .navigate(R.id.action_estudiante_grupos_to_detalle, args);
-        });
-        binding.rvGruposEstudiante.setLayoutManager(new LinearLayoutManager(requireContext()));
-        binding.rvGruposEstudiante.setAdapter(adapter);
-
-        binding.btnUnirseGrupo.setOnClickListener(v ->
-                NavHostFragment.findNavController(this)
-                        .navigate(R.id.action_estudiante_grupos_to_unirse));
-
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            if (state instanceof UiState.Success) {
-                java.util.List<com.conectatec.data.model.GrupoEstudiante> data =
-                        ((UiState.Success<java.util.List<com.conectatec.data.model.GrupoEstudiante>>) state).data;
-                adapter.setLista(data);
-                boolean vacio = data.isEmpty();
-                binding.rvGruposEstudiante.setVisibility(vacio ? View.GONE : View.VISIBLE);
-                binding.tvSinGruposEstudiante.setVisibility(vacio ? View.VISIBLE : View.GONE);
-            } else if (state instanceof UiState.Error) {
-                binding.rvGruposEstudiante.setVisibility(View.GONE);
-                binding.tvSinGruposEstudiante.setVisibility(View.VISIBLE);
-                String msg = ((UiState.Error<?>) state).mensaje;
-                Snackbar.make(binding.getRoot(), msg, Snackbar.LENGTH_LONG).show();
+        EstudianteGruposViewModel viewModel = new ViewModelProvider(requireActivity()).get(EstudianteGruposViewModel.class);
+        viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaGrupos, adaptador, s);
+            if (!(s instanceof UiState.Success)) return;
+            List<GrupoEstudiante> grupos = ((UiState.Success<List<GrupoEstudiante>>) s).data;
+            adaptador.setDatos(grupos);
+            Encabezado.subtitulo(binding.encabezado,
+                    getResources().getQuantityString(R.plurals.est_n_grupos, grupos.size(), grupos.size()));
+            if (grupos.isEmpty()) {
+                EstadoVacio.mostrar(binding.estadoVacio, R.drawable.ic_empty_grupos, getString(R.string.vacio_grupos_alumno),
+                        null, getString(R.string.accion_unirme_grupo), v -> unirme());
+            } else {
+                EstadoVacio.ocultar(binding.estadoVacio);
             }
         });
-
         viewModel.cargarGrupos();
+    }
+
+    private void unirme() {
+        Navigation.findNavController(requireView()).navigate(R.id.action_estudiante_grupos_to_unirse);
     }
 
     @Override

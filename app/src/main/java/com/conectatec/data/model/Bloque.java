@@ -5,6 +5,8 @@ public class Bloque {
     public final int numero;
     public final String nombre;
     public final int totalTareas;
+    // Tareas del bloque que siguen en curso
+    public int enCurso;
 
     public Bloque(int id, int numero, String nombre, int totalTareas) {
         this.id = id;

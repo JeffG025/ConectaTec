@@ -1,45 +1,46 @@
 package com.conectatec.ui.docente.tareas;
 
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.conectatec.R;
 import com.conectatec.data.model.Entrega;
 import com.conectatec.databinding.FragmentDocenteCalificarEntregaBinding;
 import com.conectatec.ui.common.UiState;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.ArchivosAdjuntos;
+import com.conectatec.ui.common.componentes.Avatar;
+import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstilosChip;
+import com.conectatec.ui.common.componentes.Formulario;
+import com.conectatec.ui.common.componentes.Margenes;
+import com.conectatec.ui.common.componentes.TextoCambiado;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-14 Calificar entrega: calificación de 0 a 100 y retroalimentación opcional (UX-F4, UX-C3, UX-A7).
 @AndroidEntryPoint
 public class DocenteCalificarEntregaFragment extends Fragment {
 
-    private FragmentDocenteCalificarEntregaBinding binding;
-    private DocenteCalificarEntregaViewModel viewModel;
-    private int tareaId;
-    private int alumnoId;
-    private boolean yaCalificada = false;
+    @javax.inject.Inject com.conectatec.data.repository.TareasRepository repositorio;
+    @javax.inject.Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
 
-    private static final String[][] ARCHIVOS_DUMMY = {
-            { "tarea_entregable.pdf",   "1.2 MB", "application/pdf" },
-            { "evidencia_practica.jpg", "580 KB", "image/jpeg"      }
-    };
+    private FragmentDocenteCalificarEntregaBinding binding;
+    private String calificacionInicial = "";
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteCalificarEntregaBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -48,141 +49,69 @@ public class DocenteCalificarEntregaFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        Bundle args = getArguments() == null ? new Bundle() : getArguments();
+        String tituloTarea = args.getString("tituloTarea", "");
 
-        tareaId  = getArguments() != null ? getArguments().getInt("tareaId",  1) : 1;
-        alumnoId = getArguments() != null ? getArguments().getInt("alumnoId", 0) : 0;
+        Formulario.protegerSalida(this, binding.encabezado, getString(R.string.doc_calificar_entrega), tituloTarea,
+                () -> !Formulario.texto(binding.etCalificacion).equals(calificacionInicial)
+                        || !Formulario.texto(binding.etRetro).isEmpty());
+        Margenes.sobreNavegacion(binding.scrollFormulario);
 
-        prepararAnimacion();
-        binding.btnVolverCalificar.setOnClickListener(v -> requireActivity().onBackPressed());
-        configurarArchivos();
-        binding.btnGuardarCalificacion.setOnClickListener(v -> onGuardarClicked());
-
-        viewModel = new ViewModelProvider(this).get(DocenteCalificarEntregaViewModel.class);
-        observeViewModel();
-        viewModel.cargarEntrega(tareaId, alumnoId);
-    }
-
-    private void observeViewModel() {
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            binding.progressBarCalificar.setVisibility(
-                    state instanceof UiState.Loading ? View.VISIBLE : View.GONE);
-            if (state instanceof UiState.Success) {
-                Entrega entrega = ((UiState.Success<Entrega>) state).data;
-                poblarVistas(entrega);
-            } else if (state instanceof UiState.Error) {
-                Snackbar.make(binding.getRoot(),
-                        ((UiState.Error<?>) state).mensaje, Snackbar.LENGTH_LONG).show();
-            }
+        binding.etCalificacion.addTextChangedListener(new TextoCambiado(() -> {
+            binding.btnGuardar.setEnabled(!Formulario.texto(binding.etCalificacion).isEmpty());
+            if (binding.tilCalificacion.getError() != null) calificacionValida();
+        }));
+        binding.etCalificacion.setOnFocusChangeListener((v, foco) -> {
+            if (!foco && !Formulario.texto(binding.etCalificacion).isEmpty()) calificacionValida();
         });
+        binding.btnGuardar.setOnClickListener(v -> guardar());
+
+        DocenteCalificarEntregaViewModel viewModel = new ViewModelProvider(this).get(DocenteCalificarEntregaViewModel.class);
+        viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            if (s instanceof UiState.Success) mostrar(((UiState.Success<Entrega>) s).data, tituloTarea);
+        });
+        viewModel.cargarEntrega(args.getInt("tareaId"), args.getInt("alumnoId"));
     }
 
-    private void prepararAnimacion() {
-        binding.cardAlumnoCalif.setAlpha(0f);
-        binding.cardCalificacionEntrega.setAlpha(0f);
-    }
+    private void mostrar(Entrega e, String tituloTarea) {
+        if (binding == null) return;
+        // El nombre del alumno va en el subtítulo junto con la tarea (UX-A3)
+        Encabezado.subtitulo(binding.encabezado, TextUtils.isEmpty(tituloTarea) ? e.alumnoNombre
+                : getString(R.string.adm_grupo_docente, e.alumnoNombre, tituloTarea));
+        Avatar.aplicar(binding.tvAvatar, e.alumnoNombre, e.alumnoId);
+        binding.tvNombre.setText(e.alumnoNombre);
+        binding.tvFecha.setText(getString(R.string.doc_entregada_a_tiempo, e.fechaEntrega));
+        EstilosChip.estado(binding.chipEstado, e.estado == Entrega.ESTADO_CALIFICADA ? "CALIFICADA" : "ENTREGADA");
+        binding.tvComentario.setVisibility(TextUtils.isEmpty(e.comentario) ? View.GONE : View.VISIBLE);
+        binding.tvComentario.setText(getString(R.string.doc_comentario, e.comentario));
 
-    private void animarEntrada() {
-        float translY = getResources().getDisplayMetrics().density * 32;
-        View[] views = {binding.cardAlumnoCalif, binding.cardCalificacionEntrega};
-        for (int i = 0; i < views.length; i++) {
-            View card = views[i];
-            card.setTranslationY(translY);
-            card.animate()
-                    .alpha(1f)
-                    .translationY(0f)
-                    .setStartDelay(i * 100L)
-                    .setDuration(300)
-                    .setInterpolator(new DecelerateInterpolator())
-                    .start();
+        com.conectatec.ui.common.componentes.ArchivosAdjuntos.mostrarAdjuntos(binding.contenedorArchivos, e.archivos,
+                a -> com.conectatec.ui.common.Descargas.abrir(this, archivosRepo, a));
+
+        if (e.calificacion != null) {
+            calificacionInicial = String.valueOf(e.calificacion);
+            binding.etCalificacion.setText(calificacionInicial);
         }
     }
 
-    private void poblarVistas(Entrega entrega) {
-        binding.tvNombreAlumnoCalif.setText(entrega.alumnoNombre);
-        binding.tvInicialesAlumnoCalif.setText(entrega.alumnoIniciales);
-        binding.tvCorreoAlumnoCalif.setText(
-                entrega.alumnoNombre.toLowerCase().replace(" ", ".") + "@conectatec.mx");
-
-        aplicarChipEstado(entrega);
-
-        if (entrega.fechaEntrega != null) {
-            binding.tvFechaEntregaCalif.setText("Entregada: " + entrega.fechaEntrega);
-            binding.containerArchivoCalif.setVisibility(View.VISIBLE);
-        } else {
-            binding.tvFechaEntregaCalif.setText("Sin entrega registrada");
-            binding.containerArchivoCalif.setVisibility(View.GONE);
-        }
-
-        if (entrega.estado == Entrega.ESTADO_CALIFICADA && entrega.calificacion != null) {
-            yaCalificada = true;
-            binding.etCalificacionEntrega.setText(String.valueOf(entrega.calificacion));
-            binding.btnGuardarCalificacion.setText(R.string.btn_actualizar_calificacion);
-        }
-        animarEntrada();
+    private boolean calificacionValida() {
+        String texto = Formulario.texto(binding.etCalificacion);
+        boolean valida = !texto.isEmpty() && Integer.parseInt(texto) <= 100;
+        binding.tilCalificacion.setError(valida ? null : getString(R.string.doc_error_calificacion));
+        return valida;
     }
 
-    private void configurarArchivos() {
-        // TODO: reemplazar por URIs firmadas del backend
-        binding.cardEntregaArchivo1.setOnClickListener(v ->
-                abrirArchivoDemo(ARCHIVOS_DUMMY[0][2]));
-        binding.cardEntregaArchivo2.setOnClickListener(v ->
-                abrirArchivoDemo(ARCHIVOS_DUMMY[1][2]));
-    }
-
-    private void abrirArchivoDemo(String mimeType) {
-        Intent intent = new Intent(Intent.ACTION_VIEW)
-                .setDataAndType(Uri.EMPTY, mimeType)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        if (intent.resolveActivity(requireActivity().getPackageManager()) != null) {
-            startActivity(intent);
-        } else {
-            Snackbar.make(binding.getRoot(),
-                    "Modo demo — archivo no disponible", Snackbar.LENGTH_SHORT).show();
-        }
-    }
-
-    private void aplicarChipEstado(Entrega e) {
-        int drawable;
-        String label;
-        switch (e.estado) {
-            case Entrega.ESTADO_ENTREGADA:
-                drawable = R.drawable.bg_chip_estudiante; label = "ENTREGADA";    break;
-            case Entrega.ESTADO_CALIFICADA:
-                drawable = R.drawable.bg_chip_docente;    label = "CALIFICADA";   break;
-            case Entrega.ESTADO_BORRADOR:
-                drawable = R.drawable.bg_chip_pendiente;  label = "BORRADOR";     break;
-            default:
-                drawable = R.drawable.bg_chip_admin;      label = "SIN ENTREGAR"; break;
-        }
-        binding.tvChipEstadoCalif.setBackgroundResource(drawable);
-        binding.tvChipEstadoCalif.setText(label);
-    }
-
-    private void onGuardarClicked() {
-        String calif = binding.etCalificacionEntrega.getText() != null
-                ? binding.etCalificacionEntrega.getText().toString().trim() : "";
-
-        if (calif.isEmpty()) {
-            binding.etCalificacionEntrega.setError("Requerido");
-            binding.etCalificacionEntrega.requestFocus();
-            return;
-        }
-        try {
-            int valor = Integer.parseInt(calif);
-            if (valor < 0 || valor > 100) {
-                binding.etCalificacionEntrega.setError("Debe ser entre 0 y 100");
-                return;
-            }
-        } catch (NumberFormatException nfe) {
-            binding.etCalificacionEntrega.setError("Número inválido");
-            return;
-        }
-
-        // TODO: llamar a EntregaService.calificar(tareaId, alumnoId, valor)
-        Snackbar.make(binding.getRoot(),
-                yaCalificada ? "Calificación actualizada" : "Calificación guardada",
-                Snackbar.LENGTH_SHORT).show();
-        Navigation.findNavController(requireView()).popBackStack();
+    private void guardar() {
+        if (!calificacionValida()) return;
+        int tareaId = requireArguments().getInt("tareaId");
+        int alumnoId = requireArguments().getInt("alumnoId");
+        int nota = Integer.parseInt(Formulario.texto(binding.etCalificacion));
+        String retro = Formulario.texto(binding.etRetro);
+        Envio.enviar(this, binding.btnGuardar,
+                () -> repositorio.calificar(tareaId, alumnoId, nota, retro), () -> {
+            Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_calificacion_guardada));
+            NavHostFragment.findNavController(this).popBackStack();
+        });
     }
 
     @Override

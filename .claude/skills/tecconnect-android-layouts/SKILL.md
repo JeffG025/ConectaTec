@@ -1,124 +1,108 @@
 ---
 name: tecconnect-android-layouts
-description: Use when creating or editing Android XML layout files (res/layout/*.xml) in the TecConnect (com.conectatec) project — applies to fragments, activities, items and includes. Enforces dark theme references-only palette, custom pill nav (no BottomNavigationView), MaterialCardView styling, chip-as-TextView pattern, and shared empty state include.
+description: Use when creating or editing Android XML layout files (res/layout/*.xml) in the TecConnect (com.conectatec) project — applies to fragments, activities, items and includes. Enforces the ConectaTec design system from the UX document (UX-A1…UX-F4): references-only palette with light/dark values, shared header/search/chip/card/row components, shared pill nav, and the shared empty state include.
 ---
 
-# TecConnect — Android Layout Conventions
+# ConectaTec — Convenciones de layouts XML
 
-Reglas de layout XML para los módulos UI del proyecto **ConectaTec** (`com.conectatec`). Aplica al editar/crear cualquier archivo bajo `app/src/main/res/layout/`.
+Sistema de diseño de la propuesta de mejora de pantallas (dic-2026), basado en el documento UX
+(`Requisistos_UIUX_ConectaTec.pdf`, requisitos UX-A1…UX-F4). Aplica a todo archivo bajo `app/src/main/res/layout/`.
 
 ## Reglas innegociables
 
-### 1. Paleta solo por referencia
-- **Cero literales hex** (`#RRGGBB`, `#RRGGBBAA`) en cualquier atributo.
-- Siempre `@color/colorBackground`, `@color/colorSurface`, `@color/colorOnSurface`, `@color/colorOnSurfaceVariant`, `@color/colorPrimary`, `@color/colorChipDocente`, etc.
-- Backgrounds custom siempre vía `@drawable/*` existente (`bg_chip_docente`, `bg_chip_estudiante`, `bg_chip_pendiente`, `bg_chip_admin`, `bg_avatar_placeholder`, `bg_card`, `bg_input`, `bg_message_sent`, `bg_message_received`).
+### 1. Paleta, medidas y texto solo por referencia
+- **Cero literales hex**. Colores en `values/colors.xml` (claro) y `values-night/colors.xml` (oscuro):
+  `colorBackground`, `colorSurface`, `colorSurfaceVariant` (relleno de campo), `colorOnSurface`,
+  `colorOnSurfaceVariant` (secundario), `colorLink`, `colorBorder`, `colorDivider`, `colorError`,
+  `colorEstado*` (UX-B5), `colorRol*` (UX-B6), `colorTipo*` (UX-B7), `colorBurbuja*` (UX-B8).
+- Medidas en `values/dimens.xml` (`margen_pantalla` 16dp, `relleno_tarjeta`, `alto_boton`, etc.).
+- Texto con `textAppearance` de `values/estilos.xml`: `TituloPrincipal` 22sp, `TituloInterno` 20sp,
+  `TituloSeccion` 16sp, `Cuerpo` 14sp, `Secundario` 12sp, `EtiquetaSeccion` (MAYÚSCULAS), `Indicador` 28sp, `Codigo` monoespaciada.
+- Textos en `strings_comunes.xml` o en el archivo del módulo (`strings_acceso`, `strings_admin`, `strings_docente`, `strings_alumno`).
 
-### 2. Nav personalizada — nunca BottomNavigationView
-- El proyecto usa una pill nav custom (LinearLayout horizontal con items 56dp, círculo + ícono + label oculto).
-- Si necesitas nav, replica la estructura de `activity_main_admin.xml`: `bottomNavAdmin` → `pillNavAdmin` (`bg_nav_container`) → 5 ítems con `circle*` (FrameLayout 56dp + `bg_icon_circle_inactive`), `icon*` (ImageView 27dp con `app:tint`), `label*` (TextView visibility=gone por defecto).
-- **Nunca** `<com.google.android.material.bottomnavigation.BottomNavigationView>` ni `<menu>` para tabs.
+### 2. Componentes compartidos (no duplicar)
+| Necesitas | Usa | Se configura con (`ui/common/componentes`) |
+|---|---|---|
+| Encabezado de pantalla | `<include android:id="@+id/encabezado" layout="@layout/layout_encabezado"/>` | `Encabezado.principal(...)` o `Encabezado.interno(...)` |
+| Buscador | `layout_buscador` | `Buscador.configurar(...)` |
+| Chips de filtro | `layout_fila_chips` | `ChipsFiltro.llenar(...)` / `llenarConIconos(...)` |
+| Tarjeta de tarea | `item_tarea` | `TarjetaTarea.enlazar(...)` |
+| Tarjeta de grupo | `item_grupo` | `EstilosChip.estado(...)` para el chip |
+| Fila de persona 72 dp | `item_persona` | `Avatar.aplicar(...)`, `EstilosChip.rol(...)` |
+| Fila de chat | `item_sala_chat` | — |
+| Fila de ajustes 56 dp | `item_ajuste` | — |
+| Archivo adjunto 56 dp | `item_archivo` | — |
+| Tarjeta de indicador 96 dp (Inicio) | `item_indicador` | `Indicadores.numero(...)` / `Indicadores.primaria(...)` |
+| Estado vacío / error | `layout_empty_state` | `EstadoVacio.mostrar(...)`, `errorRed`, `sinResultados` |
+| Fila etiqueta–valor en tarjeta | `item_dato` | `FilasDatos.agregar(...)` |
+| Cifra pequeña / con etiqueta | `item_mini_dato`, `item_cifra` | — |
+| Gráficas de dona en carrusel | `item_grafica_dona` | `DonaGrafica.carrusel(...)` |
+| Perfil de cualquier rol | `layout_perfil` | `PerfilComun.configurar(...)` |
+| Botón con estado Enviando | `layout_boton_carga` | `BotonCarga` |
+| Desactivar / Activar | — | `BotonActivar.pintar(...)` |
+| Lista sin adaptador propio | — | `AdaptadorSimple<T, Binding>` |
+| Formulario con «¿Descartar cambios?» | — | `Formulario.protegerSalida(...)` |
+| Adjuntos (máx. 5 de 10 MB) | `item_archivo` | `ArchivosAdjuntos` |
+| Vista previa en tarjeta primaria | `layout_vista_previa` | — |
+| Fila de sala de chat | `item_sala_chat` | `FilaSala.enlazar(...)` |
+| Mensajes y barra para escribir | `item_burbuja`, `layout_barra_mensaje` | `ListaMensajes` |
+| Copiar código | — | `Portapapeles.copiar(...)` |
+| Marco del escáner QR | `MarcoEscaneo` (vista propia) | — |
+| Insets borde a borde | — | `Margenes.contenedorPantallas`, `sobreNavegacion`, `pantallaCompleta`, `bajoBarraEstado` |
+| Hoja inferior | — | `HojaOpciones.mostrar(...)` |
+| Confirmaciones | — | `Dialogos.confirmar(...)`, `descartarCambios`, `cerrarSesion` |
+| Snackbar | — | `Avisos.mostrar(...)` (se ancla sobre la barra) |
 
-### 3. Header de pantalla raíz
-Patrón fijo:
-```xml
-<LinearLayout orientation="horizontal" gravity="center_vertical"
-              background="@color/colorSurface"
-              paddingTop="48dp" paddingBottom="20dp" paddingHorizontal="20dp">
-    <View width="4dp" height="36dp"
-          background="@drawable/bg_accent_bar" marginEnd="14dp" />
-    <LinearLayout orientation="vertical" weight="1">
-        <TextView text="Título" textColor="@color/colorOnSurface"
-                  textSize="26sp" textStyle="bold" />
-        <TextView text="Subtítulo" textColor="@color/colorOnSurfaceVariant"
-                  textSize="12sp" letterSpacing="0.03" />
-    </LinearLayout>
-    <!-- opcional: badge contador -->
-</LinearLayout>
-```
+### 3. Encabezado (UX-B16)
+- Nunca el rótulo «ConectaTec» arriba del título ni barras de acento.
+- Principal: título 22sp a 16 dp del borde, sin volver. Interno: `ic_volver` en botón de 48 dp, título 20sp en una línea y
+  el nivel anterior como subtítulo (UX-A3).
+- El relleno de la barra de estado lo pone `Encabezado` (borde a borde); no usar `paddingTop="48dp"`.
 
-### 4. Header de sub-pantalla (back)
-Mismo padding superior + ImageView `ic_arrow_left` 36dp + label "TecConnect" 9sp primary letter-spacing 0.18 + título 20sp bold + línea acento 3dp `colorPrimary`.
+### 4. Barra de navegación (UX-A1)
+- Una sola: `layout_nav_inferior` + `NavegacionInferior` en las tres `Main*Activity`. **Nunca** `BottomNavigationView`.
+- Etiquetas siempre visibles; se oculta en Conversación, Escanear QR y con el teclado abierto.
+- Listas que conviven con la barra: `Margenes.sobreNavegacion(lista)` (o `paddingBottom="@dimen/espacio_bajo_nav"` +
+  `clipToPadding="false"`).
 
-### 5. MaterialCardView siempre con esta firma
-```xml
-<com.google.android.material.card.MaterialCardView
-    app:cardBackgroundColor="@color/colorSurface"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="0dp">
-```
-Padding interno típico: 20dp. Margin entre cards: 12dp.
+### 5. Tarjetas (UX-B13)
+- `MaterialCardView` sin atributos de forma: el estilo por defecto (`Widget.ConectaTec.Tarjeta`) ya da superficie,
+  borde de 1 dp, esquinas de 16 dp y sin sombra. Relleno interno 16 dp; separación 12 dp.
 
-### 6. Chips como TextView (no Material Chip)
-Para chips de rol o estado en items y headers de detalle:
-```xml
-<TextView
-    android:text="DOCENTE"
-    android:textColor="@color/white"
-    android:textSize="10sp"
-    android:textStyle="bold"
-    android:letterSpacing="0.05"
-    android:paddingHorizontal="10dp"
-    android:paddingVertical="3dp"
-    android:background="@drawable/bg_chip_docente" />
-```
-- Los `bg_chip_*` son ovalados con color sólido. Mapeos:
-  - DOCENTE / EN_CURSO / TIPO_TAREA → `bg_chip_docente` (azul)
-  - ESTUDIANTE / ENTREGADA / CALIFICADA / TIPO_PROYECTO → `bg_chip_estudiante` (verde)
-  - PENDIENTE / TIPO_TRABAJO / BORRADOR → `bg_chip_pendiente` (naranja)
-  - ADMIN / VENCIDA / SIN_ENTREGAR / TIPO_EXAMEN → `bg_chip_admin` (morado)
+### 6. Chips
+- **Estado** (relleno, UX-B5): `TextView style="@style/Widget.ConectaTec.ChipEstado"` + `EstilosChip.estado(chip, "EN_CURSO")`.
+- **Rol** (delineado, UX-B6): `style="@style/Widget.ConectaTec.ChipRol"` + `EstilosChip.rol(chip, "DOCENTE")`.
+- **Filtro** (UX-A5): siempre en `layout_fila_chips` con desplazamiento horizontal; nunca chips que se corten.
 
-**Excepción:** chips de filtro en `HorizontalScrollView` (que sí cambian estado checked) usan `com.google.android.material.chip.Chip style="@style/Widget.Material3.Chip.Filter"`. Eso ya está establecido en `fragment_admin_grupos.xml` para `chipGruposTodos/Activos/Desactivados`.
+### 7. Botones (UX-B11)
+- Primario: `MaterialButton` sin estilo (52 dp, esquinas 12 dp). Secundario: `style="?attr/materialButtonOutlinedStyle"`.
+  De texto: `@style/Widget.ConectaTec.Boton.Texto`. Destructivo: `@style/Widget.ConectaTec.Boton.Destructivo`.
+  Ícono: `@style/Widget.ConectaTec.BotonIcono` (48 dp). FAB: `FloatingActionButton` sin estilo.
+- Campos: `TextInputLayout` sin estilo (ya es `Widget.ConectaTec.Campo`), etiqueta dentro, «(opcional)» solo en opcionales.
 
-### 7. Avatares con iniciales
-```xml
-<FrameLayout
-    android:layout_width="44dp"
-    android:layout_height="44dp"
-    android:background="@drawable/bg_avatar_placeholder">
-    <TextView
-        android:layout_gravity="center"
-        android:text="CB"
-        android:textColor="@color/colorOnSurface"
-        android:textSize="14sp"
-        android:textStyle="bold" />
-</FrameLayout>
-```
-Tallas estándar: 40dp (entregas), 44dp (lista de miembros), 48dp (dashboard, salas chat), 64dp (calificar entrega), 88dp (perfil hero).
+### 8. Avatares (UX-C2)
+- `TextView style="@style/Widget.ConectaTec.Avatar"` (iniciales blancas sobre primario) + `Avatar.aplicar(tv, nombre)`.
+  Tamaños: 120 dp registro, 96 dp Perfil (`bg_avatar_perfil`), 40 dp listas, 32 dp chat.
 
-### 8. Empty state compartido
-```xml
-<include
-    android:id="@+id/emptyStateXxx"
-    layout="@layout/layout_empty_state"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:visibility="gone" />
-```
-Nunca dupliques layouts de "no hay resultados" — usa el include existente.
+### 9. Íconos (UX-C4)
+- Solo los `ic_*` del catálogo (delineados, trazo 2). Se regeneran con
+  `Documents\ConectaTec-mejoras\iconos\generar_iconos.py` (fuera del repo; si no lo tienes, copia uno existente:
+  vector delineado de trazo 2 con colores por referencia). Ícono tocable: área mínima de 48 dp y `contentDescription`;
+  decorativo: `importantForAccessibility="no"`.
 
-### 9. Padding inferior en RecyclerViews que coexisten con la pill nav
-`android:paddingBottom="88dp"` y `android:clipToPadding="false"` para que la última fila no quede tapada por la pill nav (88dp = nav 56 + margin 15 + colchón).
+### 10. Animaciones
+- Cero archivos nuevos en `res/anim/`. Respetar `ThemePreferenceManager.animacionesReducidas(ctx)` (UX-E3).
 
-### 10. Animaciones reutilizadas
-**Cero archivos nuevos en `res/anim/`.** Las acciones del nav graph deben usar:
-- Avance: `slide_in_right` / `slide_out_left`
-- Retroceso: `slide_in_left` / `slide_out_right`
-- Fade: `fade_in` / `fade_out` (para transiciones modales o splash)
+### 11. Ids únicos frente a los `<include>`
+- Un id de la pantalla no puede repetirse dentro de un layout que incluye (p. ej. `tvAvatar` junto a
+  `layout_encabezado`): ViewBinding toma el primero que encuentra y la pantalla falla sin error de compilación.
+  Revisar con `py tools/revisar_ids.py app/src/main/res/layout`.
 
 ## Checklist antes de cerrar un archivo
-
+- [ ] `revisar_ids.py` → «Sin choques»
 - [ ] `grep "#[0-9A-Fa-f]\{6\}" archivo.xml` → vacío
-- [ ] No contiene `BottomNavigationView`
-- [ ] MaterialCardView con `cornerRadius=12dp elevation=0dp strokeWidth=0dp`
-- [ ] Empty state vía `<include layout="@layout/layout_empty_state"/>` si el layout tiene lista
-- [ ] RecyclerView con `paddingBottom=88dp` si es pantalla raíz con pill nav
-- [ ] Chips de rol/estado son `TextView` con `bg_chip_*`, no `<Chip>`
-
-## Referencias en el repo
-- `app/src/main/res/layout/activity_main_admin.xml` — pill nav completa.
-- `app/src/main/res/layout/fragment_admin_grupos.xml` — header raíz + búsqueda + chips filtro.
-- `app/src/main/res/layout/fragment_admin_grupo_detalle.xml` — header back + cards + botones.
-- `app/src/main/res/layout/item_grupo_admin.xml` — item con chip de estado.
-- `app/src/main/res/values/colors.xml` — paleta completa.
+- [ ] Encabezado vía `layout_encabezado`, sin «ConectaTec» ni `paddingTop="48dp"`
+- [ ] Chips de estado/rol con `Widget.ConectaTec.ChipEstado` / `ChipRol`
+- [ ] Estado vacío vía `layout_empty_state` si hay lista
+- [ ] Textos en `strings_comunes.xml` o el `strings_*` del módulo, ninguno menor a 12sp
+- [ ] Revisado en modo claro y oscuro

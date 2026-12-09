@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buscador de 48 dp (UX-A5): ic_buscar a la izquierda e ic_cerrar solo con texto. Se configura con Buscador. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raizBuscador"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/alto_buscador"
+    android:background="@drawable/bg_buscador"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp">
+
+    <ImageView
+        android:layout_width="@dimen/icono"
+        android:layout_height="@dimen/icono"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_buscar"
+        android:tint="@color/colorOnSurfaceVariant" />
+
+    <EditText
+        android:id="@+id/etBuscar"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@null"
+        android:imeOptions="actionSearch"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="8dp"
+        android:textColor="@color/colorOnSurface"
+        android:textColorHint="@color/colorOnSurfaceVariant"
+        android:textSize="@dimen/texto_campo" />
+
+    <ImageButton
+        android:id="@+id/btnLimpiar"
+        android:layout_width="@dimen/area_tactil"
+        android:layout_height="@dimen/area_tactil"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_limpiar_busqueda"
+        android:src="@drawable/ic_cerrar"
+        android:tint="@color/colorOnSurfaceVariant"
+        android:visibility="gone" />
+
+</LinearLayout>

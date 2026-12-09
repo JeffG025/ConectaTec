@@ -1,245 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- AUT-07 Registro fallido: el motivo real del rechazo en color de error y cómo corregirlo (UX-C1, UX-B11). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizFallido"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/colorBackground"
     android:orientation="vertical"
-    android:background="@color/colorBackground">
+    android:paddingStart="@dimen/margen_pantalla_acceso"
+    android:paddingTop="48dp"
+    android:paddingEnd="@dimen/margen_pantalla_acceso"
+    android:paddingBottom="@dimen/margen_pantalla_acceso">
 
-    <!-- ══ STEP INDICATOR ════════════════════════════════════════ -->
+    <ImageView
+        android:layout_width="@dimen/icono_ilustracion"
+        android:layout_height="@dimen/icono_ilustracion"
+        android:layout_gravity="center_horizontal"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_error"
+        app:tint="@color/colorError" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:accessibilityHeading="true"
+        android:gravity="center"
+        android:text="@string/aut_fallido_titulo"
+        android:textAppearance="@style/TextAppearance.ConectaTec.TituloPrincipal" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/aut_fallido_texto"
+        android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:accessibilityLiveRegion="assertive"
+        android:background="@drawable/bg_tarjeta_error"
         android:orientation="vertical"
-        android:paddingTop="52dp"
-        android:paddingHorizontal="36dp">
+        android:padding="@dimen/relleno_tarjeta">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
+            android:orientation="horizontal">
 
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                app:cardBackgroundColor="@color/colorError"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ERROR EN VERIFICACIÓN"
-            android:textColor="@color/colorError"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.15" />
-
-    </LinearLayout>
-
-    <!-- Contenido centrado verticalmente -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:paddingHorizontal="36dp">
-
-    <!-- Ícono de error circular -->
-    <LinearLayout
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:gravity="center"
-        android:background="@drawable/bg_circle_error"
-        android:layout_marginBottom="32dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="✕"
-            android:textColor="@color/colorError"
-            android:textSize="42sp"
-            android:textStyle="bold" />
-
-    </LinearLayout>
-
-    <!-- Título -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Registro fallido"
-        android:textColor="@color/colorOnSurface"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-medium"
-        android:gravity="center"
-        android:layout_marginBottom="12dp" />
-
-    <!-- Descripción dinámica del error -->
-    <TextView
-        android:id="@+id/tvMotivoError"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ocurrió un error al procesar tu registro."
-        android:textColor="@color/colorOnSurfaceVariant"
-        android:textSize="14sp"
-        android:gravity="center"
-        android:lineSpacingExtra="4dp"
-        android:layout_marginBottom="40dp" />
-
-    <!-- Card con posibles causas -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="48dp"
-        app:cardBackgroundColor="@color/colorSurface"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="0dp"
-        app:strokeWidth="0dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+            <ImageView
+                android:layout_width="@dimen/icono_tipo"
+                android:layout_height="@dimen/icono_tipo"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_error"
+                app:tint="@color/colorError" />
 
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/tvMotivoError"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Posibles causas"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:textSize="12sp"
-                android:letterSpacing="0.08"
-                android:layout_marginBottom="14dp" />
-
-            <!-- Causa 1 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="10dp">
-
-                <View
-                    android:layout_width="6dp"
-                    android:layout_height="6dp"
-                    android:background="@drawable/bg_dot_error"
-                    android:layout_marginEnd="10dp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="El correo ya está registrado en el sistema"
-                    android:textColor="@color/colorOnSurface"
-                    android:textSize="13sp" />
-
-            </LinearLayout>
-
-            <!-- Causa 2 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="10dp">
-
-                <View
-                    android:layout_width="6dp"
-                    android:layout_height="6dp"
-                    android:background="@drawable/bg_dot_error"
-                    android:layout_marginEnd="10dp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="La foto no contiene un rostro humano real"
-                    android:textColor="@color/colorOnSurface"
-                    android:textSize="13sp" />
-
-            </LinearLayout>
-
-            <!-- Causa 3 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-
-                <View
-                    android:layout_width="6dp"
-                    android:layout_height="6dp"
-                    android:background="@drawable/bg_dot_error"
-                    android:layout_marginEnd="10dp" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Error de conexión con el servidor"
-                    android:textColor="@color/colorOnSurface"
-                    android:textSize="13sp" />
-
-            </LinearLayout>
-
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
+                android:textColor="@color/colorError"
+                tools:text="No se detectó un rostro" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
 
-    <!-- Botón intentar de nuevo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/aut_motivo_ayuda"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Cuerpo" />
+    </LinearLayout>
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnIntentarDeNuevo"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:text="Intentar de nuevo"
-        android:textSize="15sp"
-        android:textStyle="bold"
-        android:textColor="@color/white"
-        android:letterSpacing="0.05"
-        app:backgroundTint="@color/colorPrimary"
-        app:cornerRadius="10dp"
-        android:stateListAnimator="@null" />
+        android:layout_height="wrap_content"
+        android:text="@string/aut_intentar_de_nuevo"
+        app:icon="@drawable/ic_camara" />
 
-    <!-- Botón volver al login -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVolverLogin"
-        style="@style/Widget.Material3.Button.OutlinedButton"
+        style="@style/Widget.ConectaTec.Boton.Texto"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:layout_marginTop="12dp"
-        android:text="Volver al inicio de sesión"
-        android:textSize="15sp"
-        android:textColor="@color/colorOnSurfaceVariant"
-        android:letterSpacing="0.05"
-        app:strokeColor="@color/colorBorder"
-        app:cornerRadius="10dp"
-        android:stateListAnimator="@null" />
-
-    </LinearLayout>
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/aut_volver_login" />
 
 </LinearLayout>

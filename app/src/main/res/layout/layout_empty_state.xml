@@ -1,33 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Estado vacío reutilizable. Incluir con <include> y sobreescribir visibilidad. -->
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Estado vacío o de error reutilizable (UX-A6): ilustración de 64 dp, título, texto y botón opcionales. Se configura con EstadoVacio. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
     android:gravity="center"
-    android:paddingVertical="48dp"
-    android:paddingHorizontal="32dp">
+    android:orientation="vertical"
+    android:paddingHorizontal="32dp"
+    android:paddingVertical="48dp">
 
     <ImageView
         android:id="@+id/ivEmptyIcon"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:src="@android:drawable/ic_menu_info_details"
-        android:contentDescription="@null"
-        app:tint="@color/colorOnSurfaceVariant"
-        android:scaleType="fitCenter" />
+        android:layout_width="@dimen/icono_ilustracion"
+        android:layout_height="@dimen/icono_ilustracion"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_empty_busqueda"
+        android:tint="@color/colorOnSurfaceVariant" />
 
     <TextView
         android:id="@+id/tvEmptyMessage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="No hay elementos"
-        android:textColor="@color/colorOnSurfaceVariant"
-        android:textSize="14sp"
         android:gravity="center"
-        android:lineSpacingExtra="4dp" />
+        android:text="@string/vacio_tareas"
+        android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion" />
+
+    <TextView
+        android:id="@+id/tvEmptyDetalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnEmptyAccion"
+        style="@style/Widget.ConectaTec.Boton.Secundario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone" />
 
 </LinearLayout>

@@ -1,94 +1,76 @@
 package com.conectatec.ui.admin.usuarios;
 
-import android.os.Bundle;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
+import com.conectatec.R;
 import com.conectatec.databinding.BottomSheetAsignarRolBinding;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.conectatec.databinding.ItemOpcionHojaBinding;
+import com.conectatec.ui.admin.DatosPruebaAdmin.Usuario;
+import com.conectatec.ui.common.componentes.Dialogos;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 
-/**
- * BottomSheet para seleccionar y confirmar el rol de un usuario.
- * El rol seleccionado se comunica al Fragment a través del listener.
- */
-public class AsignarRolBottomSheet extends BottomSheetDialogFragment {
+// ADM-05: hoja para cambiar el rol; Guardar pide confirmar «¿Cambiar el rol de…?» (UX-A7, UX-B14).
+public final class AsignarRolBottomSheet {
 
-    public static final String TAG = "AsignarRolBottomSheet";
-
-    public interface OnRolSeleccionadoListener {
-        void onRolSeleccionado(String rol);
+    public interface AlGuardar {
+        void alGuardar(String rolNuevo);
     }
 
-    private BottomSheetAsignarRolBinding binding;
-    private OnRolSeleccionadoListener listener;
+    static final String[] ROLES = {"PENDIENTE", "ADMIN", "DOCENTE", "ESTUDIANTE"};
+    private static final int[] ICONOS = {R.drawable.ic_reloj, R.drawable.ic_escudo, R.drawable.ic_school, R.drawable.ic_perfil};
 
-    // Rol actualmente seleccionado en la UI
-    private String rolSeleccionado = "PENDIENTE";
+    private AsignarRolBottomSheet() {}
 
-    public static AsignarRolBottomSheet newInstance(String rolActual) {
-        AsignarRolBottomSheet sheet = new AsignarRolBottomSheet();
-        Bundle args = new Bundle();
-        args.putString("rolActual", rolActual);
-        sheet.setArguments(args);
-        return sheet;
-    }
-
-    public void setListener(OnRolSeleccionadoListener listener) {
-        this.listener = listener;
-    }
-
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
-                             @Nullable Bundle savedInstanceState) {
-        binding = BottomSheetAsignarRolBinding.inflate(inflater, container, false);
-        return binding.getRoot();
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-
-        // Preseleccionar rol actual si viene en los args
-        if (getArguments() != null) {
-            rolSeleccionado = getArguments().getString("rolActual", "PENDIENTE");
+    public static String nombreRol(Context ctx, String rol) {
+        switch (rol) {
+            case "ADMIN":      return ctx.getString(R.string.adm_rol_administrativo);
+            case "DOCENTE":    return ctx.getString(R.string.rol_docente);
+            case "ESTUDIANTE": return ctx.getString(R.string.rol_estudiante);
+            default:           return ctx.getString(R.string.rol_pendiente);
         }
-        actualizarRadioButtons();
-        setupListeners();
     }
 
-    private void setupListeners() {
-        binding.opcionPendiente.setOnClickListener(v  -> seleccionar("PENDIENTE"));
-        binding.opcionAdmin.setOnClickListener(v      -> seleccionar("ADMINISTRADOR"));
-        binding.opcionDocente.setOnClickListener(v    -> seleccionar("DOCENTE"));
-        binding.opcionEstudiante.setOnClickListener(v -> seleccionar("ESTUDIANTE"));
+    public static void mostrar(Context ctx, Usuario usuario, AlGuardar listener) {
+        BottomSheetDialog hoja = new BottomSheetDialog(ctx);
+        LayoutInflater inflater = LayoutInflater.from(ctx);
+        BottomSheetAsignarRolBinding b = BottomSheetAsignarRolBinding.inflate(inflater);
+        b.tvTituloRol.setText(ctx.getString(R.string.adm_cambiar_rol_de, usuario.nombre));
 
-        binding.btnConfirmarRol.setOnClickListener(v -> {
-            if (listener != null) listener.onRolSeleccionado(rolSeleccionado);
-            dismiss();
+        ItemOpcionHojaBinding[] filas = new ItemOpcionHojaBinding[ROLES.length];
+        String[] elegido = {usuario.rol};
+        int colorIcono = ContextCompat.getColor(ctx, R.color.colorOnSurface);
+        for (int i = 0; i < ROLES.length; i++) {
+            ItemOpcionHojaBinding fila = ItemOpcionHojaBinding.inflate(inflater, b.contenedorRoles, false);
+            fila.ivOpcion.setImageResource(ICONOS[i]);
+            fila.ivOpcion.setImageTintList(ColorStateList.valueOf(colorIcono));
+            fila.tvOpcion.setText(nombreRol(ctx, ROLES[i]));
+            fila.radioOpcion.setVisibility(android.view.View.VISIBLE);
+            fila.radioOpcion.setChecked(ROLES[i].equals(usuario.rol));
+            final String rol = ROLES[i];
+            fila.filaOpcion.setOnClickListener(v -> {
+                elegido[0] = rol;
+                for (int j = 0; j < filas.length; j++) filas[j].radioOpcion.setChecked(ROLES[j].equals(rol));
+                // Guardar solo tiene sentido si el rol cambia
+                b.btnGuardarRol.setEnabled(!rol.equals(usuario.rol));
+            });
+            filas[i] = fila;
+            b.contenedorRoles.addView(fila.getRoot());
+        }
+
+        b.btnGuardarRol.setOnClickListener(v -> {
+            hoja.dismiss();
+            Dialogos.confirmar(ctx,
+                    ctx.getString(R.string.dlg_cambiar_rol_titulo, usuario.nombre),
+                    ctx.getString(R.string.dlg_cambiar_rol_texto, nombreRol(ctx, usuario.rol), nombreRol(ctx, elegido[0])),
+                    ctx.getString(R.string.dlg_cambiar_rol_ok), false,
+                    () -> listener.alGuardar(elegido[0]));
         });
-    }
 
-    private void seleccionar(String rol) {
-        rolSeleccionado = rol;
-        actualizarRadioButtons();
-    }
-
-    private void actualizarRadioButtons() {
-        binding.rbPendiente.setChecked("PENDIENTE".equals(rolSeleccionado));
-        binding.rbAdmin.setChecked("ADMINISTRADOR".equals(rolSeleccionado));
-        binding.rbDocente.setChecked("DOCENTE".equals(rolSeleccionado));
-        binding.rbEstudiante.setChecked("ESTUDIANTE".equals(rolSeleccionado));
-    }
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
+        hoja.setContentView(b.getRoot());
+        hoja.show();
     }
 }

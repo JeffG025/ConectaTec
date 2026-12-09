@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ids para etiquetas de vistas (setTag) de los componentes comunes. -->
+<resources>
+    <item name="relleno_original" type="id" />
+</resources>

@@ -1,203 +1,89 @@
 ---
 name: tecconnect-android-java
-description: Use when creating or editing Java Activity, Fragment, or RecyclerView Adapter files under app/src/main/java/com/conectatec/ in the TecConnect Android project. Enforces @AndroidEntryPoint, ViewBinding lifecycle, Spanish backend TODOs, NavOptions for tab navigation, and dummy-data adapter pattern with inner static model class.
+description: Use when creating or editing Java files (Activities, Fragments, ViewModels, repositories, models) under app/src/main/java/com/conectatec/ in the ConectaTec (TecConnect) Android project. Enforces @AndroidEntryPoint, ViewBinding lifecycle, data through repositories and ViewModels (no data inside adapters), shared UI components from ui/common/componentes, Bundle args, NavegacionInferior for tabs, and Spanish back-end TODOs.
 ---
 
-# TecConnect — Android Java Conventions
+# ConectaTec — Convenciones Java
 
-Reglas Java para Activities, Fragments y Adapters en `com.conectatec.*`. Aplica al editar/crear cualquier `.java` bajo `app/src/main/java/com/conectatec/ui/`.
+Aplica a todo `.java` bajo `app/src/main/java/com/conectatec/`. Ver también `CLAUDE.md` (estructura y componentes)
+y `docs/PENDIENTES_BACK.md` (qué falta del back).
 
 ## Reglas innegociables
 
-### 1. `@AndroidEntryPoint` siempre
-Todas las Activities y Fragments del proyecto se anotan con `@dagger.hilt.android.AndroidEntryPoint`. Hilt ya está cableado a nivel `Application` (`TecConnectApp` con `@HiltAndroidApp`). Sin la anotación, la inyección rompe.
+### 1. Hilt y ViewBinding
+- `@AndroidEntryPoint` en toda Activity y Fragment; ViewModels con `@HiltViewModel` + constructor `@Inject`.
+- Fragments: inflar en `onCreateView`, configurar en `onViewCreated`, `binding = null` en `onDestroyView()`.
+  En callbacks asíncronos (observers, diálogos) comprobar `if (binding == null) return;`.
+- Nunca `findViewById`.
 
-```java
-import dagger.hilt.android.AndroidEntryPoint;
-
-@AndroidEntryPoint
-public class DocenteGruposFragment extends Fragment { ... }
+### 2. Los datos vienen del repositorio, nunca del adaptador
 ```
-
-### 2. ViewBinding con liberación obligatoria
-
-**Fragments:**
-```java
-private FragmentDocenteGruposBinding binding;
-
-@Override
-public View onCreateView(@NonNull LayoutInflater inflater,
-                         @Nullable ViewGroup container,
-                         @Nullable Bundle savedInstanceState) {
-    binding = FragmentDocenteGruposBinding.inflate(inflater, container, false);
-    return binding.getRoot();
-}
-
-@Override
-public void onDestroyView() {
-    super.onDestroyView();
-    binding = null;   // ← OBLIGATORIO
-}
+Fragment → ViewModel (LiveData<UiState<T>>) → Repository (interfaz en data/repository) → *Impl
 ```
+- Los modelos viven en `data/model` con campos `public final` (los opcionales del diseño nuevo pueden ser públicos no finales).
+- Las `*Impl` actuales son **datos de prueba coherentes entre sí**: si agregas un dato, que coincida en todos los
+  repositorios (mismos ids de grupo, alumnos y conteos). Simulan latencia con `Thread.sleep`.
+- Para una pantalla que solo carga un dato, usa el ViewModel genérico en lugar de crear uno:
+  ```java
+  @Inject TareasRepository repositorio;
+  ...
+  CargaViewModel<List<EntregaPendiente>> vm = new ViewModelProvider(this).get(CargaViewModel.class);
+  vm.getEstado().observe(getViewLifecycleOwner(), s -> {
+      if (!(s instanceof UiState.Success) || binding == null) return;
+      mostrar(((UiState.Success<List<EntregaPendiente>>) s).data);
+  });
+  vm.cargar(repositorio::getPorCalificar);   // recargar(...) si debe actualizarse al volver
+  ```
+  Con dos cargas en la misma pantalla, usa claves: `get("grupo", CargaViewModel.class)`.
+- El Administrativo es la excepción: sus datos salen de `ui/admin/DatosPruebaAdmin.java`.
 
-**Activities:**
+### 3. Listas con `AdaptadorSimple`, sin Adapter por pantalla
 ```java
-private ActivityMainDocenteBinding binding;
-
-@Override
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-    binding = ActivityMainDocenteBinding.inflate(getLayoutInflater());
-    setContentView(binding.getRoot());
-}
-
-@Override
-protected void onDestroy() {
-    super.onDestroy();
-    binding = null;   // ← OBLIGATORIO
-}
+AdaptadorSimple<Entrega, ItemPersonaBinding> adaptador = new AdaptadorSimple<>(ItemPersonaBinding::inflate,
+        (b, e, pos, total) -> {
+            Avatar.aplicar(b.tvAvatar, e.alumnoNombre);
+            b.tvNombre.setText(e.alumnoNombre);
+            b.divisor.setVisibility(pos == total - 1 ? View.GONE : View.VISIBLE);
+            b.filaPersona.setOnClickListener(v -> abrir(e));
+        });
+binding.lista.setLayoutManager(new LinearLayoutManager(requireContext()));
+binding.lista.setAdapter(adaptador);
+adaptador.setDatos(lista);
 ```
+Antes de escribir lógica de UI, revisa `ui/common/componentes` (tabla en `CLAUDE.md`): encabezados, chips, avatares,
+estados vacíos, diálogos, snackbars, formularios, adjuntos, chat y gráficas ya existen.
 
-### 3. TODOs en español, formato fijo
-Donde iría una llamada al backend, escribe:
+### 4. Navegación
+- Argumentos por `Bundle` (sin SafeArgs); los nombres coinciden con los `<argument>` del nav graph.
+- Sub-destino: `Navigation.findNavController(v).navigate(R.id.action_…, args)`; la animación la pone el `<action>`.
+- Pestaña raíz: `NavegacionInferior.irAPestana(nav, R.id.docenteGruposFragment, args)`.
+- Destino nuevo: agrégalo a su `Pestana` en la `Main*Activity` para que la barra marque la pestaña correcta.
+- Cerrar sesión: `Sesion.cerrar(activity)`; abrir el módulo de un rol: `Sesion.abrirModulo(...)`.
+
+### 5. Textos, colores y estilo de código
+- Textos en `strings_*` del módulo (`aut_`, `adm_`, `doc_`, `est_`) o `strings_comunes`; plurales con `<plurals>`.
+- Colores por recurso (`ContextCompat.getColor(ctx, R.color.colorLink)`); nunca hex en el código.
+- Comentarios: una línea que diga qué hace; nada de Javadoc. Cabecera de clase con la clave de la pantalla
+  (`// DOC-13 Entregas de una tarea…`).
+- Imports explícitos, sin `*`.
+
+### 6. TODOs del back
+Donde iría una llamada al servidor:
 ```java
-// TODO: llamar a [Servicio].[metodo]()
+// TODO: llamar a TareasService.calificar(tareaId, alumnoId, nota)
 ```
-Ejemplos válidos:
-- `// TODO: llamar a TareaService.crearTarea()`
-- `// TODO: llamar a EntregaService.calificar() — luego NotificacionService.enviar(tipo=3)`
-- `// TODO: llamar a SessionService.cerrarSesion()`
-
-**Nunca** en inglés, **nunca** sin el verbo "llamar a".
-
-### 4. Argumentos por Bundle (no SafeArgs)
-El proyecto no usa `androidx.navigation.safeargs`. Lectura:
-```java
-int grupoId = getArguments() != null
-        ? getArguments().getInt("grupoId", 0) : 0;
-```
-Escritura al navegar:
-```java
-Bundle args = new Bundle();
-args.putInt("grupoId", g.id);
-Navigation.findNavController(requireView())
-        .navigate(R.id.action_grupos_to_detalle, args);
-```
-
-Los nombres de argumentos deben coincidir exactamente con el `<argument android:name="..."/>` del nav graph.
-
-### 5. Navegación entre tabs raíz — `NavOptions` específicos
-Si una card o link debe llevar a una pestaña raíz (no a un sub-destino), usa el helper que tiene `AdminDashboardFragment.navigateToTab()`:
-
-```java
-private void navigateToTab(View v, int destId) {
-    NavController nav = Navigation.findNavController(v);
-    NavOptions opts = new NavOptions.Builder()
-            .setLaunchSingleTop(true)
-            .setRestoreState(true)
-            .setPopUpTo(nav.getGraph().getStartDestinationId(), false, true)
-            .build();
-    nav.navigate(destId, null, opts);
-}
-```
-
-`setLaunchSingleTop(true)` evita apilar copias del mismo destino. `setRestoreState(true)` mantiene el scroll/estado al volver.
-
-### 6. Sub-destinos usan `Navigation.navigate(actionId, args)` directamente
-Sin `NavOptions` (la animación viene del `<action>` del XML):
-```java
-Bundle args = new Bundle();
-args.putInt("tareaId", tarea.id);
-Navigation.findNavController(requireView())
-        .navigate(R.id.action_entregas_to_calificar, args);
-```
-
-### 7. Patrón de Adapter con datos dummy
-
-```java
-public class GrupoDocenteAdapter
-        extends RecyclerView.Adapter<GrupoDocenteAdapter.ViewHolder> {
-
-    /** Modelo dummy del grupo (se reemplazará al integrar backend). */
-    public static class GrupoDummyDocente {
-        public final int id;
-        public final String nombre;
-        public final String materia;
-        public final int totalAlumnos;
-        public final String fechaCreacion;
-        public final String codigoUnion;
-        public final boolean activo;
-
-        public GrupoDummyDocente(int id, String nombre, String materia,
-                                 int totalAlumnos, String fechaCreacion,
-                                 String codigoUnion, boolean activo) {
-            this.id = id;
-            this.nombre = nombre;
-            // ...
-        }
-    }
-
-    public interface OnGrupoClickListener {
-        void onClick(GrupoDummyDocente grupo, int position);
-    }
-
-    private final List<GrupoDummyDocente> lista = new ArrayList<>();
-    private final List<GrupoDummyDocente> listaCompleta = new ArrayList<>();
-    private final OnGrupoClickListener listener;
-
-    public GrupoDocenteAdapter(OnGrupoClickListener listener) {
-        this.listener = listener;
-        cargarDatosDummy();
-    }
-
-    private void cargarDatosDummy() {
-        lista.clear();
-        listaCompleta.clear();
-        lista.add(new GrupoDummyDocente(1, "...", "...", 18, "01/02/2026", "TC-9X4P", true));
-        // 2-6 entradas dummy
-        listaCompleta.addAll(lista);
-        notifyDataSetChanged();
-    }
-
-    // onCreateViewHolder, onBindViewHolder, getItemCount, ViewHolder estática
-}
-```
-
-Reglas:
-- Modelo es **clase interna estática** del adapter, sufijo `*DummyDocente`.
-- Constructor del adapter recibe el listener y carga los datos dummy.
-- Atributos del modelo son `public final` (inmutables, accesibles desde Fragment).
-- ViewHolder estática que envuelve el ViewBinding del item.
-- Nombre del listener: `OnXxxClickListener` con un solo método `onClick(model, position)`.
-
-### 8. Imports y formato
-- Usa imports explícitos, no `*`.
-- Order: java, androidx, com.google, com.conectatec, dagger.
-- Comentarios de cabecera de clase opcionales pero en español si existen.
-
-### 9. Cerrar sesión y volver al login
-Patrón estándar para el botón "Cerrar sesión":
-```java
-// TODO: llamar a SessionService.cerrarSesion()
-Intent intent = new Intent(requireActivity(), LoginActivity.class);
-intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-startActivity(intent);
-requireActivity().overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-```
+Siempre en español y con «llamar a». Si agregas uno, anótalo también en `docs/PENDIENTES_BACK.md`.
 
 ## Checklist antes de cerrar un archivo
-
-- [ ] `@AndroidEntryPoint` presente (Activities y Fragments)
-- [ ] `binding = null` en `onDestroyView()` (Fragments) o `onDestroy()` (Activities)
-- [ ] TODOs de backend en español con formato `// TODO: llamar a X.y()`
-- [ ] Sin uso de SafeArgs, args vía Bundle
-- [ ] Tabs raíz usan `navigateToTab()` con `NavOptions`; sub-destinos usan `navigate(actionId, args)` directo
-- [ ] Adapter declara `*DummyDocente` interna estática y carga datos en constructor
+- [ ] `@AndroidEntryPoint` / `@HiltViewModel` y `binding = null` en `onDestroyView()`
+- [ ] Datos desde un repositorio (o `DatosPruebaAdmin`), no dentro del Fragment ni del adaptador
+- [ ] Reutiliza `ui/common/componentes` en vez de duplicar
+- [ ] Destino nuevo registrado en su `Pestana`
+- [ ] TODOs del back en español y listados en `docs/PENDIENTES_BACK.md`
+- [ ] `./gradlew assembleDebug` compila y `py tools/revisar_ids.py app/src/main/res/layout` dice «Sin choques»
 
 ## Referencias en el repo
-
-- `app/src/main/java/com/conectatec/ui/admin/MainAdminActivity.java` — pill nav + NavController.
-- `app/src/main/java/com/conectatec/ui/admin/dashboard/AdminDashboardFragment.java` — `navigateToTab()` helper.
-- `app/src/main/java/com/conectatec/ui/admin/grupos/AdminGruposFragment.java` — Fragment con búsqueda y filtros.
-- `app/src/main/java/com/conectatec/ui/admin/grupos/adapter/GrupoAdminAdapter.java` — patrón completo de adapter con dummy.
-- `app/src/main/java/com/conectatec/ui/admin/perfil/AdminPerfilFragment.java` — botón cerrar sesión.
+- `ui/docente/tareas/DocentePorCalificarFragment.java` — pantalla con `CargaViewModel` + `AdaptadorSimple`.
+- `ui/docente/tareas/DocenteEntregasFragment.java` — ViewModel propio, chips de filtro y resumen.
+- `ui/docente/MainDocenteActivity.java` — `NavegacionInferior` con sus pestañas.
+- `ui/estudiante/tareas/EstudianteEntregarTareaFragment.java` — formulario con adjuntos y «¿Descartar cambios?».

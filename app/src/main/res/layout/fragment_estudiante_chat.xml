@@ -1,97 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- EST-09 Chat del Alumno: buscador, chips Todos · Grupos · Privados y filas de sala con no leídos (UX-A5, UX-B13, UX-D6). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
+        android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
-    android:orientation="vertical"
-    android:paddingTop="48dp"
-    tools:context=".ui.estudiante.chat.EstudianteChatFragment">
+    android:orientation="vertical">
 
-    <LinearLayout
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/layout_encabezado" />
+
+    <include
+        android:id="@+id/buscador"
+        layout="@layout/layout_buscador"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_buscador"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/margen_pantalla" />
+
+    <include
+        android:id="@+id/chips"
+        layout="@layout/layout_fila_chips"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="20dp">
+        android:layout_marginTop="8dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/colorPrimary"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.1" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/title_estudiante_chat"
-            android:textColor="@color/colorOnSurface"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/subtitle_estudiante_chat"
-            android:textColor="@color/colorOnSurfaceVariant"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <com.google.android.material.chip.ChipGroup
-        android:id="@+id/chipGroupChatEst"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:paddingHorizontal="20dp"
-        app:singleSelection="true"
-        app:singleLine="true">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipChatTodosEst"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/chip_chat_todos"
-            android:checked="true" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipChatGruposEst"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/chip_chat_grupos" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipChatPrivadosEst"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/chip_chat_privados" />
-    </com.google.android.material.chip.ChipGroup>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvSalasEstudiante"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollChat"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginTop="12dp"
-        android:clipToPadding="false"
-        android:paddingHorizontal="20dp"
-        android:paddingBottom="100dp" />
+        android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/tvSinSalasEstudiante"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:padding="24dp"
-        android:text="No hay conversaciones por ahora"
-        android:textColor="@color/colorOnSurfaceVariant"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margen_pantalla">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaSalas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <include
+                android:id="@+id/estadoVacio"
+                layout="@layout/layout_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

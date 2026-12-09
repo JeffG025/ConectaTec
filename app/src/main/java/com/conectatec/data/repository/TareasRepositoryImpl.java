@@ -2,6 +2,9 @@ package com.conectatec.data.repository;
 
 import com.conectatec.data.model.Bloque;
 import com.conectatec.data.model.Entrega;
+import com.conectatec.data.model.EntregaPendiente;
+import com.conectatec.data.model.Grupo;
+import com.conectatec.data.model.Miembro;
 import com.conectatec.data.model.Tarea;
 
 import java.util.ArrayList;
@@ -10,27 +13,35 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+// Datos de prueba de tareas: las entregas salen de los mismos alumnos que muestra Miembros.
+// TODO: reemplazar por llamadas a TareasService cuando el servidor esté listo.
 @Singleton
 public class TareasRepositoryImpl implements TareasRepository {
 
     private static final List<Tarea> DATASET = new ArrayList<>();
 
     static {
-        DATASET.add(new Tarea(1,  "Práctica 1: Layouts",     Tarea.TIPO_TAREA,    Tarea.EST_EN_CURSO,   1, 1, "01/02/2026", "10/05/2026", 18, 12));
-        DATASET.add(new Tarea(2,  "Examen Parcial 1",         Tarea.TIPO_EXAMEN,   Tarea.EST_COMPLETADA, 1, 1, "15/02/2026", "28/02/2026", 18, 18));
-        DATASET.add(new Tarea(3,  "Proyecto Final",           Tarea.TIPO_PROYECTO, Tarea.EST_EN_CURSO,   1, 2, "01/03/2026", "30/05/2026", 18,  5));
-        DATASET.add(new Tarea(4,  "Trabajo de investigación", Tarea.TIPO_TRABAJO,  Tarea.EST_EN_CURSO,   1, 3, "10/04/2026", "25/05/2026", 18,  8));
-        DATASET.add(new Tarea(5,  "Tarea 1: Modelo ER",       Tarea.TIPO_TAREA,    Tarea.EST_COMPLETADA, 2, 1, "20/01/2026", "05/02/2026", 16, 16));
-        DATASET.add(new Tarea(6,  "Examen parcial 2",         Tarea.TIPO_EXAMEN,   Tarea.EST_EN_CURSO,   2, 2, "15/03/2026", "12/05/2026", 16,  0));
-        DATASET.add(new Tarea(7,  "Tarea 5: Integrales",      Tarea.TIPO_TAREA,    Tarea.EST_VENCIDA,    3, 1, "01/02/2026", "20/04/2026", 13,  9));
-        DATASET.add(new Tarea(8,  "Tarea 6: Series",          Tarea.TIPO_TAREA,    Tarea.EST_EN_CURSO,   3, 2, "10/04/2026", "08/05/2026", 13,  4));
+        DATASET.add(new Tarea(1, "Práctica 1: Layouts",      Tarea.TIPO_TAREA,    Tarea.EST_EN_CURSO,   1, 1, "01/02/2026", "10/05/2026", 6, 4));
+        DATASET.add(new Tarea(2, "Examen parcial 1",         Tarea.TIPO_EXAMEN,   Tarea.EST_COMPLETADA, 1, 1, "15/02/2026", "28/02/2026", 6, 6));
+        DATASET.add(new Tarea(3, "Práctica 2: RecyclerView", Tarea.TIPO_TAREA,    Tarea.EST_EN_CURSO,   1, 2, "01/03/2026", "15/05/2026", 6, 3));
+        DATASET.add(new Tarea(4, "Trabajo de investigación", Tarea.TIPO_TRABAJO,  Tarea.EST_EN_CURSO,   1, 3, "10/04/2026", "25/05/2026", 6, 2));
+        DATASET.add(new Tarea(5, "Proyecto final",           Tarea.TIPO_PROYECTO, Tarea.EST_EN_CURSO,   1, 4, "20/04/2026", "30/05/2026", 6, 1));
+        DATASET.add(new Tarea(6, "Tarea 1: Modelo ER",       Tarea.TIPO_TAREA,    Tarea.EST_COMPLETADA, 2, 1, "20/01/2026", "05/02/2026", 6, 6));
+        DATASET.add(new Tarea(7, "Examen parcial 2",         Tarea.TIPO_EXAMEN,   Tarea.EST_EN_CURSO,   2, 2, "15/03/2026", "12/05/2026", 6, 2));
+        DATASET.add(new Tarea(8, "Normalización",            Tarea.TIPO_TRABAJO,  Tarea.EST_EN_CURSO,   2, 2, "20/03/2026", "18/05/2026", 6, 3));
+        DATASET.add(new Tarea(9, "Tarea 5: Integrales",      Tarea.TIPO_TAREA,    Tarea.EST_VENCIDA,    3, 1, "01/02/2026", "20/04/2026", 6, 4));
+        DATASET.add(new Tarea(10, "Tarea 6: Series",         Tarea.TIPO_TAREA,    Tarea.EST_EN_CURSO,   3, 2, "10/04/2026", "08/05/2026", 6, 2));
     }
 
-    private static final String[][] NOMBRES_POR_GRUPO = {
-            {"Ana López",    "Bruno García",  "Carla Méndez", "Diego Ruiz",   "Elena Torres", "Fernando Vega"},
-            {"Gabriela Luna","Héctor Pérez",  "Isabel Romero","Javier Castro","Karla Soto",   "Luis Mendoza"},
-            {"María Reyes",  "Néstor Aguilar","Olivia Cano",  "Pablo Núñez",  "Quetzal Ríos", "Rocío Salinas"}
+    // Nombre temático de cada bloque por grupo; el número sale de la posición
+    private static final String[][] BLOQUES = {
+            {"Fundamentos", "Interfaces y layouts", "Fragments y navegación", "Proyecto final"},
+            {"Modelo entidad-relación", "Modelo relacional"},
+            {"Integral indefinida", "Series"}
     };
+
+    private static final String[] COMENTARIOS = {
+            "Adjunto el documento con lo solicitado.", null, "Entrego antes de la fecha límite.", null, null, null};
 
     @Inject
     public TareasRepositoryImpl() {}
@@ -38,17 +49,21 @@ public class TareasRepositoryImpl implements TareasRepository {
     @Override
     public List<Bloque> getBloques(int grupoId) throws Exception {
         Thread.sleep(300);
-        int t1, t2, t3;
-        switch (grupoId) {
-            case 1: t1 = 2; t2 = 1; t3 = 1; break;
-            case 2: t1 = 1; t2 = 1; t3 = 0; break;
-            case 3: t1 = 1; t2 = 1; t3 = 0; break;
-            default: t1 = 0; t2 = 0; t3 = 0; break;
-        }
         List<Bloque> lista = new ArrayList<>();
-        lista.add(new Bloque(1, 1, "Bloque 1", t1));
-        lista.add(new Bloque(2, 2, "Bloque 2", t2));
-        lista.add(new Bloque(3, 3, "Bloque 3", t3));
+        String[] nombres = grupoId >= 1 && grupoId <= BLOQUES.length ? BLOQUES[grupoId - 1] : new String[0];
+        for (int i = 0; i < nombres.length; i++) {
+            int bloqueId = i + 1;
+            int total = 0;
+            int enCurso = 0;
+            for (Tarea t : DATASET) {
+                if (t.grupoId != grupoId || t.bloqueId != bloqueId) continue;
+                total++;
+                if (t.estado.equals(Tarea.EST_EN_CURSO)) enCurso++;
+            }
+            Bloque b = new Bloque(bloqueId, bloqueId, nombres[i], total);
+            b.enCurso = enCurso;
+            lista.add(b);
+        }
         return lista;
     }
 
@@ -66,28 +81,7 @@ public class TareasRepositoryImpl implements TareasRepository {
     public List<Entrega> getEntregas(int tareaId) throws Exception {
         Thread.sleep(300);
         Tarea tarea = buscarPorId(tareaId);
-        int grupoId = (tarea != null) ? tarea.grupoId : 1;
-        int idx = Math.max(0, Math.min(grupoId - 1, NOMBRES_POR_GRUPO.length - 1));
-        String[] nombres = NOMBRES_POR_GRUPO[idx];
-        int baseId = grupoId * 100;
-
-        int[] estados  = {Entrega.ESTADO_ENTREGADA, Entrega.ESTADO_ENTREGADA,
-                          Entrega.ESTADO_CALIFICADA, Entrega.ESTADO_CALIFICADA,
-                          Entrega.ESTADO_BORRADOR,   Entrega.ESTADO_SIN_ENTREGAR};
-        String[] fechas = {"05/05/2026", "06/05/2026", "03/05/2026", "04/05/2026", "—", null};
-        Integer[] notas = {null, null, 92, 78, null, null};
-
-        List<Entrega> lista = new ArrayList<>();
-        for (int i = 0; i < nombres.length; i++) {
-            String[] partes = nombres[i].split(" ");
-            StringBuilder inis = new StringBuilder();
-            for (int j = 0; j < Math.min(2, partes.length); j++) {
-                if (!partes[j].isEmpty()) inis.append(partes[j].charAt(0));
-            }
-            lista.add(new Entrega(baseId + (i + 1), nombres[i],
-                    inis.toString().toUpperCase(), estados[i], fechas[i], notas[i]));
-        }
-        return lista;
+        return tarea == null ? new ArrayList<>() : entregasDe(tarea);
     }
 
     @Override
@@ -105,10 +99,67 @@ public class TareasRepositoryImpl implements TareasRepository {
         return t;
     }
 
+    @Override
+    public List<EntregaPendiente> getPorCalificar() throws Exception {
+        Thread.sleep(300);
+        List<EntregaPendiente> lista = new ArrayList<>();
+        for (Tarea t : DATASET) {
+            String grupo = "";
+            for (Grupo g : GruposRepositoryImpl.todos()) if (g.id == t.grupoId) grupo = g.nombre;
+            for (Entrega e : entregasDe(t)) {
+                if (e.estado == Entrega.ESTADO_ENTREGADA) lista.add(new EntregaPendiente(e, t, grupo));
+            }
+        }
+        return lista;
+    }
+
     public static Tarea buscarPorId(int id) {
         for (Tarea t : DATASET) {
             if (t.id == id) return t;
         }
         return null;
+    }
+
+    public static List<Tarea> todas() {
+        return new ArrayList<>(DATASET);
+    }
+
+    // Las primeras entregas ya están calificadas, las siguientes esperan calificación y el resto no entregó
+    public static List<Entrega> entregasDe(Tarea tarea) {
+        List<Miembro> alumnos = GruposRepositoryImpl.miembrosDe(tarea.grupoId);
+        int calificadas = tarea.estado.equals(Tarea.EST_COMPLETADA) ? tarea.entregadas : tarea.entregadas / 2;
+        List<Entrega> lista = new ArrayList<>();
+        for (int i = 0; i < alumnos.size(); i++) {
+            Miembro m = alumnos.get(i);
+            Entrega e;
+            if (i < calificadas) {
+                e = new Entrega(m.id, m.nombre, m.iniciales, Entrega.ESTADO_CALIFICADA,
+                        "0" + (3 + i) + "/05/2026", 58 + (i * 9 + tarea.id * 7) % 42);
+            } else if (i < tarea.entregadas) {
+                e = new Entrega(m.id, m.nombre, m.iniciales, Entrega.ESTADO_ENTREGADA,
+                        "0" + (3 + i) + "/05/2026", null);
+            } else {
+                e = new Entrega(m.id, m.nombre, m.iniciales, Entrega.ESTADO_SIN_ENTREGAR, null, null);
+            }
+            e.comentario = COMENTARIOS[i % COMENTARIOS.length];
+            lista.add(e);
+        }
+        return lista;
+    }
+
+    public static int contarTareas(int grupoId) {
+        int n = 0;
+        for (Tarea t : DATASET) if (t.grupoId == grupoId) n++;
+        return n;
+    }
+
+    // Entregas que esperan calificación en todo el grupo
+    public static int porCalificar(int grupoId) {
+        int n = 0;
+        for (Tarea t : DATASET) {
+            if (t.grupoId != grupoId) continue;
+            for (Entrega e : entregasDe(t)) if (e.estado == Entrega.ESTADO_ENTREGADA) n++;
+        }
+        return n;
     }
 }

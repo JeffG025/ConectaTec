@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Línea de escaneo de 2 dp que recorre la foto mientras se verifica (UX-C1). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorPrimaryLight" />
+    <size android:height="2dp" />
+</shape>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Perfil común a los tres roles (UX-E1): cabecera con avatar de 96 dp, Preferencias y Cuenta. Se configura con PerfilComun. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/margen_pantalla">
+
+    <FrameLayout
+        android:id="@+id/marcoAvatar"
+        android:layout_width="@dimen/avatar_perfil"
+        android:layout_height="@dimen/avatar_perfil"
+        android:layout_gravity="center_horizontal"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/tvAvatar"
+            style="@style/Widget.ConectaTec.Avatar"
+            android:layout_width="@dimen/avatar_perfil"
+            android:layout_height="@dimen/avatar_perfil"
+            android:background="@drawable/bg_avatar_perfil"
+            tools:text="LR" />
+
+        <ImageView
+            android:id="@+id/ivFotoPerfil"
+            android:layout_width="@dimen/avatar_perfil"
+            android:layout_height="@dimen/avatar_perfil"
+            android:background="@drawable/bg_avatar_perfil"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:layout_width="@dimen/avatar_indicador_camara"
+            android:layout_height="@dimen/avatar_indicador_camara"
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_indicador_camara">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_camara"
+                app:tint="@color/colorOnPrimary" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.ConectaTec.TituloInterno"
+        tools:text="Luis Miguel Ramírez" />
+
+    <TextView
+        android:id="@+id/tvCorreo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario"
+        tools:text="luis.ramirez@tecnm.mx" />
+
+    <TextView
+        android:id="@+id/chipRol"
+        style="@style/Widget.ConectaTec.ChipRol"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        tools:text="Admin" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_secciones"
+        android:layout_marginBottom="8dp"
+        android:accessibilityHeading="true"
+        android:text="@string/perfil_preferencias"
+        android:textAppearance="@style/TextAppearance.ConectaTec.EtiquetaSeccion" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/filaNotificaciones"
+                layout="@layout/item_ajuste"
+                android:visibility="gone" />
+
+            <View
+                android:id="@+id/divisorNotificaciones"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/colorDivider"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/filaTema"
+                layout="@layout/item_ajuste" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/colorDivider" />
+
+            <include
+                android:id="@+id/filaAnimaciones"
+                layout="@layout/item_ajuste" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/separacion_secciones"
+        android:layout_marginBottom="8dp"
+        android:accessibilityHeading="true"
+        android:text="@string/perfil_cuenta"
+        android:textAppearance="@style/TextAppearance.ConectaTec.EtiquetaSeccion" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include
+            android:id="@+id/filaCerrarSesion"
+            layout="@layout/item_ajuste" />
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

@@ -20,11 +20,12 @@ android {
     buildTypes {
         debug {
             // 10.0.2.2 = localhost de tu máquina desde el emulador
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:8080/\"")
+            // API en Render. API local: ./gradlew assembleDebug -PapiUrl=http://10.0.2.2:8080/
+            buildConfigField("String", "BASE_URL", "\"${project.findProperty("apiUrl") ?: "https://conectatec-api.onrender.com/"}\"")
             isDebuggable = true
         }
         release {
-            buildConfigField("String", "BASE_URL", "\"https://tu-servidor.com/\"")
+            buildConfigField("String", "BASE_URL", "\"${project.findProperty("apiUrl") ?: "https://conectatec-api.onrender.com/"}\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -67,6 +68,9 @@ dependencies {
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
 
+    // Notificaciones locales en segundo plano
+    implementation(libs.work.runtime)
+
     // Lifecycle
     implementation(libs.lifecycle.viewmodel)
     implementation(libs.lifecycle.livedata)
@@ -105,6 +109,10 @@ dependencies {
 
     // ML Kit — Escaneo QR
     implementation(libs.mlkit.barcode)
+
+    // ML Kit — Detección de rostro en la foto de perfil (modelo incluido, funciona sin internet)
+    implementation(libs.mlkit.face)
+    implementation("androidx.exifinterface:exifinterface:1.3.7")
 
 
     implementation(libs.lottie)

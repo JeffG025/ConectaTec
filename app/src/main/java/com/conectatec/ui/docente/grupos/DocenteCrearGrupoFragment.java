@@ -1,8 +1,6 @@
 package com.conectatec.ui.docente.grupos;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,26 +8,30 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
+import com.conectatec.R;
 import com.conectatec.databinding.FragmentDocenteCrearGrupoBinding;
-import com.conectatec.ui.common.EntradaAnimator;
-import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.textfield.TextInputEditText;
+import com.conectatec.ui.common.componentes.Avatar;
+import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.Envio;
+import com.conectatec.ui.common.componentes.Formulario;
+import com.conectatec.ui.common.componentes.Margenes;
+import com.conectatec.ui.common.componentes.TextoCambiado;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-03 Nuevo grupo: vista previa en vivo y «Crear grupo» habilitado con nombre y materia (UX-F4, UX-A7).
 @AndroidEntryPoint
 public class DocenteCrearGrupoFragment extends Fragment {
 
-    private static final String CHARSET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    @javax.inject.Inject com.conectatec.data.repository.GruposRepository repositorio;
 
     private FragmentDocenteCrearGrupoBinding binding;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteCrearGrupoBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -38,95 +40,54 @@ public class DocenteCrearGrupoFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        setupLivePreview();
-        setupListeners();
-        EntradaAnimator.animar(
-            binding.cardPreviewGrupo,
-            binding.containerFormGrupoNuevo,
-            binding.btnCrearGrupoNuevo
-        );
+        Formulario.protegerSalida(this, binding.encabezado, getString(R.string.doc_nuevo_grupo),
+                getString(R.string.nav_grupos), () -> !nombre().isEmpty() || !materia().isEmpty()
+                        || !Formulario.texto(binding.etDescripcion).isEmpty());
+        Margenes.sobreNavegacion(binding.scrollFormulario);
+
+        TextoCambiado alEscribir = new TextoCambiado(this::actualizar);
+        binding.etNombre.addTextChangedListener(alEscribir);
+        binding.etMateria.addTextChangedListener(alEscribir);
+        binding.etNombre.setOnFocusChangeListener((v, foco) -> { if (!foco) validar(); });
+        binding.etMateria.setOnFocusChangeListener((v, foco) -> { if (!foco) validar(); });
+        actualizar();
+
+        binding.btnCrear.setOnClickListener(v -> {
+            if (!validar()) return;
+            String nombreGrupo = nombre();
+            String materiaGrupo = materia();
+            String descripcion = Formulario.texto(binding.etDescripcion);
+            Envio.enviar(this, binding.btnCrear,
+                    () -> repositorio.crear(nombreGrupo, materiaGrupo, descripcion), () -> {
+                Avisos.mostrar(requireActivity().findViewById(android.R.id.content), getString(R.string.doc_grupo_creado));
+                NavHostFragment.findNavController(this).popBackStack();
+            });
+        });
     }
 
-    private void setupLivePreview() {
-        TextWatcher watcher = new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
-            @Override public void afterTextChanged(Editable s) { actualizarPreview(); }
-        };
-        binding.etNombreGrupoNuevo.addTextChangedListener(watcher);
-        binding.etMateriaGrupoNuevo.addTextChangedListener(watcher);
+    // La vista previa muestra lo escrito; sin nombre no muestra «?» como inicial
+    private void actualizar() {
+        String n = nombre();
+        binding.previa.tvInsignia.setText(n.isEmpty() ? "" : Avatar.iniciales(n));
+        binding.previa.tvTituloPrevia.setText(n.isEmpty() ? getString(R.string.doc_campo_nombre_grupo) : n);
+        binding.previa.tvDetallePrevia.setText(getString(R.string.doc_previa_grupo,
+                materia().isEmpty() ? getString(R.string.doc_campo_materia) : materia()));
+        binding.btnCrear.setEnabled(!n.isEmpty() && !materia().isEmpty());
+        if (binding.tilNombre.getError() != null || binding.tilMateria.getError() != null) validar();
     }
 
-    private void actualizarPreview() {
-        String nombre = getText(binding.etNombreGrupoNuevo);
-        String materia = getText(binding.etMateriaGrupoNuevo);
-
-        binding.tvPreviewInicialesGrupo.setText(iniciales(nombre));
-        binding.tvPreviewNombreGrupo.setText(nombre.isEmpty() ? "Nombre del grupo" : nombre);
-        binding.tvPreviewMateriaGrupo.setText(materia.isEmpty() ? "Materia" : materia);
+    // Nombre y materia de 3 a 60 caracteres (UX-F4)
+    private boolean validar() {
+        boolean nombreOk = nombre().length() >= 3;
+        boolean materiaOk = materia().length() >= 3;
+        binding.tilNombre.setError(nombreOk || nombre().isEmpty() ? null : getString(R.string.doc_error_nombre_grupo));
+        binding.tilMateria.setError(materiaOk || materia().isEmpty() ? null : getString(R.string.doc_error_materia));
+        return nombreOk && materiaOk;
     }
 
-    private void setupListeners() {
-        binding.btnBackCrearGrupo.setOnClickListener(v ->
-                Navigation.findNavController(v).navigateUp());
-        binding.btnCrearGrupoNuevo.setOnClickListener(v -> intentarCrearGrupo());
-        binding.btnListoCrearGrupo.setOnClickListener(v ->
-                Navigation.findNavController(requireView()).navigateUp());
-    }
+    private String nombre() { return Formulario.texto(binding.etNombre); }
 
-    private void intentarCrearGrupo() {
-        String nombre = getText(binding.etNombreGrupoNuevo);
-        String materia = getText(binding.etMateriaGrupoNuevo);
-
-        if (nombre.isEmpty()) {
-            binding.etNombreGrupoNuevo.setError("Campo requerido");
-            binding.etNombreGrupoNuevo.requestFocus();
-            return;
-        }
-        if (materia.isEmpty()) {
-            binding.etMateriaGrupoNuevo.setError("Campo requerido");
-            binding.etMateriaGrupoNuevo.requestFocus();
-            return;
-        }
-
-        // TODO: llamar a GrupoService.crearGrupo(nombre, materia, descripcion)
-        mostrarExito(nombre, generarCodigo());
-    }
-
-    private void mostrarExito(String nombre, String codigo) {
-        binding.cardPreviewGrupo.setVisibility(View.GONE);
-        binding.tvContextoCrearGrupo.setVisibility(View.GONE);
-        binding.containerFormGrupoNuevo.setVisibility(View.GONE);
-        binding.layoutExitoGrupoNuevo.setVisibility(View.VISIBLE);
-        binding.tvNombreGrupoExito.setText(nombre);
-        binding.tvCodigoUnionNuevo.setText("TC-" + codigo);
-        binding.btnCrearGrupoNuevo.setVisibility(View.GONE);
-        binding.btnListoCrearGrupo.setVisibility(View.VISIBLE);
-        Snackbar.make(requireView(), "¡Grupo creado exitosamente!", Snackbar.LENGTH_SHORT).show();
-    }
-
-    private String iniciales(String nombre) {
-        if (nombre.isEmpty()) return "?";
-        String[] palabras = nombre.trim().split("\\s+");
-        if (palabras.length >= 2) {
-            return "" + Character.toUpperCase(palabras[0].charAt(0))
-                      + Character.toUpperCase(palabras[1].charAt(0));
-        }
-        return String.valueOf(Character.toUpperCase(nombre.charAt(0)));
-    }
-
-    private String generarCodigo() {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 4; i++) {
-            sb.append(CHARSET.charAt((int) (Math.random() * CHARSET.length())));
-        }
-        return sb.toString();
-    }
-
-    private String getText(TextInputEditText et) {
-        CharSequence cs = et.getText();
-        return cs != null ? cs.toString().trim() : "";
-    }
+    private String materia() { return Formulario.texto(binding.etMateria); }
 
     @Override
     public void onDestroyView() {

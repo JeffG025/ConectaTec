@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra para escribir: Adjuntar y Enviar de 48 dp a los lados del campo (UX-F2, UX-C3). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorSurface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="@dimen/margen_pantalla"
+    android:paddingBottom="8dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAdjuntar"
+        style="@style/Widget.ConectaTec.BotonIcono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/cd_adjuntar"
+        app:icon="@drawable/ic_adjuntar"
+        app:iconTint="@color/colorOnSurfaceVariant" />
+
+    <EditText
+        android:id="@+id/etMensaje"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_buscador"
+        android:hint="@string/hint_mensaje"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences"
+        android:maxLines="4"
+        android:minHeight="@dimen/alto_buscador"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="@color/colorOnSurface"
+        android:textColorHint="@color/colorOnSurfaceVariant"
+        android:textSize="@dimen/texto_campo" />
+
+    <ImageButton
+        android:id="@+id/btnEnviar"
+        android:layout_width="@dimen/area_tactil"
+        android:layout_height="@dimen/area_tactil"
+        android:background="@drawable/bg_circulo_primario"
+        android:contentDescription="@string/cd_enviar"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_enviar"
+        app:tint="@color/colorOnPrimary" />
+</LinearLayout>

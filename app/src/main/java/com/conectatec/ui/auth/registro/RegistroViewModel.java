@@ -15,6 +15,17 @@ public class RegistroViewModel extends ViewModel {
     private String correo;
     private String contrasena;
 
+    private String apellidos;
+    private String numeroControl;
+    private String mensajeError;
+
+    public String getApellidos()                  { return apellidos; }
+    public void setApellidos(String apellidos)    { this.apellidos = apellidos; }
+    public String getNumeroControl()              { return numeroControl; }
+    public void setNumeroControl(String numero)   { this.numeroControl = numero; }
+    public String getMensajeError()               { return mensajeError; }
+    public void setMensajeError(String mensaje)   { this.mensajeError = mensaje; }
+
     // Paso 2 — foto de perfil
     private Uri fotoUri;
 
@@ -30,4 +41,10 @@ public class RegistroViewModel extends ViewModel {
 
     public Uri getFotoUri()            { return fotoUri; }
     public void setFotoUri(Uri uri)    { this.fotoUri = uri; }
+
+    // Motivo real del rechazo de la foto que muestra Registro fallido (UX-C1)
+    private int motivoRechazo;
+
+    public int getMotivoRechazo()            { return motivoRechazo; }
+    public void setMotivoRechazo(int motivo) { this.motivoRechazo = motivo; }
 }

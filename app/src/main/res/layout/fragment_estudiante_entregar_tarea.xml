@@ -1,215 +1,121 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- EST-08 Entregar tarea: respuesta con contador, hasta 5 archivos con Quitar y «Confirmar entrega» (UX-B12, UX-C3, UX-F4). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
-    tools:context=".ui.estudiante.tareas.EstudianteEntregarTareaFragment">
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/layout_encabezado" />
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollFormulario"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="100dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/margen_pantalla">
 
-            <!-- Header back -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/colorSurface"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="48dp"
-                android:paddingBottom="14dp">
-
-                <ImageView
-                    android:id="@+id/btnVolverEntregarEst"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:padding="6dp"
-                    android:src="@drawable/ic_arrow_left"
-                    app:tint="@color/colorOnSurface"
-                    android:contentDescription="@string/cd_volver" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_name"
-                        android:textColor="@color/colorPrimary"
-                        android:textSize="9sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.18" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Entregar tarea"
-                        android:textColor="@color/colorOnSurface"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="3dp"
-                android:background="@color/colorPrimary" />
-
-            <!-- Card título de la tarea -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                app:cardBackgroundColor="@color/colorSurface"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/colorBorder"
-                app:strokeWidth="1.5dp">
+                android:layout_height="wrap_content">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/relleno_tarjeta">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="TAREA A ENTREGAR"
-                        android:textColor="@color/colorOnSurfaceVariant"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:letterSpacing="0.12" />
-
-                    <TextView
-                        android:id="@+id/tvTituloEntregarEst"
+                        android:id="@+id/tvTituloTarea"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="@color/colorOnSurface"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
+                        tools:text="Práctica 3: Fragments" />
 
-                    <TextView
-                        android:id="@+id/tvFechaLimiteEntregarEst"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="@color/colorError"
-                        android:textSize="13sp" />
+                    <include
+                        android:id="@+id/lineaFecha"
+                        layout="@layout/item_linea_icono" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Campo de respuesta -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginBottom="6dp"
-                android:text="Tu respuesta"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:textSize="12sp" />
-
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/tilRespuesta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:hint="Escribe tu respuesta o explicación"
-                app:boxBackgroundColor="@color/colorSurface"
-                app:boxCornerRadiusBottomEnd="10dp"
-                app:boxCornerRadiusBottomStart="10dp"
-                app:boxCornerRadiusTopEnd="10dp"
-                app:boxCornerRadiusTopStart="10dp"
-                app:boxStrokeColor="@color/colorBorder"
-                app:boxStrokeWidth="1dp">
+                android:layout_marginTop="@dimen/separacion_campos"
+                android:hint="@string/est_tu_respuesta"
+                app:counterEnabled="true"
+                app:counterMaxLength="1000">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etRespuestaEntregarEst"
+                    android:id="@+id/etRespuesta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="top|start"
+                    android:gravity="top"
                     android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="5"
-                    android:paddingVertical="12dp"
-                    android:textColor="@color/colorOnSurface"
-                    android:textSize="14sp" />
+                    android:maxLength="1000"
+                    android:maxLines="6"
+                    android:minLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Botones de adjuntar -->
+            <TextView
+                android:id="@+id/tvArchivos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/separacion_campos"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
+                tools:text="Archivos (2 de 5)" />
+
+            <LinearLayout
+                android:id="@+id/contenedorArchivos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="14dp"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAdjuntarArchivoEst"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:id="@+id/btnAdjuntar"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Adjuntar archivo"
-                    android:textSize="12sp"
-                    app:cornerRadius="10dp"
-                    app:icon="@drawable/ic_paperclip"
-                    app:iconGravity="textStart"
-                    app:iconSize="18dp"
-                    app:strokeColor="@color/colorBorder" />
+                    android:contentDescription="@string/cd_adjuntar"
+                    android:text="@string/doc_adjuntar"
+                    app:icon="@drawable/ic_adjuntar" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnTomarFotoEst"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:id="@+id/btnFoto"
+                    style="?attr/materialButtonOutlinedStyle"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="Tomar foto"
-                    android:textSize="12sp"
-                    app:cornerRadius="10dp"
-                    app:strokeColor="@color/colorBorder" />
+                    android:text="@string/est_tomar_foto"
+                    app:icon="@drawable/ic_camara" />
             </LinearLayout>
 
-            <!-- Lista de adjuntos seleccionados -->
-            <LinearLayout
-                android:id="@+id/containerAdjuntosEst"
+            <include
+                android:id="@+id/botonConfirmar"
+                layout="@layout/layout_boton_carga"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnConfirmarEntregaEst"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="20dp"
-                android:text="Confirmar entrega"
-                android:textColor="@color/white"
-                android:textStyle="bold"
-                app:backgroundTint="@color/colorPrimary"
-                app:cornerRadius="10dp" />
+                android:layout_marginTop="16dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

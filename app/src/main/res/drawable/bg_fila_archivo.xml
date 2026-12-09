@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo de la fila de archivo adjunto: relleno de campo con esquinas de 12 dp (UX-C3). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/colorSurfaceVariant" />
+    <corners android:radius="@dimen/esquina_campo" />
+</shape>

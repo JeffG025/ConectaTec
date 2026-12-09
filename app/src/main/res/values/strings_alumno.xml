@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo Alumno (EST-01 a EST-11), según UX-A4, UX-C5 y UX-F4. -->
+<resources>
+
+    <!-- EST-01 Inicio -->
+    <string name="est_proximas">Próximas a vencer</string>
+    <string name="est_mis_grupos">Mis grupos</string>
+    <string name="est_vence_hoy">Hoy</string>
+    <plurals name="est_en_dias">
+        <item quantity="one">En %d día</item>
+        <item quantity="other">En %d días</item>
+    </plurals>
+    <string name="est_sin_proximas">No tienes tareas por vencer</string>
+
+    <!-- EST-02 / EST-03 Grupos -->
+    <plurals name="est_n_grupos">
+        <item quantity="one">%d grupo</item>
+        <item quantity="other">%d grupos</item>
+    </plurals>
+    <string name="est_te_uniste_el">Te uniste el</string>
+    <string name="est_companeros">Compañeros</string>
+    <string name="est_n_inscritos">%1$d inscritos</string>
+    <string name="est_tareas_grupo">Tareas del grupo</string>
+
+    <!-- EST-04 / EST-05 Unirse y escanear -->
+    <string name="est_unirse_texto">Escanea el código QR que te compartió tu docente o escribe el código del grupo.</string>
+    <string name="est_escanear_qr">Escanear QR</string>
+    <string name="est_o">o</string>
+    <string name="est_campo_codigo">Código del grupo</string>
+    <string name="est_ayuda_codigo">Formato TC-XXXX, en mayúsculas</string>
+    <string name="est_unirme">Unirme</string>
+    <string name="est_codigo_invalido">Código no válido</string>
+    <string name="est_te_uniste_grupo">Te uniste al grupo</string>
+    <string name="est_apunta_qr">Apunta al código QR del grupo</string>
+    <string name="est_deteccion_automatica">La detección es automática</string>
+    <string name="est_escribir_codigo">Escribir código</string>
+    <string name="est_permiso_camara_texto">Para escanear el código QR, permite el acceso a la cámara en Ajustes.</string>
+    <string name="est_camara_error">No se pudo iniciar la cámara</string>
+
+    <!-- EST-06 a EST-08 Tareas -->
+    <string name="est_n_pendientes">%1$d pendientes</string>
+    <string name="est_filtro_pendientes">Pendientes</string>
+    <string name="est_filtro_entregadas">Entregadas</string>
+    <string name="est_filtro_calificadas">Calificadas</string>
+    <string name="est_filtro_vencidas">Vencidas</string>
+    <string name="est_vence_en">%1$s · %2$s</string>
+    <string name="est_vence_el_hora">Vence el %1$s a las %2$s</string>
+    <string name="est_descripcion">Descripción</string>
+    <string name="est_archivos_tarea">Archivos de la tarea</string>
+    <string name="est_entregar_tarea">Entregar tarea</string>
+    <string name="est_calificacion">Calificación</string>
+    <string name="est_n_de_100">%1$s/100</string>
+    <string name="est_tu_respuesta">Tu respuesta</string>
+    <string name="est_archivos_n">Archivos (%1$d de %2$d)</string>
+    <string name="est_tomar_foto">Tomar foto</string>
+    <string name="est_confirmar_entrega">Confirmar entrega</string>
+    <string name="est_tarea_entregada">Tarea entregada</string>
+
+</resources>

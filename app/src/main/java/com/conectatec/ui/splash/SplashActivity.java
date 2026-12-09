@@ -5,48 +5,53 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.conectatec.data.SessionManager;
 import com.conectatec.databinding.ActivitySplashBinding;
 import com.conectatec.ui.auth.LoginActivity;
+import com.conectatec.ui.common.Sesion;
+
+import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/**
- * Pantalla de carga inicial.
- * Aquí se verificará si el usuario ya tiene sesión activa (JWT guardado).
- * Si hay token válido → redirige al Main del rol correspondiente.
- * Si no hay token → redirige a LoginActivity.
- */
+// AUT-01: verifica la sesión guardada y abre el módulo del rol sin mostrar Login (UX-A2).
 @AndroidEntryPoint
 public class SplashActivity extends AppCompatActivity {
 
-    private static final int SPLASH_DELAY_MS = 2000;
+    // Tiempo mínimo en pantalla para que el logotipo no parpadee
+    private static final int ESPERA_MINIMA_MS = 800;
+
+    @Inject SessionManager sessionManager;
+
     private ActivitySplashBinding binding;
+    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // TODO: verificar SessionManager
-            // Si hay token → detectar rol → ir al Main correspondiente
-            // Por ahora siempre va al Login
-            irALogin();
-        }, SPLASH_DELAY_MS);
+        handler.postDelayed(this::decidirDestino, ESPERA_MINIMA_MS);
     }
 
-    private void irALogin() {
+    private void decidirDestino() {
+        // TODO: llamar a AuthService.validarToken() y, si expiró, abrir Login con LoginActivity.EXTRA_SESION_EXPIRADA
+        String jwt = sessionManager.getJwt();
+        if (jwt != null && Sesion.abrirModulo(this, sessionManager.getRol())) return;
+
         startActivity(new Intent(this, LoginActivity.class));
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        finish(); // Splash no regresa al backstack
+        finish();
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacksAndMessages(null);
         binding = null;
     }
 }

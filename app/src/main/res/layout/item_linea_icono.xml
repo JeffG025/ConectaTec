@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dato con ícono de 20 dp y texto (grupo, docente, bloque o fecha de una tarea). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="32dp"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/ivIconoLinea"
+        android:layout_width="@dimen/icono_tipo"
+        android:layout_height="@dimen/icono_tipo"
+        android:importantForAccessibility="no"
+        app:tint="@color/colorOnSurfaceVariant"
+        tools:src="@drawable/ic_school" />
+
+    <TextView
+        android:id="@+id/tvLinea"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.ConectaTec.Cuerpo"
+        tools:text="Programación Móvil 6A" />
+</LinearLayout>

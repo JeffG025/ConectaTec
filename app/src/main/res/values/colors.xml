@@ -1,60 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta del tema claro según el documento UX (UX-B3, B5–B8, B15). El oscuro está en values-night. -->
 <resources>
 
     <!-- Primario (igual en ambos temas) -->
     <color name="colorPrimary">#1976D2</color>
     <color name="colorPrimaryDark">#1565C0</color>
     <color name="colorPrimaryLight">#42A5F5</color>
-
-    <!-- Fondos (claro) -->
-    <color name="colorBackground">#F2F4F8</color>
-    <color name="colorSurface">#FFFFFF</color>
-    <color name="colorSurfaceVariant">#EAECF0</color>
-
-    <!-- Texto (claro) -->
-    <color name="colorOnSurface">#1A1A1A</color>
-    <color name="colorOnSurfaceVariant">#5A5A6A</color>
     <color name="colorOnPrimary">#FFFFFF</color>
 
-    <!-- Estado (igual en ambos temas) -->
-    <color name="colorError">#CF6679</color>
-    <color name="colorSuccess">#4CAF50</color>
-    <color name="colorWarning">#F57C00</color>
+    <!-- Fondos y superficies -->
+    <color name="colorBackground">#F4F6FA</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorSurfaceVariant">#EEF1F5</color>
+    <color name="colorSurfaceElevated">#FFFFFF</color>
 
-    <!-- Chips de rol (igual en ambos temas) -->
-    <color name="colorChipDocente">#1976D2</color>
-    <color name="colorChipEstudiante">#388E3C</color>
-    <color name="colorChipPendiente">#F57C00</color>
-    <color name="colorChipAdmin">#7B1FA2</color>
+    <!-- Texto e íconos -->
+    <color name="colorOnSurface">#1A1A1A</color>
+    <color name="colorOnSurfaceVariant">#4B5563</color>
+    <color name="colorLink">#1565C0</color>
 
-    <!-- Chat (claro) -->
-    <color name="colorMensajeEnviado">#E3EAF5</color>
-    <color name="colorMensajeRecibido">#FFFFFF</color>
+    <!-- Campos de texto y chips de filtro -->
+    <color name="colorFieldStroke">#6B7280</color>
+    <color name="colorFieldFocus">#1565C0</color>
+    <color name="colorChipOutline">#6B7280</color>
+    <color name="colorHandle">#6B7280</color>
 
-    <!-- Tareas (igual en ambos temas) -->
-    <color name="colorTareaUrgente">#1976D2</color>
-    <color name="colorCalificacion">#4CAF50</color>
+    <!-- Bordes y divisores -->
+    <color name="colorDivider">#E5E7EB</color>
+    <color name="colorBorder">#E5E7EB</color>
 
-    <!-- Divisores (claro) -->
-    <color name="colorDivider">#D0D4DE</color>
-    <color name="colorBorder">#C8CCD8</color>
+    <!-- Mensajes del sistema -->
+    <color name="colorError">#C62828</color>
+    <color name="colorSuccess">#2E7D32</color>
+    <color name="colorWarning">#B45309</color>
+
+    <!-- Fondos tenues para avisos de error y de espera (contraste del texto ≥ 4.5:1) -->
+    <color name="colorErrorFondo">#FDECEA</color>
+    <color name="colorWarningFondo">#FCEBD9</color>
+
+    <!-- Chips de estado (UX-B5, iguales en ambos temas) -->
+    <color name="colorEstadoCompletada">#2E7D32</color>
+    <color name="colorEstadoVencida">#C62828</color>
+    <color name="colorEstadoPendiente">#B45309</color>
+    <color name="colorEstadoEnCurso">#1565C0</color>
+    <color name="colorEstadoInactivo">#616161</color>
+
+    <!-- Chips de rol delineados (UX-B6) -->
+    <color name="colorRolAdmin">#7B1FA2</color>
+    <color name="colorRolDocente">#1565C0</color>
+    <color name="colorRolEstudiante">#2E7D32</color>
+    <color name="colorRolPendiente">#B45309</color>
+
+    <!-- Tipos de tarea (UX-B7) -->
+    <color name="colorTipoTarea">#1565C0</color>
+    <color name="colorTipoTrabajo">#00796B</color>
+    <color name="colorTipoExamen">#AD1457</color>
+    <color name="colorTipoProyecto">#3949AB</color>
+
+    <!-- Rangos de calificación en gráficas (UX-B8) -->
+    <color name="colorCalifBaja">#C62828</color>
+    <color name="colorCalifMedia">#B45309</color>
+    <color name="colorCalifBuena">#1565C0</color>
+    <color name="colorCalifAlta">#2E7D32</color>
+    <color name="colorDonaVacia">#E5E7EB</color>
+
+    <!-- Chat (UX-B8) -->
+    <color name="colorBurbujaEnviada">#1565C0</color>
+    <color name="colorBurbujaRecibida">#E3E8EF</color>
+    <color name="colorOnBurbujaEnviada">#FFFFFF</color>
+
+    <!-- Snackbar (UX-B15) -->
+    <color name="colorSnackbarFondo">#2C2C2C</color>
+    <color name="colorSnackbarTexto">#FFFFFF</color>
+    <color name="colorSnackbarAccion">#90CAF9</color>
+
+    <!-- Barra de navegación (UX-A1) -->
+    <color name="nav_screen_bg">#F4F6FA</color>
+    <color name="nav_container_bg">#FFFFFF</color>
+    <color name="nav_container_stroke">#E5E7EB</color>
+    <color name="nav_circle_inactive">#EEF1F5</color>
+    <color name="nav_circle_active">#1565C0</color>
+    <color name="nav_icon_inactive">#4B5563</color>
+    <color name="nav_icon_active">#FFFFFF</color>
+    <color name="nav_label">#4B5563</color>
+    <color name="nav_label_active">#1565C0</color>
+    <color name="nav_item_active_bg">#EEF1F5</color>
+    <color name="nav_item_border_bg">#E5E7EB</color>
+
+    <!-- Insignia con el número de bloque: fondo primario tenue -->
+    <color name="colorInsigniaFondo">#E3EEFB</color>
+
+    <!-- Tarjeta del código QR: blanca con texto oscuro en ambos temas (UX-C5) -->
+    <color name="colorTextoTarjetaQr">#1A1A1A</color>
 
     <!-- Básicos -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 
-    <!-- Navegación (claro) -->
-    <color name="nav_screen_bg">#F2F4F8</color>
-    <color name="nav_container_bg">#FFFFFF</color>
-    <color name="nav_item_active_bg">#EEF2FA</color>
-    <color name="nav_item_border_bg">#E0E4EE</color>
-    <color name="nav_circle_inactive">#EEF2FA</color>
-    <color name="nav_circle_active">#1565C0</color>
-    <color name="nav_icon_inactive">#8A8A9A</color>
-    <color name="nav_icon_active">#FFFFFF</color>
-    <color name="nav_label">#1A1A1A</color>
-
-    <!-- Dashboard Activity (modo claro) -->
+    <!-- Heredados: se retiran conforme se rehacen las pantallas que los usan -->
+    <color name="colorChipDocente">#1565C0</color>
+    <color name="colorChipEstudiante">#2E7D32</color>
+    <color name="colorChipPendiente">#B45309</color>
+    <color name="colorChipAdmin">#7B1FA2</color>
+    <color name="colorMensajeEnviado">#E3EAF5</color>
+    <color name="colorMensajeRecibido">#FFFFFF</color>
+    <color name="colorTareaUrgente">#1976D2</color>
+    <color name="colorCalificacion">#2E7D32</color>
     <color name="colorDashBg">#F4F6FA</color>
     <color name="colorDashCard">#FFFFFF</color>
     <color name="colorDashPrimary">#6C63FF</color>

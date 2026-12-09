@@ -1,27 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.TecConnect" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Base común a ambos temas; values-night solo cambia el color de los íconos de las barras del sistema -->
+    <style name="Base.Theme.ConectaTec" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Roles de color de Material 3 (UX-B2, UX-B3) -->
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
         <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorPrimaryContainer">@color/colorPrimary</item>
+        <item name="colorOnPrimaryContainer">@color/colorOnPrimary</item>
+        <item name="colorSecondary">@color/colorPrimary</item>
+        <item name="colorOnSecondary">@color/colorOnPrimary</item>
+        <item name="colorSecondaryContainer">@color/colorSurfaceVariant</item>
+        <item name="colorOnSecondaryContainer">@color/colorOnSurface</item>
         <item name="colorSurface">@color/colorSurface</item>
         <item name="colorSurfaceVariant">@color/colorSurfaceVariant</item>
+        <item name="colorSurfaceContainerLowest">@color/colorSurface</item>
+        <item name="colorSurfaceContainerLow">@color/colorSurface</item>
+        <item name="colorSurfaceContainer">@color/colorSurface</item>
+        <item name="colorSurfaceContainerHigh">@color/colorSurface</item>
+        <item name="colorSurfaceContainerHighest">@color/colorSurfaceVariant</item>
         <item name="colorOnSurface">@color/colorOnSurface</item>
         <item name="colorOnSurfaceVariant">@color/colorOnSurfaceVariant</item>
+        <item name="colorOutline">@color/colorFieldStroke</item>
+        <item name="colorOutlineVariant">@color/colorBorder</item>
         <item name="colorError">@color/colorError</item>
         <item name="android:colorBackground">@color/colorBackground</item>
         <item name="android:windowBackground">@color/colorBackground</item>
-        <item name="android:statusBarColor">@color/colorBackground</item>
-        <item name="android:navigationBarColor">@color/colorSurface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- Componentes por defecto (UX-B11 a UX-B15) -->
+        <item name="materialButtonStyle">@style/Widget.ConectaTec.Boton</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.ConectaTec.Boton.Secundario</item>
+        <item name="borderlessButtonStyle">@style/Widget.ConectaTec.Boton.Texto</item>
+        <item name="floatingActionButtonStyle">@style/Widget.ConectaTec.FAB</item>
+        <item name="textInputStyle">@style/Widget.ConectaTec.Campo</item>
+        <item name="materialCardViewStyle">@style/Widget.ConectaTec.Tarjeta</item>
+        <item name="tabStyle">@style/Widget.ConectaTec.Pestanas</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.ConectaTec.Dialogo</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ConectaTec.HojaInferior</item>
+        <item name="snackbarStyle">@style/Widget.ConectaTec.Snackbar</item>
+        <item name="snackbarTextViewStyle">@style/Widget.ConectaTec.Snackbar.Texto</item>
+        <item name="snackbarButtonStyle">@style/Widget.ConectaTec.Snackbar.Accion</item>
+        <item name="colorControlHighlight">@color/pulsacion</item>
+        <!-- Sin tinte azul por elevación: las superficies usan sus colores exactos (UX-B10) -->
+        <item name="elevationOverlayEnabled">false</item>
     </style>
+
+    <style name="Theme.TecConnect" parent="Base.Theme.ConectaTec" />
 
     <!-- Splash sin parpadeo blanco -->
     <style name="Theme.TecConnect.Splash" parent="Theme.TecConnect">
-        <item name="android:windowBackground">@color/colorPrimary</item>
-        <item name="android:statusBarColor">@color/colorPrimary</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
     </style>
 
     <!-- Toolbar -->

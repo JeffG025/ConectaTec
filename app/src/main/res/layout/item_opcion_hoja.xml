@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de 56 dp de una hoja inferior: ícono de 24 dp, texto en 16sp y radio opcional (UX-B1, UX-B14). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/filaOpcion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/alto_fila_ajuste"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margen_pantalla"
+    android:paddingEnd="@dimen/margen_pantalla">
+
+    <ImageView
+        android:id="@+id/ivOpcion"
+        android:layout_width="@dimen/icono"
+        android:layout_height="@dimen/icono"
+        android:importantForAccessibility="no"
+        tools:src="@drawable/ic_sol" />
+
+    <TextView
+        android:id="@+id/tvOpcion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:textColor="@color/colorOnSurface"
+        android:textSize="16sp"
+        tools:text="Claro" />
+
+    <com.google.android.material.radiobutton.MaterialRadioButton
+        android:id="@+id/radioOpcion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+</LinearLayout>

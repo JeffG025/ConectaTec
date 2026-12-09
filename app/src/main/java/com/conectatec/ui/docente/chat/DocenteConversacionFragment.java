@@ -1,48 +1,65 @@
 package com.conectatec.ui.docente.chat;
 
-import android.graphics.Rect;
+import android.net.Uri;
 import android.os.Bundle;
-import android.text.TextUtils;
+import android.provider.OpenableColumns;
+import android.database.Cursor;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.conectatec.R;
 import com.conectatec.data.model.Mensaje;
+import com.conectatec.data.model.Sala;
+import com.conectatec.data.repository.ChatRepository;
 import com.conectatec.databinding.FragmentDocenteConversacionBinding;
 import com.conectatec.ui.common.UiState;
-import com.conectatec.ui.docente.chat.adapter.MensajeDocenteAdapter;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstadoVacio;
+import com.conectatec.ui.common.componentes.Formulario;
+import com.conectatec.ui.common.componentes.ListaMensajes;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import javax.inject.Inject;
+
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-16 Conversación de una sala de grupo o privada (UX-B8, UX-C3, UX-F2).
 @AndroidEntryPoint
 public class DocenteConversacionFragment extends Fragment {
 
+    // En el chat se adjunta un archivo por mensaje: JPG, PNG, PDF o DOCX de hasta 10 MB (UX-C3)
+    private static final List<String> FORMATOS = Arrays.asList("jpg", "jpeg", "png", "pdf", "docx");
+    private static final long PESO_MAXIMO = 4L * 1024 * 1024;
+
+    @Inject ChatRepository chatRepository;
+
     private FragmentDocenteConversacionBinding binding;
-    private MensajeDocenteAdapter adapter;
-    private DocenteConversacionViewModel viewModel;
-    private int salaId;
-    private ViewTreeObserver.OnGlobalLayoutListener keyboardListener;
+    @Inject com.conectatec.data.repository.ArchivosRepository archivosRepo;
+    private com.conectatec.ui.common.ChatEnVivo enVivo;
+    private ListaMensajes lista;
+
+    private final ActivityResultLauncher<String> elegirArchivo =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::adjuntar);
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteConversacionBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -51,130 +68,84 @@ public class DocenteConversacionFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        salaId = (getArguments() != null) ? getArguments().getInt("salaId", 0) : 0;
-        renderHeader();
-        setupRecyclerView();
-        setupListeners();
+        Bundle args = getArguments() == null ? new Bundle() : getArguments();
+        int salaId = args.getInt("salaId");
+        Sala sala = chatRepository.getSala(salaId);
+        String nombre = sala != null ? sala.nombre : args.getString("nombreSala", "");
+        boolean grupo = sala != null && "GRUPO".equals(sala.tipo);
 
-        viewModel = new ViewModelProvider(this).get(DocenteConversacionViewModel.class);
-        observeViewModel();
-        viewModel.cargarMensajes(salaId);
-        setupKeyboardListener();
-    }
+        Encabezado.interno(binding.encabezado, nombre,
+                grupo ? getString(R.string.doc_n_miembros, sala.miembros) : null,
+                v -> Navigation.findNavController(v).navigateUp());
 
-    private void renderHeader() {
-        String nombre;
-        String subtitulo;
-        boolean esGrupo;
-
-        switch (salaId) {
-            case 1: nombre = "Programación Móvil 6A"; subtitulo = "18 miembros"; esGrupo = true;  break;
-            case 2: nombre = "Bases de Datos 4B";     subtitulo = "16 miembros"; esGrupo = true;  break;
-            case 3: nombre = "Cálculo Integral 2A";   subtitulo = "13 miembros"; esGrupo = true;  break;
-            case 4: nombre = "Ana López";             subtitulo = "";            esGrupo = false; break;
-            case 5: nombre = "Diego Ruiz";            subtitulo = "";            esGrupo = false; break;
-            default: nombre = "Conversación";         subtitulo = "";            esGrupo = false; break;
-        }
-
-        binding.tvNombreSalaConversacion.setText(nombre);
-        if (esGrupo) {
-            binding.tvSubtituloSalaConversacion.setVisibility(View.VISIBLE);
-            binding.tvSubtituloSalaConversacion.setText(subtitulo);
-        } else {
-            binding.tvSubtituloSalaConversacion.setVisibility(View.GONE);
-        }
-    }
-
-    private void setupRecyclerView() {
-        adapter = new MensajeDocenteAdapter(new ArrayList<>());
-        LinearLayoutManager lm = new LinearLayoutManager(requireContext());
-        lm.setStackFromEnd(true);
-        binding.rvMensajesChat.setLayoutManager(lm);
-        binding.rvMensajesChat.setAdapter(adapter);
-    }
-
-    private void observeViewModel() {
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            binding.progressBarMensajes.setVisibility(
-                    state instanceof UiState.Loading ? View.VISIBLE : View.GONE);
-            if (state instanceof UiState.Success) {
-                List<Mensaje> mensajes = ((UiState.Success<List<Mensaje>>) state).data;
-                adapter = new MensajeDocenteAdapter(mensajes);
-                binding.rvMensajesChat.setAdapter(adapter);
-                if (adapter.getItemCount() > 0) {
-                    binding.rvMensajesChat.scrollToPosition(adapter.getItemCount() - 1);
-                }
-            } else if (state instanceof UiState.Error) {
-                Snackbar.make(binding.getRoot(),
-                        ((UiState.Error<?>) state).mensaje, Snackbar.LENGTH_LONG).show();
-            }
+        lista = new ListaMensajes(grupo, getString(R.string.doc_hoy));
+        LinearLayoutManager manager = new LinearLayoutManager(requireContext());
+        manager.setStackFromEnd(true);
+        binding.listaMensajes.setLayoutManager(manager);
+        binding.listaMensajes.setAdapter(lista);
+        lista.setAlTocarArchivo(a -> com.conectatec.ui.common.Descargas.abrir(this, archivosRepo, a));
+        enVivo = new com.conectatec.ui.common.ChatEnVivo(this, chatRepository, archivosRepo, salaId, lista, () -> {
+            vacio(false);
+            binding.listaMensajes.scrollToPosition(lista.getItemCount() - 1);
         });
+
+        binding.barra.btnEnviar.setOnClickListener(v -> enviar(Formulario.texto(binding.barra.etMensaje)));
+        binding.barra.btnAdjuntar.setOnClickListener(v -> elegirArchivo.launch("*/*"));
+
+        DocenteConversacionViewModel viewModel = new ViewModelProvider(this).get(DocenteConversacionViewModel.class);
+        viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            if (!(s instanceof UiState.Success)) return;
+            List<Mensaje> mensajes = ((UiState.Success<List<Mensaje>>) s).data;
+            lista.setMensajes(mensajes);
+            vacio(mensajes.isEmpty());
+            binding.listaMensajes.scrollToPosition(Math.max(lista.getItemCount() - 1, 0));
+            enVivo.iniciar(mensajes);
+        });
+        viewModel.cargarMensajes(salaId);
     }
 
-    private void setupListeners() {
-        binding.btnBackConversacion.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).popBackStack());
-        binding.btnEnviarChat.setOnClickListener(v -> onSendClicked());
-        binding.btnAdjuntarChat.setOnClickListener(v -> onAdjuntarClicked());
+    private void enviar(String texto) {
+        if (texto.isEmpty()) return;
+        enVivo.enviar(texto, null);
+        binding.barra.etMensaje.setText("");
     }
 
-    private void onSendClicked() {
-        // TODO: llamar a MensajeService.enviar()
-        CharSequence raw = binding.etMensajeChat.getText();
-        if (raw == null) return;
-        String texto = raw.toString().trim();
-        if (TextUtils.isEmpty(texto)) return;
-
-        String hora = new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date());
-        int nuevoId = adapter.getItemCount() + 1;
-        Mensaje nuevo = new Mensaje(nuevoId, texto, hora, true, "Yo", "CB", false);
-
-        adapter.agregarMensaje(nuevo);
-        binding.rvMensajesChat.smoothScrollToPosition(adapter.getItemCount() - 1);
-        binding.etMensajeChat.setText("");
-    }
-
-    private void onAdjuntarClicked() {
-        // TODO: llamar a ArchivoService.adjuntar()
-    }
-
-    private void setupKeyboardListener() {
-        keyboardListener = () -> {
-            if (binding == null) return;
-            Rect visibleFrame = new Rect();
-            View decorView = requireActivity().getWindow().getDecorView();
-            decorView.getWindowVisibleDisplayFrame(visibleFrame);
-            int screenHeight = decorView.getHeight();
-            int keyboardHeight = screenHeight - visibleFrame.bottom;
-
-            ConstraintLayout.LayoutParams rvParams =
-                    (ConstraintLayout.LayoutParams) binding.rvMensajesChat.getLayoutParams();
-
-            if (keyboardHeight > screenHeight * 0.15f) {
-                binding.barraInferiorChat.setTranslationY(-keyboardHeight);
-                rvParams.bottomMargin = keyboardHeight;
-                binding.rvMensajesChat.setLayoutParams(rvParams);
-                if (adapter != null && adapter.getItemCount() > 0) {
-                    binding.rvMensajesChat.post(() -> {
-                        if (binding != null)
-                            binding.rvMensajesChat.scrollToPosition(adapter.getItemCount() - 1);
-                    });
-                }
-            } else {
-                binding.barraInferiorChat.setTranslationY(0);
-                rvParams.bottomMargin = 0;
-                binding.rvMensajesChat.setLayoutParams(rvParams);
+    private void adjuntar(@Nullable Uri uri) {
+        if (uri == null) return;
+        String nombre = null;
+        long peso = 0;
+        try (Cursor c = requireContext().getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                nombre = c.getString(0);
+                if (!c.isNull(1)) peso = c.getLong(1);
             }
-        };
-        binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(keyboardListener);
+        } catch (Exception ignorada) {
+            nombre = null;
+        }
+        String extension = nombre == null || !nombre.contains(".") ? ""
+                : nombre.substring(nombre.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+        if (!FORMATOS.contains(extension)) {
+            Avisos.mostrar(binding.getRoot(), getString(R.string.doc_archivo_formato));
+        } else if (peso > PESO_MAXIMO) {
+            Avisos.mostrar(binding.getRoot(), getString(R.string.doc_archivo_pesado));
+        } else {
+            enVivo.enviar(Formulario.texto(binding.barra.etMensaje), uri);
+            binding.barra.etMensaje.setText("");
+        }
+    }
+
+    private void vacio(boolean sinMensajes) {
+        if (sinMensajes) {
+            EstadoVacio.mostrar(binding.estadoVacio, R.drawable.ic_empty_chat, getString(R.string.vacio_conversacion),
+                    null, null, null);
+        } else {
+            EstadoVacio.ocultar(binding.estadoVacio);
+        }
     }
 
     @Override
     public void onDestroyView() {
-        if (keyboardListener != null) {
-            binding.getRoot().getViewTreeObserver().removeOnGlobalLayoutListener(keyboardListener);
-            keyboardListener = null;
-        }
         super.onDestroyView();
         binding = null;
     }

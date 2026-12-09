@@ -1,65 +1,49 @@
 package com.conectatec.ui.auth;
 
-import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.conectatec.R;
+import com.conectatec.data.SessionManager;
 import com.conectatec.databinding.ActivityWaitingApprovalBinding;
+import com.conectatec.ui.common.Sesion;
+import com.conectatec.ui.common.componentes.Dialogos;
+import com.conectatec.ui.common.componentes.EstilosChip;
+import com.conectatec.ui.common.componentes.Margenes;
+
+import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/**
- * Pantalla mostrada cuando el usuario se registró pero su rol
- * aún es PENDIENTE. Muestra sus datos y permite cerrar sesión.
- * El SplashActivity redirige aquí si el token existe pero rol == PENDIENTE.
- */
+// AUT-08 Esperando aprobación: la cuenta existe pero aún no tiene rol (UX-B5, UX-D1).
 @AndroidEntryPoint
 public class WaitingApprovalActivity extends AppCompatActivity {
+
+    @Inject SessionManager sessionManager;
 
     private ActivityWaitingApprovalBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         binding = ActivityWaitingApprovalBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        Margenes.pantallaCompleta(binding.raizEspera);
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        // TODO: llamar a AuthService.miSolicitud() para mostrar los datos que tiene el servidor
+        binding.tvNombre.setText(valor(sessionManager.getNombre()));
+        binding.tvCorreo.setText(valor(sessionManager.getCorreo()));
+        EstilosChip.estado(binding.chipEstado, "PENDIENTE");
+        binding.aviso.tvAviso.setText(R.string.aut_revision_aviso);
 
-        cargarDatosUsuario();
-        setupListeners();
+        binding.btnLogout.setOnClickListener(v -> Dialogos.cerrarSesion(this, () -> Sesion.cerrar(this)));
     }
 
-    /**
-     * Carga nombre y correo del usuario desde el JWT guardado en sesión.
-     * TODO: obtener desde SessionManager cuando esté implementado.
-     */
-    private void cargarDatosUsuario() {
-        // TODO: SessionManager.getNombre() y SessionManager.getCorreo()
-        binding.tvNombre.setText("—");
-        binding.tvCorreo.setText("—");
-    }
-
-    private void setupListeners() {
-        binding.btnLogout.setOnClickListener(v -> cerrarSesion());
-    }
-
-    private void cerrarSesion() {
-        // TODO: SessionManager.clearSession()
-        Intent intent = new Intent(this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        finish();
+    private static String valor(String texto) {
+        return texto == null || texto.isEmpty() ? "—" : texto;
     }
 
     @Override

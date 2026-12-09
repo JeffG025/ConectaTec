@@ -8,6 +8,8 @@ public class Sala {
     public final String ultimoMensaje;
     public final String fechaUltimo;
     public final int noLeidos;
+    // Integrantes de una sala de grupo (alumnos y docente), para el subtítulo de la conversación
+    public int miembros;
 
     public Sala(int id, String nombre, String tipo, String avatarIniciales,
                 String ultimoMensaje, String fechaUltimo, int noLeidos) {

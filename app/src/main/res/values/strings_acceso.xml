@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo de acceso y registro (AUT-01 a AUT-08), según UX-A2, UX-C1 y UX-F4. -->
+<resources>
+
+    <!-- AUT-01 Splash -->
+    <string name="aut_subtitulo_app">Plataforma académica · TecNM Chilpancingo</string>
+    <string name="aut_sesion_expirada">Tu sesión expiró, inicia sesión de nuevo</string>
+
+    <!-- AUT-02 Iniciar sesión -->
+    <string name="aut_login_titulo">Iniciar sesión</string>
+    <string name="aut_login_subtitulo">Ingresa con tu correo institucional</string>
+    <string name="aut_campo_correo">Correo institucional</string>
+    <string name="aut_campo_contrasena">Contraseña</string>
+    <string name="aut_olvidaste">¿Olvidaste tu contraseña?</string>
+    <string name="aut_olvidaste_aviso">Pide a un administrador que restablezca tu contraseña</string>
+    <string name="aut_sin_cuenta">¿No tienes cuenta?</string>
+    <string name="aut_registrate">Regístrate</string>
+    <string name="aut_error_correo">Escribe un correo válido</string>
+    <string name="aut_error_credenciales">Correo o contraseña incorrectos</string>
+    <string name="aut_error_bloqueada">Cuenta bloqueada por intentos fallidos. Intenta de nuevo en %1$d min</string>
+    <string name="aut_desactivada_titulo">Cuenta desactivada</string>
+    <string name="aut_desactivada_texto">Tu cuenta está desactivada. Contacta al administrador.</string>
+    <string name="aut_entendido">Entendido</string>
+    <string name="aut_error_servidor">Error del servidor, intenta más tarde</string>
+
+    <!-- Pasos del registro -->
+    <string name="aut_registro">Registro</string>
+    <string name="aut_paso_de">Paso %1$d de %2$d</string>
+    <string name="aut_completado">Completado</string>
+
+    <!-- AUT-03 Crear cuenta -->
+    <string name="aut_crear_cuenta">Crear cuenta</string>
+    <string name="aut_campo_nombre">Nombre completo</string>
+    <string name="aut_campo_confirmar">Confirmar contraseña</string>
+    <string name="aut_ayuda_contrasena">Mínimo 8 caracteres, con letras y números</string>
+    <string name="aut_error_nombre">Escribe tu nombre completo</string>
+    <string name="aut_error_contrasena">Usa al menos 8 caracteres con una letra y un número</string>
+    <string name="aut_error_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="aut_siguiente">Siguiente</string>
+    <string name="aut_ya_tienes_cuenta">¿Ya tienes cuenta?</string>
+    <string name="aut_inicia_sesion">Inicia sesión</string>
+
+    <!-- AUT-04 Foto de perfil -->
+    <string name="aut_foto_titulo">Foto de perfil</string>
+    <string name="aut_foto_texto">Usa una foto donde se vea tu rostro de frente</string>
+    <string name="aut_tomar_foto">Tomar foto</string>
+    <string name="aut_galeria">Galería</string>
+    <string name="aut_foto_aviso">No se aceptan avatares, caricaturas ni imágenes sin rostro.</string>
+    <string name="aut_continuar">Continuar</string>
+    <string name="aut_permiso_camara_titulo">Permiso de cámara</string>
+    <string name="aut_permiso_camara_texto">Para tomar tu foto, permite el acceso a la cámara en Ajustes.</string>
+    <string name="aut_ahora_no">Ahora no</string>
+    <string name="aut_abrir_ajustes">Abrir ajustes</string>
+    <string name="aut_cd_vista_previa">Vista previa de tu foto</string>
+    <string name="aut_foto_formato">Formato no permitido. Usa JPG, PNG o WebP</string>
+    <string name="aut_foto_pesada">La imagen supera 5 MB</string>
+    <string name="aut_foto_chica">La imagen es muy pequeña (mínimo 256 × 256 px)</string>
+
+    <!-- AUT-05 Verificando -->
+    <string name="aut_verificando_titulo">Verificando identidad…</string>
+    <string name="aut_verificando_texto">Estamos creando tu cuenta y revisando tu foto. Toma solo unos segundos.</string>
+    <string name="aut_paso_datos">Datos guardados</string>
+    <string name="aut_paso_foto">Foto subida</string>
+    <string name="aut_paso_ia">Rostro verificado en tu teléfono</string>
+    <string name="aut_foto_revisando">Revisando tu foto…</string>
+    <string name="aut_foto_sin_rostro">No detectamos un rostro. Usa una foto de frente y bien iluminada.</string>
+    <string name="aut_foto_varios">Solo debe aparecer una persona en la foto.</string>
+    <string name="aut_foto_lejos">Acércate: tu rostro debe ocupar más de la foto.</string>
+    <string name="aut_foto_ladeada">Mira de frente a la cámara, sin voltear ni inclinar la cabeza.</string>
+    <string name="aut_foto_ojos">Abre los ojos para que podamos verificarte.</string>
+    <string name="aut_foto_error">No pudimos revisar la foto. Intenta con otra.</string>
+    <string name="aut_no_cierres">Por favor no cierres la aplicación</string>
+
+    <!-- AUT-06 Registro exitoso -->
+    <string name="aut_exitoso_titulo">¡Registro exitoso!</string>
+    <string name="aut_exitoso_texto">Tu cuenta fue creada y tu foto se verificó correctamente.</string>
+    <string name="aut_estado_cuenta">Estado de la cuenta</string>
+    <string name="aut_exitoso_siguiente">Un administrador revisará tu solicitud y te asignará un rol. Te avisaremos con una notificación.</string>
+
+    <!-- AUT-07 Registro fallido -->
+    <string name="aut_fallido_titulo">No pudimos verificar tu foto</string>
+    <string name="aut_fallido_texto">Tus datos se guardaron; solo falta una foto válida.</string>
+    <string name="aut_motivo_sin_rostro">No se detectó un rostro</string>
+    <string name="aut_motivo_ayuda">Elige una foto donde se vea tu rostro de frente y con buena luz.</string>
+    <string name="aut_intentar_de_nuevo">Intentar de nuevo</string>
+    <string name="aut_volver_login">Volver al inicio de sesión</string>
+
+    <!-- AUT-08 Esperando aprobación -->
+    <string name="aut_revision_titulo">Cuenta en revisión</string>
+    <string name="aut_revision_texto">Un administrador revisará tu solicitud y te asignará un rol para que puedas entrar.</string>
+    <string name="aut_datos_solicitud">Datos de tu solicitud</string>
+    <string name="aut_nombre">Nombre</string>
+    <string name="aut_correo">Correo</string>
+    <string name="aut_estado">Estado</string>
+    <string name="aut_revision_aviso">Te avisaremos con una notificación cuando tu cuenta esté aprobada.</string>
+
+</resources>

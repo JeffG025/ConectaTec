@@ -8,6 +8,8 @@ public class Mensaje {
     public final String autorNombre;
     public final String autorIniciales;
     public final boolean tieneAdjunto;
+    // Archivos del mensaje; null en los datos de prueba
+    public java.util.List<Adjunto> archivos;
 
     public Mensaje(int id, String texto, String hora, boolean esMio,
                    String autorNombre, String autorIniciales, boolean tieneAdjunto) {

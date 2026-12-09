@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nota con campana que explica que llegará una notificación (UX-D1). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:layout_width="@dimen/icono_tipo"
+        android:layout_height="@dimen/icono_tipo"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_notifications"
+        app:tint="@color/colorLink" />
+
+    <TextView
+        android:id="@+id/tvAviso"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+        tools:text="Te avisaremos con una notificación cuando tu cuenta esté aprobada." />
+
+</LinearLayout>

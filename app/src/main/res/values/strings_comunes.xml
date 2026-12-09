@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de los componentes comunes, tomados literalmente del documento UX. -->
+<resources>
+
+    <!-- Barra de navegación (UX-A1) -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_actividades">Actividades</string>
+    <string name="nav_chat">Chat</string>
+
+    <!-- Buscador (UX-A5) -->
+    <string name="buscar_usuarios">Buscar por nombre o correo</string>
+    <string name="buscar_grupos">Buscar por grupo, materia o docente</string>
+    <string name="buscar_tarea">Buscar tarea</string>
+    <string name="buscar_conversacion">Buscar conversación</string>
+
+    <!-- Estados vacíos y de error (UX-A6) -->
+    <string name="vacio_usuarios">No hay usuarios con estos filtros</string>
+    <string name="vacio_pendientes">No hay cuentas pendientes</string>
+    <string name="vacio_pendientes_detalle">Todas las solicitudes están atendidas</string>
+    <string name="vacio_grupos_docente">Aún no tienes grupos</string>
+    <string name="vacio_grupos_alumno">Aún no te unes a un grupo</string>
+    <string name="vacio_grupos_admin">No hay grupos registrados</string>
+    <string name="vacio_miembros">Este grupo aún no tiene alumnos</string>
+    <string name="vacio_bloques">Este grupo aún no tiene bloques</string>
+    <string name="vacio_tareas">No hay tareas</string>
+    <string name="vacio_entregas">Aún no hay entregas</string>
+    <string name="vacio_chat">No tienes conversaciones</string>
+    <string name="vacio_conversacion">Aún no hay mensajes. Escribe el primero</string>
+    <string name="vacio_busqueda">Sin resultados para «%1$s»</string>
+    <string name="error_red_titulo">Sin conexión a internet</string>
+    <string name="error_red_detalle">Revisa tu conexión e intenta de nuevo</string>
+    <string name="error_servidor_titulo">Algo salió mal</string>
+    <string name="error_servidor_detalle">No pudimos cargar la información</string>
+    <string name="accion_quitar_filtros">Quitar filtros</string>
+    <string name="accion_reintentar">Reintentar</string>
+    <string name="accion_crear_grupo">Crear grupo</string>
+    <string name="accion_unirme_grupo">Unirme a un grupo</string>
+    <string name="accion_ver_qr">Ver código QR</string>
+    <string name="accion_crear_bloque">Crear bloque</string>
+    <string name="accion_crear_tarea">Crear tarea</string>
+
+    <!-- Diálogos de confirmación (UX-A7) -->
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="dlg_descartar_titulo">¿Descartar cambios?</string>
+    <string name="dlg_descartar_texto">Se perderá la información que escribiste.</string>
+    <string name="dlg_descartar_seguir">Seguir editando</string>
+    <string name="dlg_descartar_ok">Descartar</string>
+    <string name="dlg_cerrar_sesion_titulo">¿Cerrar sesión?</string>
+    <string name="dlg_cerrar_sesion_texto">Tendrás que volver a ingresar tu correo y contraseña.</string>
+    <string name="dlg_cerrar_sesion_ok">Cerrar sesión</string>
+    <string name="dlg_eliminar_usuario_titulo">¿Eliminar a %1$s?</string>
+    <string name="dlg_eliminar_usuario_texto">Ya no podrá iniciar sesión. Sus entregas y calificaciones se conservan.</string>
+    <string name="dlg_eliminar_ok">Eliminar</string>
+    <string name="dlg_desactivar_cuenta_titulo">¿Desactivar la cuenta de %1$s?</string>
+    <string name="dlg_desactivar_cuenta_texto">No podrá iniciar sesión hasta que la actives de nuevo.</string>
+    <string name="dlg_desactivar_ok">Desactivar</string>
+    <string name="dlg_cambiar_rol_titulo">¿Cambiar el rol de %1$s?</string>
+    <string name="dlg_cambiar_rol_texto">Pasará de %1$s a %2$s y deberá iniciar sesión de nuevo.</string>
+    <string name="dlg_cambiar_rol_ok">Cambiar rol</string>
+    <string name="dlg_desactivar_grupo_titulo">¿Desactivar %1$s?</string>
+    <string name="dlg_desactivar_grupo_texto">Los alumnos no podrán unirse ni recibir tareas nuevas. El historial se conserva.</string>
+    <string name="dlg_eliminar_grupo_titulo">¿Eliminar %1$s?</string>
+    <string name="dlg_eliminar_grupo_texto">El grupo dejará de mostrarse. Las calificaciones se conservan.</string>
+
+    <!-- Estados (UX-B5) -->
+    <string name="estado_completada">Completada</string>
+    <string name="estado_calificada">Calificada</string>
+    <string name="estado_activo">Activo</string>
+    <string name="estado_vencida">Vencida</string>
+    <string name="estado_sin_entregar">Sin entregar</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_en_curso">En curso</string>
+    <string name="estado_entregada">Entregada</string>
+    <string name="estado_inactivo">Inactivo</string>
+
+    <!-- Roles (UX-B6) -->
+    <string name="rol_admin">Admin</string>
+    <string name="rol_docente">Docente</string>
+    <string name="rol_estudiante">Estudiante</string>
+    <string name="rol_pendiente">Pendiente</string>
+
+    <!-- Tipos de tarea (UX-B7) -->
+    <string name="tipo_tarea">Tarea</string>
+    <string name="tipo_trabajo">Trabajo</string>
+    <string name="tipo_examen">Examen</string>
+    <string name="tipo_proyecto">Proyecto</string>
+
+    <!-- Tarjetas y filas (UX-B13) -->
+    <string name="fmt_vence_el">Vence el %1$s</string>
+    <string name="fmt_vencio_el">Venció el %1$s</string>
+    <string name="fmt_entregas_de">%1$d de %2$d entregas</string>
+    <plurals name="plural_alumnos">
+        <item quantity="one">%d alumno</item>
+        <item quantity="other">%d alumnos</item>
+    </plurals>
+    <plurals name="plural_tareas">
+        <item quantity="one">%d tarea</item>
+        <item quantity="other">%d tareas</item>
+    </plurals>
+    <string name="mas_de_99">99+</string>
+
+    <!-- Perfil y tema (UX-E1, UX-B1) -->
+    <string name="perfil_preferencias">Preferencias</string>
+    <string name="perfil_cuenta">Cuenta</string>
+    <string name="perfil_notificaciones">Notificaciones</string>
+    <string name="perfil_tema">Tema</string>
+    <string name="perfil_reducir_animaciones">Reducir animaciones</string>
+    <string name="perfil_animaciones_sistema">Desactivadas en los ajustes del teléfono</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="tema_sistema">Según el sistema</string>
+    <string name="snack_tema_aplicado">Tema aplicado: %1$s</string>
+
+    <!-- Snackbars comunes (UX-A6) -->
+    <string name="snack_codigo_copiado">Código copiado</string>
+
+    <!-- Descripciones para TalkBack (UX-F3) -->
+    <string name="cd_limpiar_busqueda">Limpiar búsqueda</string>
+    <string name="cd_quitar_archivo">Quitar archivo</string>
+    <string name="cd_copiar_codigo">Copiar código de unión</string>
+    <string name="cd_enviar">Enviar mensaje</string>
+    <string name="cd_foto_de">Foto de %1$s</string>
+    <string name="cd_filtro_seleccionado">Filtro %1$s, seleccionado</string>
+    <string name="cd_filtro">Filtro %1$s</string>
+    <string name="cd_mensajes_sin_leer">Mensajes sin leer</string>
+
+    <!-- COM-01 Ajustes: Apariencia y Notificaciones por tipo (UX-B1, UX-E2, UX-E3) -->
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_apariencia">Apariencia</string>
+    <string name="notif_tareas">Tareas nuevas</string>
+    <string name="notif_tareas_desc">Cuando un docente publica una tarea en tus grupos</string>
+    <string name="notif_recordatorios">Recordatorios de entrega</string>
+    <string name="notif_recordatorios_desc">Un aviso 24 h antes de que venza una tarea sin entregar</string>
+    <string name="notif_calificaciones">Calificaciones</string>
+    <string name="notif_calificaciones_desc">Cuando califican una de tus entregas</string>
+    <string name="notif_mensajes">Mensajes</string>
+    <string name="notif_mensajes_desc">Mensajes nuevos en tus chats privados y de grupo</string>
+    <string name="notif_avisos">Avisos del grupo</string>
+    <string name="notif_avisos_desc">Avisos que publica el docente en tus grupos</string>
+    <string name="notif_sonido">Sonido y vibración</string>
+
+</resources>

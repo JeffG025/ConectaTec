@@ -1,112 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Miembros del Grupo del Docente — Plan 3 -->
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- DOC-06 Miembros: filas de 72 dp con Ver perfil y Mensaje, buscador y estado vacío (UX-B13, UX-F2, UX-A5). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/colorBackground">
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
 
-    <!-- ══ HEADER CON BACK ══════════════════════════════════════════ -->
-    <LinearLayout
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/layout_encabezado" />
+
+    <include
+        android:id="@+id/buscador"
+        layout="@layout/layout_buscador"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="48dp"
-        android:paddingBottom="8dp">
+        android:layout_height="@dimen/alto_buscador"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/margen_pantalla" />
 
-        <ImageView
-            android:id="@+id/btnBackMiembrosDocente"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:src="@drawable/ic_arrow_left"
-            android:contentDescription="@string/cd_volver"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:layout_marginEnd="12dp"
-            app:tint="@color/colorOnSurface" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/title_miembros_grupo_docente"
-                android:textColor="@color/colorOnSurface"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium" />
-
-            <TextView
-                android:id="@+id/tvSubtituloMiembrosDocente"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:textSize="12sp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvBadgeMiembrosDocente"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/white"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:background="@drawable/bg_chip_docente" />
-
-    </LinearLayout>
-
-    <!-- Línea acento -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginBottom="8dp"
-        android:background="@color/colorPrimary" />
-
-    <!-- ══ LISTA / EMPTY ══════════════════════════════════════════════ -->
-    <FrameLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollMiembros"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:clipToPadding="false">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvMiembrosGrupoDocente"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="88dp"
-            android:clipToPadding="false"
-            android:scrollbars="none"
-            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
-
-        <include
-            android:id="@+id/emptyStateMiembrosDocente"
-            layout="@layout/layout_empty_state"
-            android:visibility="gone" />
-
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/progressBarMiembros"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:visibility="gone"
-            app:indicatorColor="@color/colorPrimary"
-            app:trackColor="@color/colorDivider" />
+            android:orientation="vertical"
+            android:padding="@dimen/margen_pantalla">
 
-    </FrameLayout>
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaMiembros"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <include
+                android:id="@+id/estadoVacio"
+                layout="@layout/layout_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

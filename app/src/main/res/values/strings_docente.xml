@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo Docente (DOC-01 a DOC-17), según UX-A4 a UX-F4. -->
+<resources>
+
+    <!-- DOC-01 Inicio -->
+    <string name="doc_ind_grupos">Grupos activos</string>
+    <string name="doc_ind_alumnos">Alumnos totales</string>
+    <string name="doc_ind_por_calificar">Por calificar</string>
+    <string name="doc_ind_nueva_tarea">Nueva tarea</string>
+    <string name="graf_calificadas">Calificadas</string>
+    <string name="graf_entregadas">Entregadas</string>
+    <string name="graf_sin_entregar">Sin entregar</string>
+
+    <!-- DOC-02 / DOC-03 Grupos -->
+    <string name="doc_grupos_resumen">%1$d grupos activos</string>
+    <string name="doc_buscar_grupos">Buscar por grupo o materia</string>
+    <string name="doc_nuevo_grupo">Nuevo grupo</string>
+    <string name="doc_vista_previa">Vista previa</string>
+    <string name="doc_campo_nombre_grupo">Nombre del grupo</string>
+    <string name="doc_campo_materia">Materia</string>
+    <string name="doc_campo_descripcion">Descripción (opcional)</string>
+    <string name="doc_ayuda_descripcion">Visible para los alumnos del grupo</string>
+    <string name="doc_error_nombre_grupo">Escribe el nombre del grupo</string>
+    <string name="doc_error_materia">Escribe la materia</string>
+    <string name="doc_grupo_creado">Grupo creado</string>
+    <string name="doc_previa_grupo">%1$s · 0 alumnos</string>
+
+    <!-- DOC-04 Detalle de grupo -->
+    <string name="doc_codigo_union">Código de unión</string>
+    <string name="doc_resumen_grupo">%1$s · %2$s · desde %3$s</string>
+    <string name="doc_acceso_miembros">Miembros</string>
+    <string name="doc_acceso_bloques">Bloques</string>
+    <string name="doc_acceso_aviso">Aviso</string>
+    <string name="doc_acceso_qr">Ver QR</string>
+    <string name="doc_publicar_aviso">Publicar aviso</string>
+    <string name="doc_campo_aviso">Aviso para el grupo</string>
+    <string name="doc_publicar">Publicar</string>
+    <string name="doc_aviso_publicado">Aviso publicado</string>
+
+    <!-- DOC-05 Código QR -->
+    <string name="doc_codigo_qr">Código QR</string>
+    <string name="doc_qr_ayuda">Los alumnos escanean este código desde «Unirme a un grupo».</string>
+    <string name="doc_descargar_qr">Descargar QR</string>
+    <string name="doc_qr_guardado">QR guardado en Galería</string>
+    <string name="doc_qr_error">No se pudo guardar el QR</string>
+    <string name="doc_cd_qr">Código QR del grupo %1$s</string>
+
+    <!-- DOC-06 / DOC-07 Miembros y perfil del alumno -->
+    <string name="doc_cd_ver_perfil">Ver perfil de %1$s</string>
+    <string name="doc_cd_mensaje">Enviar mensaje a %1$s</string>
+    <string name="doc_mensaje_privado">Enviar mensaje privado</string>
+
+    <!-- DOC-08 a DOC-11 Tareas y bloques -->
+    <string name="doc_tareas_subtitulo">Elige un grupo para ver sus bloques</string>
+    <string name="doc_por_calificar_titulo">Por calificar</string>
+    <plurals name="plural_entregas_por_calificar">
+        <item quantity="one">%1$d entrega sin calificar</item>
+        <item quantity="other">%1$d entregas sin calificar</item>
+    </plurals>
+    <string name="doc_tarea_grupo">%1$s · %2$s</string>
+    <string name="vacio_por_calificar">No tienes entregas por calificar</string>
+    <string name="vacio_por_calificar_detalle">Cuando un alumno entregue una tarea aparecerá aquí.</string>
+    <string name="doc_n_por_calificar">%1$d por calificar</string>
+    <string name="doc_sin_pendientes">Sin pendientes</string>
+    <string name="doc_bloques">Bloques</string>
+    <string name="doc_bloque_titulo">Bloque %1$d · %2$s</string>
+    <string name="doc_bloque_en_curso">%1$s · %2$d en curso</string>
+    <string name="doc_bloque_sin_publicar">%1$s · sin publicar</string>
+    <string name="doc_nuevo_bloque">Nuevo bloque</string>
+    <string name="doc_bloque_explicacion">Los bloques organizan tus tareas por temas o unidades. Después podrás agregarles tareas.</string>
+    <string name="doc_numero_asignado">Número asignado</string>
+    <string name="doc_numero_ayuda">Se asigna en orden automáticamente</string>
+    <string name="doc_bloque_n">Bloque %1$d</string>
+    <string name="doc_campo_nombre_bloque">Nombre del bloque</string>
+    <string name="doc_ayuda_nombre_bloque">Ej. Fundamentos, Unidad 2, Examen final</string>
+    <string name="doc_error_nombre_bloque">Escribe el nombre del bloque</string>
+    <string name="doc_bloque_creado">Bloque creado</string>
+    <string name="doc_previa_bloque">0 tareas · sin publicar</string>
+    <string name="doc_previa_bloque_nombre">Nombre del bloque</string>
+    <string name="doc_tipo">Tipo</string>
+    <string name="doc_estado">Estado</string>
+    <string name="doc_resumen_tareas">%1$s · %2$d en curso · %3$s</string>
+    <plurals name="plural_completadas">
+        <item quantity="one">%d completada</item>
+        <item quantity="other">%d completadas</item>
+    </plurals>
+
+    <!-- DOC-12 Nueva tarea -->
+    <string name="doc_nueva_tarea">Nueva tarea</string>
+    <string name="doc_tipo_tarea">Tipo de tarea</string>
+    <string name="doc_campo_grupo">Grupo</string>
+    <string name="doc_campo_bloque">Bloque</string>
+    <string name="doc_campo_titulo">Título</string>
+    <string name="doc_campo_fecha">Fecha límite</string>
+    <string name="doc_adjuntar">Adjuntar</string>
+    <string name="doc_previa_titulo">Título de la tarea</string>
+    <string name="doc_previa_fecha">Sin fecha límite</string>
+    <string name="doc_error_titulo">Escribe el título de la tarea</string>
+    <string name="doc_error_fecha">Elige una fecha y hora posteriores a la actual</string>
+    <string name="doc_error_grupo">Elige el grupo y el bloque</string>
+    <string name="doc_tarea_publicada">Tarea publicada</string>
+    <string name="doc_archivo_pesado">El archivo supera 4 MB</string>
+    <string name="doc_archivo_formato">Formato no permitido</string>
+    <string name="doc_archivo_maximo">Máximo 5 archivos</string>
+
+    <!-- DOC-13 / DOC-14 Entregas y calificar -->
+    <string name="doc_entregas">Entregas</string>
+    <string name="doc_alumnos">Alumnos</string>
+    <string name="doc_filtro_pendientes">Pendientes</string>
+    <string name="doc_filtro_entregadas">Entregadas</string>
+    <string name="doc_filtro_calificadas">Calificadas</string>
+    <string name="doc_filtro_sin_entregar">Sin entregar</string>
+    <string name="doc_entregada_el">Entregada el %1$s</string>
+    <string name="doc_calificacion_n">Calificación %1$d/100</string>
+    <string name="doc_sin_entrega">Sin entrega</string>
+    <string name="doc_calificar_entrega">Calificar entrega</string>
+    <string name="doc_entregada_a_tiempo">Entregada el %1$s · a tiempo</string>
+    <string name="doc_archivos_entregados">Archivos entregados</string>
+    <string name="doc_campo_calificacion">Calificación (0 a 100)</string>
+    <string name="doc_campo_retro">Retroalimentación (opcional)</string>
+    <string name="doc_guardar_calificacion">Guardar calificación</string>
+    <string name="doc_error_calificacion">Escribe una calificación entre 0 y 100</string>
+    <string name="doc_calificacion_guardada">Calificación guardada</string>
+    <string name="doc_comentario">«%1$s»</string>
+
+    <!-- DOC-15 / DOC-16 Chat -->
+    <string name="doc_sin_leer">%1$d mensajes sin leer</string>
+    <string name="doc_filtro_grupos">Grupos</string>
+    <string name="doc_filtro_privados">Privados</string>
+    <string name="doc_n_miembros">%1$d miembros</string>
+    <string name="doc_hoy">Hoy</string>
+
+</resources>

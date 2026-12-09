@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Override nocturno: status bar oscuro -->
-    <style name="Theme.TecConnect" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- Tema oscuro: hereda todo de la base y solo pone íconos claros en las barras del sistema (UX-B1) -->
+    <style name="Theme.TecConnect" parent="Base.Theme.ConectaTec">
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
 
 </resources>

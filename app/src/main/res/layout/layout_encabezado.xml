@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encabezado de pantalla (UX-B16): principal sin volver o interno con volver y subtítulo. Se configura con Encabezado. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizEncabezado"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/colorBackground"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/alto_encabezado"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margen_pantalla"
+    android:paddingTop="8dp"
+    android:paddingEnd="@dimen/margen_pantalla"
+    android:paddingBottom="8dp">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnVolverEncabezado"
+        style="@style/Widget.ConectaTec.BotonIcono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="-12dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/cd_volver"
+        android:visibility="gone"
+        app:icon="@drawable/ic_volver" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvTituloEncabezado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.ConectaTec.TituloPrincipal"
+            tools:text="Inicio" />
+
+        <TextView
+            android:id="@+id/tvSubtituloEncabezado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+            android:visibility="gone"
+            tools:text="Hola, Luis Miguel"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAccionEncabezado"
+        style="@style/Widget.ConectaTec.BotonIcono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="-12dp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_mas_opciones" />
+
+    <ImageView
+        android:id="@+id/ivAvatarEncabezado"
+        android:layout_width="@dimen/avatar_lista"
+        android:layout_height="@dimen/avatar_lista"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_avatar_iniciales"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvAvatarEncabezado"
+        style="@style/Widget.ConectaTec.Avatar"
+        android:layout_marginStart="12dp"
+        android:visibility="gone"
+        tools:text="LR"
+        tools:visibility="visible" />
+
+</LinearLayout>

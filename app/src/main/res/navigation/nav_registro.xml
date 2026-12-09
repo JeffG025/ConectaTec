@@ -65,13 +65,14 @@
         android:id="@+id/fragmentRegistroFallido"
         android:name="com.conectatec.ui.auth.registro.RegistroFallidoFragment"
         android:label="Registro fallido">
+        <!-- Intentar de nuevo: los datos ya se guardaron, solo vuelve al paso de la foto -->
         <action
-            android:id="@+id/action_fallido_to_form"
-            app:destination="@id/fragmentRegistroForm"
+            android:id="@+id/action_fallido_to_foto"
+            app:destination="@id/fragmentRegistroFoto"
             app:enterAnim="@anim/slide_in_left"
             app:exitAnim="@anim/slide_out_right"
             app:popUpTo="@id/fragmentRegistroForm"
-            app:popUpToInclusive="true" />
+            app:popUpToInclusive="false" />
     </fragment>
 
 </navigation>

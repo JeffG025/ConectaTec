@@ -1,158 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Conversación del Docente — Plan 5 -->
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- DOC-16 Conversación: burbujas del documento, separador de fecha y barra para escribir; sin barra de navegación (UX-B8, UX-A1). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/colorBackground">
+    android:background="@color/colorBackground"
+    android:orientation="vertical">
 
-    <!-- Header back -->
-    <LinearLayout
-        android:id="@+id/headerConversacion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="48dp"
-        android:paddingBottom="14dp"
-        android:background="@color/colorSurface"
-        app:layout_constraintTop_toTopOf="parent">
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/layout_encabezado" />
 
-        <ImageView
-            android:id="@+id/btnBackConversacion"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="6dp"
-            android:contentDescription="@string/cd_volver"
-            android:src="@drawable/ic_arrow_left"
-            app:tint="@color/colorOnSurface"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="10dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/app_name"
-                android:textColor="@color/colorPrimary"
-                android:textSize="9sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.18" />
-
-            <TextView
-                android:id="@+id/tvNombreSalaConversacion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium"
-                android:textColor="@color/colorOnSurface" />
-
-            <TextView
-                android:id="@+id/tvSubtituloSalaConversacion"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:textSize="11sp"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- Barra de acento -->
-    <View
-        android:id="@+id/accentBarConversacion"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:background="@color/colorPrimary"
-        app:layout_constraintTop_toBottomOf="@id/headerConversacion" />
-
-    <!-- RecyclerView de mensajes -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvMensajesChat"
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        android:paddingBottom="8dp"
-        android:paddingTop="8dp"
-        app:layout_constraintTop_toBottomOf="@id/accentBarConversacion"
-        app:layout_constraintBottom_toTopOf="@id/barraInferiorChat" />
+        android:layout_weight="1">
 
-    <!-- Barra inferior fija -->
-    <LinearLayout
-        android:id="@+id/barraInferiorChat"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="8dp"
-        android:background="@color/colorSurface"
-        app:layout_constraintBottom_toBottomOf="parent">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaMensajes"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
 
-        <ImageView
-            android:id="@+id/btnAdjuntarChat"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="6dp"
-            android:src="@drawable/ic_paperclip"
-            app:tint="@color/colorOnSurfaceVariant"
-            android:contentDescription="@string/desc_btn_adjuntar"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etMensajeChat"
-            android:layout_width="0dp"
+        <include
+            android:id="@+id/estadoVacio"
+            layout="@layout/layout_empty_state"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="8dp"
-            android:background="@drawable/bg_input"
-            android:hint="@string/hint_mensaje_chat"
-            android:inputType="textMultiLine|textCapSentences"
-            android:maxLines="4"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp"
-            android:textColor="@color/colorOnSurface"
-            android:textColorHint="@color/colorOnSurfaceVariant"
-            android:textSize="14sp" />
+            android:layout_gravity="center"
+            android:visibility="gone" />
+    </FrameLayout>
 
-        <ImageView
-            android:id="@+id/btnEnviarChat"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:padding="6dp"
-            android:src="@drawable/ic_send"
-            app:tint="@color/colorPrimary"
-            android:contentDescription="@string/desc_btn_enviar"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true" />
+    <include
+        android:id="@+id/barra"
+        layout="@layout/layout_barra_mensaje" />
 
-    </LinearLayout>
-
-    <com.google.android.material.progressindicator.CircularProgressIndicator
-        android:id="@+id/progressBarMensajes"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:indicatorColor="@color/colorPrimary"
-        app:trackColor="@color/colorDivider"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

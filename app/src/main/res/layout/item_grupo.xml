@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de grupo (UX-B13): nombre, materia, alumnos y chip de estado; docente, código y resumen opcionales. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tarjetaGrupo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/separacion_tarjetas"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/relleno_tarjeta">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.TituloSeccion"
+                tools:text="Programación Móvil 6A" />
+
+            <TextView
+                android:id="@+id/chipEstado"
+                style="@style/Widget.ConectaTec.ChipEstado"
+                android:layout_marginStart="8dp"
+                tools:text="Activo" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvMateria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario"
+            tools:text="Programación Móvil" />
+
+        <TextView
+            android:id="@+id/tvDocente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario"
+            android:visibility="gone"
+            tools:text="Carlos Bautista"
+            tools:visibility="visible" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="@dimen/icono_chico"
+                android:layout_height="@dimen/icono_chico"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_users"
+                android:tint="@color/colorOnSurfaceVariant" />
+
+            <TextView
+                android:id="@+id/tvAlumnos"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                tools:text="18 alumnos" />
+
+            <TextView
+                android:id="@+id/tvCodigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textColor="@color/colorOnSurfaceVariant"
+                android:textSize="@dimen/texto_secundario"
+                android:visibility="gone"
+                tools:text="TC-4F2A"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvResumen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+            android:visibility="gone"
+            tools:text="3 tareas · 5 por calificar"
+            tools:visibility="visible" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

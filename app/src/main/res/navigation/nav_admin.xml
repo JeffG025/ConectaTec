@@ -15,6 +15,10 @@
         android:id="@+id/adminUsuariosFragment"
         android:name="com.conectatec.ui.admin.usuarios.AdminUsuariosFragment"
         android:label="@string/title_admin_usuarios">
+        <argument
+            android:name="pestana"
+            app:argType="integer"
+            android:defaultValue="0" />
         <action
             android:id="@+id/action_usuarios_to_detalle"
             app:destination="@id/adminUsuarioDetalleFragment"
@@ -33,6 +37,13 @@
             android:name="usuarioId"
             app:argType="integer"
             android:defaultValue="0" />
+        <action
+            android:id="@+id/action_usuario_detalle_to_grupo"
+            app:destination="@id/adminGrupoDetalleFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
 
     <!-- Grupos -->
@@ -100,6 +111,10 @@
         android:label="Perfil del alumno">
         <argument
             android:name="usuarioId"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <argument
+            android:name="grupoId"
             app:argType="integer"
             android:defaultValue="0" />
     </fragment>

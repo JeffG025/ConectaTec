@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de archivo de 56 dp (UX-C3): ícono, nombre, extensión con tamaño y quitar opcional. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/filaArchivo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_fila_archivo"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/alto_fila_archivo"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margen_pantalla">
+
+    <ImageView
+        android:id="@+id/ivArchivo"
+        android:layout_width="@dimen/icono"
+        android:layout_height="@dimen/icono"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_archivo"
+        android:tint="@color/colorLink" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvNombreArchivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Cuerpo"
+            tools:text="guia_fragments.pdf" />
+
+        <TextView
+            android:id="@+id/tvDetalleArchivo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+            tools:text="PDF · 1.2 MB" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnQuitar"
+        android:layout_width="@dimen/area_tactil"
+        android:layout_height="@dimen/area_tactil"
+        android:layout_marginEnd="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_quitar_archivo"
+        android:src="@drawable/ic_cerrar"
+        android:tint="@color/colorOnSurfaceVariant"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</LinearLayout>

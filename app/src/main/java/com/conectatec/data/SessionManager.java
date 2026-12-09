@@ -18,6 +18,7 @@ public class SessionManager {
     private static final String KEY_JWT    = "jwt";
     private static final String KEY_ROL    = "rol";
     private static final String KEY_NOMBRE = "nombre";
+    private static final String KEY_CORREO = "correo";
 
     private final SharedPreferences prefs;
 
@@ -67,6 +68,13 @@ public class SessionManager {
 
     /** @return Nombre del usuario, o null. */
     public String getNombre() { return prefs == null ? null : prefs.getString(KEY_NOMBRE, null); }
+
+    // Correo de la cuenta, para mostrarlo en Esperando aprobación y Perfil
+    public void guardarCorreo(String correo) {
+        if (prefs != null) prefs.edit().putString(KEY_CORREO, correo).apply();
+    }
+
+    public String getCorreo() { return prefs == null ? null : prefs.getString(KEY_CORREO, null); }
 
     /** Elimina todos los datos de sesión (logout). */
     public void cerrarSesion() {

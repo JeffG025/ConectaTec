@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de 56 dp de un paso de la verificación: hecho (palomita), en curso (indicador) o pendiente (UX-A6). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/alto_fila_ajuste"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/margen_pantalla"
+    android:paddingEnd="@dimen/margen_pantalla">
+
+    <FrameLayout
+        android:layout_width="@dimen/icono"
+        android:layout_height="@dimen/icono">
+
+        <View
+            android:id="@+id/pendiente"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_paso_pendiente" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/enCurso"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone"
+            app:indicatorColor="@color/colorPrimary"
+            app:indicatorSize="20dp"
+            app:trackThickness="2dp" />
+
+        <ImageView
+            android:id="@+id/hecho"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_check_circulo"
+            android:visibility="gone"
+            app:tint="@color/colorSuccess" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvPasoVerificacion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_weight="1"
+        android:textColor="@color/colorOnSurface"
+        android:textSize="16sp"
+        tools:text="Datos guardados" />
+
+</LinearLayout>

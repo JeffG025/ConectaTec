@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vista previa de un miembro en el detalle de grupo: avatar de 32 dp y nombre. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvAvatar"
+        style="@style/Widget.ConectaTec.Avatar"
+        android:layout_width="@dimen/avatar_chat"
+        android:layout_height="@dimen/avatar_chat"
+        tools:text="MG" />
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.ConectaTec.Cuerpo"
+        tools:text="María González" />
+
+</LinearLayout>

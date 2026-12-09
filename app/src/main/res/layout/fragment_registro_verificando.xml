@@ -1,230 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- AUT-05 Verificando identidad (paso 3 de 3): foto con línea de escaneo y estado de cada paso (UX-C1, UX-A6). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizVerificando"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
     android:background="@color/colorBackground"
-    android:paddingHorizontal="40dp">
-
-    <!-- ══ STEP INDICATOR ════════════════════════════════════════ -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingTop="52dp"
-        android:layout_gravity="top">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="12dp">
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="0dp"
-                android:layout_height="4dp"
-                android:layout_weight="1"
-                android:layout_marginStart="5dp"
-                app:cardBackgroundColor="@color/colorPrimary"
-                app:cardCornerRadius="2dp"
-                app:cardElevation="0dp" />
-
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="PASO 3 DE 3"
-            android:textColor="@color/colorPrimary"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.15" />
-
-    </LinearLayout>
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_gravity="center"
-        android:gravity="center">
+        android:paddingTop="16dp"
+        android:paddingBottom="@dimen/margen_pantalla_acceso">
 
-        <!-- ProgressBar circular grande -->
-        <ProgressBar
-            android:id="@+id/progressBar"
-            style="?android:attr/progressBarStyle"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:indeterminateTint="@color/colorPrimary"
-            android:layout_marginBottom="36dp" />
+        <include
+            android:id="@+id/pasos"
+            layout="@layout/layout_pasos" />
 
-        <!-- Título -->
+        <FrameLayout
+            android:id="@+id/marcoFoto"
+            android:layout_width="@dimen/avatar_registro"
+            android:layout_height="@dimen/avatar_registro"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/bg_avatar_iniciales">
+
+            <TextView
+                android:id="@+id/tvIniciales"
+                style="@style/Widget.ConectaTec.Avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:textSize="48sp"
+                tools:text="AL" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.ConectaTec.Circulo" />
+
+            <View
+                android:id="@+id/lineaEscaneo"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@drawable/bg_linea_escaneo" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progresoFoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/colorOnPrimary"
+                app:indicatorSize="48dp" />
+        </FrameLayout>
+
         <TextView
-            android:id="@+id/tvTituloVerificando"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Verificando tu información…"
-            android:textColor="@color/colorOnSurface"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="24dp"
+            android:accessibilityHeading="true"
+            android:accessibilityLiveRegion="polite"
             android:gravity="center"
-            android:layout_marginBottom="12dp" />
+            android:text="@string/aut_verificando_titulo"
+            android:textAppearance="@style/TextAppearance.ConectaTec.TituloInterno"
+            android:textColor="@color/colorLink" />
 
-        <!-- Descripción -->
         <TextView
-            android:id="@+id/tvDescripcionVerificando"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Estamos creando tu cuenta y verificando tu foto. Esto tomará solo unos segundos."
-            android:textColor="@color/colorOnSurfaceVariant"
-            android:textSize="14sp"
+            android:layout_marginTop="8dp"
             android:gravity="center"
-            android:lineSpacingExtra="4dp"
-            android:layout_marginBottom="40dp" />
+            android:paddingStart="@dimen/margen_pantalla_acceso"
+            android:paddingEnd="@dimen/margen_pantalla_acceso"
+            android:text="@string/aut_verificando_texto"
+            android:textAppearance="@style/TextAppearance.ConectaTec.CuerpoSecundario" />
 
-        <!-- Card de pasos del proceso -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/colorSurface"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp"
-            xmlns:app="http://schemas.android.com/apk/res-auto">
+            android:layout_marginStart="@dimen/margen_pantalla"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="@dimen/margen_pantalla">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:orientation="vertical">
 
-                <!-- Paso: Guardando datos -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="16dp">
+                <include
+                    android:id="@+id/paso1"
+                    layout="@layout/item_paso_verificacion" />
 
-                    <ProgressBar
-                        android:id="@+id/progressPaso1"
-                        style="?android:attr/progressBarStyle"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:indeterminateTint="@color/colorPrimary"
-                        android:layout_marginEnd="12dp" />
-
-                    <TextView
-                        android:id="@+id/tvPaso1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Guardando tus datos"
-                        android:textColor="@color/colorOnSurface"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
-                <!-- Divisor -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/colorDivider"
-                    android:layout_marginBottom="16dp" />
+                    android:background="@color/colorDivider" />
 
-                <!-- Paso: Subiendo foto -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="16dp">
+                <include
+                    android:id="@+id/paso2"
+                    layout="@layout/item_paso_verificacion" />
 
-                    <ProgressBar
-                        android:id="@+id/progressPaso2"
-                        style="?android:attr/progressBarStyle"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:indeterminateTint="@color/colorPrimary"
-                        android:layout_marginEnd="12dp" />
-
-                    <TextView
-                        android:id="@+id/tvPaso2"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Subiendo foto de perfil"
-                        android:textColor="@color/colorOnSurface"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
-                <!-- Divisor -->
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/colorDivider"
-                    android:layout_marginBottom="16dp" />
+                    android:background="@color/colorDivider" />
 
-                <!-- Paso: Verificando con IA -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
-
-                    <ProgressBar
-                        android:id="@+id/progressPaso3"
-                        style="?android:attr/progressBarStyle"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
-                        android:indeterminateTint="@color/colorPrimary"
-                        android:layout_marginEnd="12dp" />
-
-                    <TextView
-                        android:id="@+id/tvPaso3"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Verificando foto con IA"
-                        android:textColor="@color/colorOnSurface"
-                        android:textSize="14sp" />
-
-                </LinearLayout>
-
+                <include
+                    android:id="@+id/paso3"
+                    layout="@layout/item_paso_verificacion" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Nota: no cerrar la app -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Por favor no cierres la aplicación"
-            android:textColor="@color/colorOnSurfaceVariant"
-            android:textSize="12sp"
+            android:layout_marginTop="24dp"
             android:gravity="center"
-            android:layout_marginTop="24dp" />
+            android:text="@string/aut_no_cierres"
+            android:textAppearance="@style/TextAppearance.ConectaTec.Secundario" />
 
     </LinearLayout>
-
-</FrameLayout>
+</ScrollView>

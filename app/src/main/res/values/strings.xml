@@ -1,345 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Textos generales. Los de cada módulo están en strings_comunes, strings_acceso, strings_admin, strings_docente y strings_alumno. -->
 <resources>
     <string name="app_name">ConectaTec</string>
-    <string name="app_subtitle">Plataforma Académica</string>
-
-    <!-- Hints -->
-    <string name="hint_correo">Correo institucional</string>
-    <string name="hint_contrasena">Contraseña</string>
-    <string name="hint_confirmar_contrasena">Confirmar contraseña</string>
-    <string name="hint_nombre_completo">Nombre completo</string>
     <string name="hint_mensaje">Escribe un mensaje…</string>
-    <string name="hint_descripcion">Instrucciones de la tarea…</string>
-    <string name="hint_comentario">Agregar una nota…</string>
-    <string name="hint_retroalimentacion">Retroalimentación…</string>
-    <string name="hint_buscar">Buscar usuario…</string>
-    <string name="hint_titulo_tarea">Título de la tarea</string>
-    <string name="hint_nombre_grupo">Nombre del grupo</string>
-    <string name="hint_materia">Materia</string>
-    <string name="hint_descripcion_grupo">Descripción del grupo (opcional)</string>
-    <string name="hint_fecha_limite">Fecha límite</string>
-    <string name="hint_calificacion_max">Calificación máx.</string>
-    <string name="hint_calificacion">Calificación</string>
-
-    <!-- Botones -->
-    <string name="btn_login">Iniciar sesión</string>
-    <string name="btn_registro">Crear cuenta</string>
-    <string name="btn_publicar_tarea">Publicar Tarea</string>
-    <string name="btn_entregar">Entregar tarea</string>
-    <string name="btn_guardar">Guardar</string>
-    <string name="btn_ver_entrega">Ver entrega</string>
-    <string name="btn_entregar_ahora">Entregar ahora</string>
-    <string name="btn_cambiar_foto">Cambiar foto</string>
-    <string name="btn_tomar_foto">Tomar foto</string>
-    <string name="btn_galeria">Elegir de galería</string>
-    <string name="btn_cerrar_sesion">Cerrar sesión</string>
-    <string name="btn_cancelar">Cancelar</string>
-    <string name="btn_confirmar">Confirmar</string>
-    <string name="btn_subir_archivo">Subir archivo</string>
-    <string name="btn_crear_grupo">Crear grupo</string>
-    <string name="btn_unirse">Unirse al grupo</string>
-    <string name="btn_publicar_aviso">Publicar aviso</string>
-    <string name="btn_calificar">Calificar</string>
-
-    <!-- Labels -->
-    <string name="label_sin_calificar">Sin calificar</string>
-    <string name="label_pendiente">Pendiente</string>
-    <string name="label_vence_hoy">Vence Hoy</string>
-    <string name="label_entregada">Entregada</string>
-    <string name="label_calificada">Calificada</string>
-    <string name="label_sin_entregar">Sin entregar</string>
-    <string name="label_activo">Activo</string>
-    <string name="label_inactivo">Inactivo</string>
-    <string name="label_archivo_adjunto">Archivo adjunto (opcional)</string>
-    <string name="label_docente">DOCENTE</string>
-    <string name="label_estudiante">ESTUDIANTE</string>
-    <string name="label_administrador">ADMINISTRADOR</string>
-    <string name="label_rol_pendiente">PENDIENTE</string>
-
-    <!-- Mensajes del sistema -->
-    <string name="msg_eliminado">Este mensaje fue eliminado</string>
-    <string name="msg_no_hay_tareas">No hay tareas en este bloque</string>
-    <string name="msg_no_hay_grupos">Aún no perteneces a ningún grupo</string>
-    <string name="msg_no_hay_mensajes">Sé el primero en escribir</string>
-    <string name="msg_cargando">Cargando…</string>
-    <string name="msg_error_red">Error de conexión. Verifica tu internet.</string>
-    <string name="msg_error_credenciales">Correo o contraseña incorrectos</string>
-    <string name="msg_foto_rechazada">La foto no contiene un rostro humano. Intenta con otra imagen.</string>
-    <string name="msg_foto_aprobada">Foto de perfil verificada ✓</string>
-    <string name="msg_registro_exitoso">Cuenta creada. Espera que el administrador asigne tu rol.</string>
-    <string name="msg_qr_apunta">Apunta al código QR del grupo</string>
-    <string name="msg_confirmar_cerrar_sesion">¿Deseas cerrar sesión?</string>
-    <string name="msg_confirmar_eliminar">¿Estás seguro de eliminar este elemento?</string>
-    <string name="msg_cuenta_pendiente">Tu cuenta está pendiente de activación</string>
-    <string name="msg_cuenta_desactivada">Tu cuenta fue desactivada. Contacta al administrador.</string>
-
-    <!-- Tabs -->
-    <string name="tab_pendientes">Pendientes</string>
-    <string name="tab_entregas">Entregas</string>
-    <string name="tab_calificaciones">Calificaciones</string>
-
-    <!-- Títulos de pantalla -->
-    <string name="title_mis_grupos">Mis Grupos</string>
-    <string name="title_mis_tareas">Mis Tareas</string>
-    <string name="title_mensajes">Mensajes</string>
-    <string name="title_perfil">Perfil</string>
-    <string name="title_usuarios">Gestión de Usuarios</string>
-    <string name="title_grupos_admin">Gestión de Grupos</string>
-    <string name="title_nueva_tarea">Nueva Tarea</string>
-    <string name="title_entrega_tarea">Entrega de tarea</string>
-    <string name="title_calificar">Calificar entregas</string>
-    <string name="title_alumnos">Alumnos del grupo</string>
-    <string name="title_info_entregada">Información de la tarea entregada</string>
-    <string name="title_escaner_qr">Escanear QR</string>
 
     <!-- Navegación inferior -->
     <string name="nav_grupos">Grupos</string>
     <string name="nav_tareas">Tareas</string>
-    <string name="nav_mensajes">Mensajes</string>
     <string name="nav_perfil">Perfil</string>
     <string name="nav_usuarios">Usuarios</string>
 
-    <!-- Filtros admin -->
-    <string name="filtro_todos">Todos</string>
-    <string name="filtro_docente">Docente</string>
-    <string name="filtro_estudiante">Estudiante</string>
-    <string name="filtro_pendiente">Pendiente</string>
-
-    <!-- Links de navegación -->
-    <string name="tv_ir_registro">¿No tienes cuenta? Regístrate</string>
-    <string name="tv_ir_login">¿Ya tienes cuenta? Inicia sesión</string>
-
     <!-- Accesibilidad -->
-    <string name="cd_foto_perfil">Foto de perfil</string>
-    <string name="cd_enviar_mensaje">Enviar mensaje</string>
     <string name="cd_adjuntar">Adjuntar archivo</string>
     <string name="cd_volver">Volver</string>
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="cd_mas_opciones">Más opciones</string>
 
-    <!-- Admin -->
+    <!-- Etiquetas de los destinos en los nav graphs -->
     <string name="title_dashboard">Dashboard</string>
     <string name="title_admin_usuarios">Usuarios</string>
     <string name="title_admin_grupos">Grupos</string>
     <string name="title_admin_perfil">Perfil</string>
     <string name="title_detalle_usuario">Detalle de usuario</string>
     <string name="title_detalle_grupo">Detalle de grupo</string>
-    <string name="title_asignar_rol">Asignar rol</string>
-    <string name="title_usuarios_totales">Usuarios totales</string>
-    <string name="title_pendientes">Solicitudes pendientes</string>
-    <string name="title_grupos_activos">Grupos activos</string>
-    <string name="title_tareas_publicadas">Tareas publicadas</string>
-    <string name="tab_todos">Todos</string>
-    <string name="tab_pendientes_admin">Pendientes</string>
-    <string name="label_foto_verificada">Foto verificada</string>
-    <string name="label_fecha_registro">Fecha de registro</string>
-    <string name="label_estado_cuenta">Estado de cuenta</string>
-    <string name="label_info_cuenta">Información de cuenta</string>
-    <string name="label_grupos_participa">Grupos donde participa</string>
-    <string name="label_miembros">Miembros</string>
-    <string name="label_tareas_publicadas_grupo">Tareas publicadas</string>
-    <string name="label_avisos_recientes">Avisos recientes</string>
-    <string name="label_docente_creador">Docente</string>
-    <string name="label_materia">Materia</string>
-    <string name="label_fecha_creacion">Creado el</string>
-    <string name="label_activos">Activos</string>
-    <string name="label_desactivados">Desactivados</string>
-    <string name="label_todos_filtro">Todos</string>
-    <string name="label_cuenta_activa">Activa</string>
-    <string name="label_cuenta_desactivada_chip">Desactivada</string>
-    <string name="btn_cambiar_rol">Cambiar rol</string>
-    <string name="btn_activar_cuenta">Activar cuenta</string>
-    <string name="btn_desactivar_cuenta">Desactivar cuenta</string>
-    <string name="btn_eliminar_usuario">Eliminar usuario</string>
-    <string name="btn_desactivar_grupo">Desactivar grupo</string>
-    <string name="btn_eliminar_grupo">Eliminar grupo</string>
-    <string name="btn_ver_todos">Ver todos</string>
-    <string name="btn_asignar_docente">Asignar como Docente</string>
-    <string name="btn_asignar_estudiante">Asignar como Estudiante</string>
-    <string name="btn_cancelar_dialog">Cancelar</string>
-    <string name="msg_no_hay_pendientes">No hay solicitudes pendientes</string>
-    <string name="msg_no_hay_usuarios">No se encontraron usuarios</string>
-    <string name="msg_no_hay_grupos_admin">No se encontraron grupos</string>
-    <string name="msg_cargando_datos">Cargando datos…</string>
-    <string name="msg_error_cargar">No se pudieron cargar los datos</string>
-    <string name="msg_reintentar">Reintentar</string>
-    <string name="msg_confirmar_titulo">Confirmar acción</string>
-    <string name="msg_confirmar_eliminar_usuario">¿Estás seguro de que deseas eliminar este usuario? Esta acción no se puede deshacer.</string>
-    <string name="msg_confirmar_desactivar_grupo">¿Deseas desactivar este grupo? Los miembros ya no podrán acceder a él.</string>
-    <string name="msg_confirmar_eliminar_grupo">¿Estás seguro de que deseas eliminar este grupo? Esta acción no se puede deshacer.</string>
-    <string name="hint_buscar_usuario">Buscar usuario…</string>
-    <string name="hint_buscar_grupo">Buscar grupo…</string>
-    <string name="cd_avatar_usuario">Foto de perfil del usuario</string>
-    <string name="cd_mas_opciones">Más opciones</string>
-    <string name="cd_icono_dashboard">Ícono del panel</string>
-    <string name="label_ver_mas">Ver más</string>
-    <string name="label_sin_grupos">Sin grupos</string>
-    <string name="label_tareas">tareas</string>
-    <string name="label_miembros_conteo">miembros</string>
-
-    <!-- Actividades -->
     <string name="title_admin_actividades">Actividades</string>
-    <string name="hint_buscar_actividad">Buscar actividad…</string>
-    <string name="label_en_curso">En curso</string>
-    <string name="label_completada">Completada</string>
-    <string name="label_vencida">Vencida</string>
-    <string name="label_vence">Vence:</string>
-    <string name="label_entregas">entregas</string>
-    <string name="msg_no_hay_actividades">No se encontraron actividades</string>
-
-    <!-- ───────────────────────── Modulo Docente ───────────────────────── -->
-    <!-- Tabs de la pill nav -->
     <string name="title_docente_dashboard">Inicio</string>
     <string name="title_docente_grupos">Grupos</string>
     <string name="title_docente_tareas">Tareas</string>
     <string name="title_docente_chat">Chat</string>
     <string name="title_docente_perfil">Mi perfil</string>
-    <!-- Content descriptions de los iconos de la pill nav -->
-    <string name="cd_nav_docente_dashboard">Inicio</string>
-    <string name="cd_nav_docente_grupos">Grupos</string>
-    <string name="cd_nav_docente_tareas">Tareas</string>
-    <string name="cd_nav_docente_chat">Chat</string>
-    <string name="cd_nav_docente_perfil">Perfil</string>
-
-    <!-- ════════════════════════════════════════════════════════════
-         Docente — Dashboard + Perfil (Plan 2)
-         ════════════════════════════════════════════════════════════ -->
-    <string name="subtitle_docente_dashboard">Hoy, 30 abr</string>
-    <string name="label_grupos_activos">Grupos activos</string>
-    <string name="label_alumnos_totales">Alumnos totales</string>
-    <string name="label_tareas_recientes">Tareas recientes</string>
-    <string name="label_avisos_del_dia">Avisos del día</string>
-    <string name="btn_ver_todas_tareas">Ver todas</string>
-    <string name="label_id_empleado">ID Empleado</string>
-    <string name="label_departamento">Departamento</string>
-    <string name="label_notificaciones">Notificaciones</string>
-    <string name="label_tema">Tema</string>
-    <string name="label_idioma">Idioma</string>
-
-    <!-- ════════════════════════════════════════════════════════════
-         Docente — Grupos (Plan 3)
-         ════════════════════════════════════════════════════════════ -->
-    <string name="subtitle_docente_grupos">Administra tus grupos</string>
-    <string name="btn_crear_grupo_docente">Crear grupo</string>
-    <string name="hint_buscar_grupo_docente">Buscar grupo…</string>
-    <string name="hint_nombre_grupo_nuevo">Nombre del grupo</string>
-    <string name="hint_materia_grupo_nuevo">Materia</string>
-    <string name="hint_descripcion_grupo_nuevo">Descripción (opcional)</string>
-    <string name="btn_listo">Listo</string>
-    <string name="btn_ver_qr">Ver código QR</string>
-    <string name="label_codigo_union">Código de unión</string>
-    <string name="label_compartir_codigo">Comparte este código con tus alumnos</string>
-    <string name="title_detalle_grupo_docente">Detalle del grupo</string>
-    <string name="title_miembros_grupo_docente">Miembros del grupo</string>
-    <string name="title_nuevo_grupo">Nuevo grupo</string>
-
-    <!-- ════════════════════════════════════════════════════════════
-         Docente — Chat (Plan 5)
-         ════════════════════════════════════════════════════════════ -->
-    <string name="subtitle_docente_chat">Conversaciones</string>
-    <string name="chip_chat_todos">Todos</string>
-    <string name="chip_chat_grupos">Grupos</string>
-    <string name="chip_chat_privados">Privados</string>
-    <string name="hint_mensaje_chat">Escribe un mensaje…</string>
-    <string name="desc_btn_adjuntar">Adjuntar archivo</string>
-    <string name="desc_btn_enviar">Enviar mensaje</string>
-
-    <!-- ════════════════════════════════════════════════════════════
-         Docente — Tareas (Plan 4)
-         ════════════════════════════════════════════════════════════ -->
-    <!-- Subtítulos / títulos -->
-    <string name="subtitle_docente_tareas">Selecciona un grupo</string>
-    <string name="title_bloques">Bloques</string>
-    <string name="title_tareas_bloque">Tareas del bloque</string>
-    <string name="title_entregas">Entregas</string>
-
-    <!-- Botones -->
-    <string name="btn_crear_tarea">Nueva tarea</string>
-    <string name="btn_actualizar_calificacion">Actualizar calificación</string>
-
-    <!-- Hints de inputs -->
-    <string name="hint_descripcion_tarea">Descripción</string>
-
-    <!-- Tipos de tarea -->
-    <string name="label_tipo_tarea">TAREA</string>
-    <string name="label_tipo_trabajo">TRABAJO</string>
-    <string name="label_tipo_examen">EXAMEN</string>
-    <string name="label_tipo_proyecto">PROYECTO</string>
-
-    <!-- Estados de entrega -->
-    <string name="label_estado_borrador">BORRADOR</string>
-    <string name="label_estado_entregada">ENTREGADA</string>
-    <string name="label_estado_calificada">CALIFICADA</string>
-    <string name="label_estado_sin_entregar">SIN ENTREGAR</string>
-
-    <!-- Etiquetas varias -->
-    <string name="label_progreso_entregas">Progreso de entregas</string>
-    <string name="label_total_alumnos">Total</string>
-    <string name="label_entregadas">Entregadas</string>
-    <string name="label_pendientes">Pendientes</string>
-
-    <!-- Chips de tipo -->
-    <string name="chip_tipo_todas">Todas</string>
-    <string name="chip_tipo_tarea">Tarea</string>
-    <string name="chip_tipo_trabajo">Trabajo</string>
-    <string name="chip_tipo_examen">Examen</string>
-    <string name="chip_tipo_proyecto">Proyecto</string>
-
-    <!-- Chips de estado de tarea -->
-    <string name="chip_estado_todas">Todas</string>
-    <string name="chip_estado_en_curso">En curso</string>
-    <string name="chip_estado_vencida">Vencida</string>
-    <string name="chip_estado_completada">Completada</string>
-
-    <!-- Chips de filtro de entregas -->
-    <string name="chip_entregas_todas">Todas</string>
-    <string name="chip_entregas_pendientes">Pendientes</string>
-    <string name="chip_entregas_entregadas">Entregadas</string>
-    <string name="chip_entregas_calificadas">Calificadas</string>
-    <string name="chip_entregas_sin_entregar">Sin entregar</string>
-
-    <!-- Sufijos / formatos -->
-    <string name="tareas_sufijo_entregas">%1$d/%2$d entregas</string>
-    <string name="bloque_sufijo_tareas">%1$d tareas</string>
-    <string name="bloque_nombre_formato">Bloque %1$d</string>
-
-    <!-- Google Login -->
-    <string name="google_web_client_id">TU_WEB_CLIENT_ID_AQUI</string>
-    <string name="btn_login_google">Continuar con Google</string>
-    <string name="error_dominio_invalido">Solo se permiten cuentas institucionales</string>
-    <string name="error_google_signin">No se pudo iniciar sesión con Google</string>
-    <string name="modulo_estudiante_proximamente">Módulo de estudiante próximamente</string>
-
-    <!-- ───────────────────────── Modulo Estudiante ───────────────────────── -->
-    <!-- Tabs de la pill nav -->
     <string name="title_estudiante_dashboard">Inicio</string>
     <string name="title_estudiante_grupos">Grupos</string>
     <string name="title_estudiante_tareas">Tareas</string>
     <string name="title_estudiante_chat">Chat</string>
     <string name="title_estudiante_perfil">Mi perfil</string>
-    <!-- Content descriptions de los iconos de la pill nav -->
-    <string name="cd_nav_estudiante_dashboard">Inicio</string>
-    <string name="cd_nav_estudiante_grupos">Grupos</string>
-    <string name="cd_nav_estudiante_tareas">Tareas</string>
-    <string name="cd_nav_estudiante_chat">Chat</string>
-    <string name="cd_nav_estudiante_perfil">Perfil</string>
-    <!-- Subtítulos -->
-    <string name="subtitle_estudiante_dashboard">Bienvenido</string>
-    <string name="subtitle_estudiante_grupos">Mis grupos académicos</string>
-    <string name="subtitle_estudiante_tareas">Mis pendientes</string>
-    <string name="subtitle_estudiante_chat">Conversaciones</string>
-    <!-- Acciones -->
-    <string name="btn_unirse_grupo">Unirme a un grupo</string>
-    <string name="btn_escanear_qr">Escanear QR</string>
-    <string name="hint_codigo_invitacion">Código de invitación</string>
-    <string name="btn_entregar_tarea">Entregar</string>
-    <!-- Tabs / chips de filtrado de tareas -->
-    <string name="chip_tareas_pendientes">Pendientes</string>
-    <string name="chip_tareas_entregadas">Entregadas</string>
-    <string name="chip_tareas_calificadas">Calificadas</string>
-    <string name="chip_tareas_vencidas">Vencidas</string>
-    <!-- Mensajes de estado -->
-    <string name="msg_sin_grupos_estudiante">Aún no perteneces a ningún grupo</string>
-    <string name="msg_sin_tareas_estudiante">No tienes tareas en esta categoría</string>
-    <!-- Login DEMO -->
-    <string name="btn_login_demo_estudiante">Estudiante</string>
+
+    <!-- Registro contra ms-autenticacion -->
+    <string name="aut_campo_nombres">Nombre(s)</string>
+    <string name="aut_campo_apellidos">Apellidos</string>
+    <string name="aut_campo_control">Número de control</string>
+    <string name="aut_error_obligatorio">Este campo es obligatorio</string>
+    <string name="aut_exitoso_alumno">Tu cuenta de alumno ya está activa.</string>
 </resources>

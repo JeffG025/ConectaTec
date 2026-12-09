@@ -1,3 +1,5 @@
+> **Documento histórico** (versión anterior a la propuesta de mejora de pantallas). La estructura vigente está en `CLAUDE.md` y lo que falta del back en `docs/PENDIENTES_BACK.md`.
+
 # ConectaTec / TecConnect — Documentación del Proyecto
 
 ## 1. Resumen general

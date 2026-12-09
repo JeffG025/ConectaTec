@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de persona de 72 dp (UX-B13): avatar, nombre, correo y chip de rol o acciones; divisor desde 72 dp. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/filaPersona"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/alto_fila_persona"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvAvatar"
+            style="@style/Widget.ConectaTec.Avatar"
+            tools:text="CB" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:textColor="@color/colorOnSurface"
+                android:textSize="@dimen/texto_cuerpo"
+                tools:text="Carlos Bautista" />
+
+            <TextView
+                android:id="@+id/tvDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                tools:text="carlos.bautista@tecnm.mx" />
+
+            <TextView
+                android:id="@+id/tvDetalle2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                android:visibility="gone"
+                tools:text="Registro: 02/05/2026" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/chipRol"
+            style="@style/Widget.ConectaTec.ChipRol"
+            android:layout_marginStart="8dp"
+            android:visibility="gone"
+            tools:text="Docente"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/chipEstado"
+            style="@style/Widget.ConectaTec.ChipEstado"
+            android:layout_marginStart="8dp"
+            android:visibility="gone"
+            tools:text="Entregada" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTexto"
+            style="@style/Widget.ConectaTec.Boton.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:visibility="gone"
+            tools:text="Asignar rol" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAccion1"
+            style="@style/Widget.ConectaTec.BotonIcono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:iconTint="@color/colorOnSurfaceVariant" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAccion2"
+            style="@style/Widget.ConectaTec.BotonIcono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="-12dp"
+            android:visibility="gone"
+            app:iconTint="@color/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/divisor"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/inicio_divisor_fila"
+        android:background="@color/colorDivider" />
+
+</LinearLayout>

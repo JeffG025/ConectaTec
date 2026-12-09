@@ -7,11 +7,13 @@ import androidx.lifecycle.ViewModel;
 import com.conectatec.data.SessionManager;
 import com.conectatec.data.model.LoginResponse;
 import com.conectatec.data.repository.AuthRepository;
+import com.conectatec.data.repository.CuentaRepository;
 import com.conectatec.ui.common.UiState;
 
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
+import java.io.IOException;
 import javax.inject.Inject;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -19,14 +21,35 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 @HiltViewModel
 public class LoginViewModel extends ViewModel {
 
+    // Resultado de Iniciar sesión con correo y contraseña (UX-A2)
+    public static final class ResultadoLogin {
+        public enum Tipo { CARGANDO, EXITO, CREDENCIALES, BLOQUEADA, DESACTIVADA, SIN_CONEXION, SERVIDOR }
+
+        public final Tipo tipo;
+        public final String rol;
+        public final int minutos;
+
+        private ResultadoLogin(Tipo tipo, String rol, int minutos) {
+            this.tipo = tipo;
+            this.rol = rol;
+            this.minutos = minutos;
+        }
+
+        static ResultadoLogin de(Tipo tipo) { return new ResultadoLogin(tipo, null, 0); }
+    }
+
     private final AuthRepository authRepository;
     private final SessionManager sessionManager;
+    private CuentaRepository cuentaRepository;
     private final Executor executor;
+    private final MutableLiveData<ResultadoLogin> resultado = new MutableLiveData<>();
 
     private final MutableLiveData<UiState<String>> state = new MutableLiveData<>();
 
     @Inject
-    public LoginViewModel(AuthRepository authRepository, SessionManager sessionManager) {
+    public LoginViewModel(AuthRepository authRepository, SessionManager sessionManager,
+                          CuentaRepository cuentaRepository) {
+        this.cuentaRepository = cuentaRepository;
         this.authRepository = authRepository;
         this.sessionManager = sessionManager;
         this.executor       = Executors.newSingleThreadExecutor();
@@ -41,6 +64,29 @@ public class LoginViewModel extends ViewModel {
 
     public LiveData<UiState<String>> getState() {
         return state;
+    }
+
+    public LiveData<ResultadoLogin> getResultado() {
+        return resultado;
+    }
+
+    // Envía correo y contraseña; el resultado llega por getResultado()
+    public void iniciarSesion(String correo, String contrasena) {
+        resultado.setValue(ResultadoLogin.de(ResultadoLogin.Tipo.CARGANDO));
+        executor.execute(() -> {
+            ResultadoLogin r;
+            try {
+                String rol = cuentaRepository.iniciarSesion(correo, contrasena);
+                r = new ResultadoLogin(ResultadoLogin.Tipo.EXITO, rol, 0);
+            } catch (CuentaRepository.ErrorServidor e) {
+                r = ResultadoLogin.de(e.status == 401 ? ResultadoLogin.Tipo.CREDENCIALES
+                        : e.status == 0 ? ResultadoLogin.Tipo.DESACTIVADA
+                        : ResultadoLogin.Tipo.SERVIDOR);
+            } catch (IOException e) {
+                r = ResultadoLogin.de(ResultadoLogin.Tipo.SIN_CONEXION);
+            }
+            resultado.postValue(r);
+        });
     }
 
     /**

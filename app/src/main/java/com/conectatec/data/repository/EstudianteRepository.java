@@ -22,4 +22,13 @@ public interface EstudianteRepository {
 
     List<Sala> getSalas() throws Exception;
     List<Mensaje> getMensajes(int salaId) throws Exception;
+
+    default java.util.List<com.conectatec.data.model.AvisoGrupo> getAvisos(int grupoId) throws Exception {
+        return new java.util.ArrayList<>();
+    }
+
+    /** Entrega con archivos ya subidos con ArchivosRepository. */
+    default void entregarTarea(int tareaId, String respuestaTexto, List<Integer> archivos) throws Exception {
+        entregarTarea(tareaId, respuestaTexto);
+    }
 }

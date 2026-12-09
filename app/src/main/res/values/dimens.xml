@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas del documento UX (UX-B10 retícula de 4 dp, B9 tipografía, B11–B16 componentes). -->
+<resources>
+
+    <!-- Márgenes y separaciones -->
+    <dimen name="margen_pantalla">16dp</dimen>
+    <dimen name="margen_pantalla_acceso">24dp</dimen>
+    <dimen name="separacion_tarjetas">12dp</dimen>
+    <dimen name="relleno_tarjeta">16dp</dimen>
+    <dimen name="separacion_campos">16dp</dimen>
+    <dimen name="separacion_secciones">24dp</dimen>
+
+    <!-- Esquinas -->
+    <dimen name="esquina_boton">12dp</dimen>
+    <dimen name="esquina_campo">12dp</dimen>
+    <dimen name="esquina_tarjeta">16dp</dimen>
+    <dimen name="esquina_hoja">24dp</dimen>
+    <dimen name="esquina_dialogo">28dp</dimen>
+    <dimen name="esquina_chip_filtro">16dp</dimen>
+    <dimen name="esquina_chip">12dp</dimen>
+    <dimen name="esquina_buscador">24dp</dimen>
+    <dimen name="esquina_burbuja">16dp</dimen>
+    <dimen name="esquina_burbuja_remitente">4dp</dimen>
+
+    <!-- Alturas de componentes -->
+    <dimen name="alto_encabezado">56dp</dimen>
+    <dimen name="alto_boton">52dp</dimen>
+    <dimen name="alto_boton_secundario">48dp</dimen>
+    <dimen name="alto_campo">56dp</dimen>
+    <dimen name="alto_buscador">48dp</dimen>
+    <dimen name="alto_chip_filtro">32dp</dimen>
+    <dimen name="alto_chip">24dp</dimen>
+    <dimen name="alto_fila_persona">72dp</dimen>
+    <dimen name="alto_fila_ajuste">56dp</dimen>
+    <dimen name="alto_fila_archivo">56dp</dimen>
+    <dimen name="alto_tarjeta_indicador">96dp</dimen>
+    <dimen name="area_tactil">48dp</dimen>
+
+    <!-- Barra de navegación (UX-A1) -->
+    <dimen name="nav_alto">72dp</dimen>
+    <dimen name="nav_esquina">36dp</dimen>
+    <dimen name="nav_margen">12dp</dimen>
+    <dimen name="nav_circulo">40dp</dimen>
+    <dimen name="nav_icono">24dp</dimen>
+    <dimen name="nav_elevacion">8dp</dimen>
+    <!-- Espacio que deja el contenido para no quedar bajo la barra: 72 + 12 + 16 -->
+    <dimen name="espacio_bajo_nav">100dp</dimen>
+
+    <!-- Íconos -->
+    <dimen name="icono">24dp</dimen>
+    <dimen name="icono_tipo">20dp</dimen>
+    <dimen name="icono_chico">16dp</dimen>
+    <dimen name="icono_ilustracion">64dp</dimen>
+
+    <!-- Avatares (UX-C2) -->
+    <dimen name="avatar_registro">120dp</dimen>
+    <dimen name="avatar_perfil">96dp</dimen>
+    <dimen name="avatar_lista">40dp</dimen>
+    <dimen name="avatar_chat">32dp</dimen>
+    <dimen name="avatar_indicador_camara">32dp</dimen>
+
+    <!-- Tarjeta de tarea -->
+    <dimen name="borde_tipo_tarea">4dp</dimen>
+    <dimen name="alto_barra_progreso">4dp</dimen>
+    <dimen name="inicio_divisor_fila">72dp</dimen>
+
+    <!-- Tamaños de texto (UX-B9) -->
+    <dimen name="texto_titulo_principal">22sp</dimen>
+    <dimen name="texto_titulo_interno">20sp</dimen>
+    <dimen name="texto_titulo_seccion">16sp</dimen>
+    <dimen name="texto_cuerpo">14sp</dimen>
+    <dimen name="texto_campo">16sp</dimen>
+    <dimen name="texto_secundario">12sp</dimen>
+    <dimen name="texto_indicador">28sp</dimen>
+    <dimen name="texto_codigo">20sp</dimen>
+    <dimen name="texto_dona_total">24sp</dimen>
+
+</resources>

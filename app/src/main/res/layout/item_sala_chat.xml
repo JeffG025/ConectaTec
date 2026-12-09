@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de chat de 72 dp (UX-B13, UX-D6): avatar o ícono de grupo, nombre, último mensaje, hora y no leídos. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/filaSala"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/alto_fila_persona"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/margen_pantalla"
+        android:paddingBottom="8dp">
+
+        <FrameLayout
+            android:layout_width="@dimen/avatar_lista"
+            android:layout_height="@dimen/avatar_lista">
+
+            <TextView
+                android:id="@+id/tvAvatar"
+                style="@style/Widget.ConectaTec.Avatar"
+                tools:text="CB" />
+
+            <ImageView
+                android:id="@+id/ivGrupo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_circulo_icono_grupo"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                android:src="@drawable/ic_school"
+                android:tint="@color/colorLink"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/colorOnSurface"
+                android:textSize="@dimen/texto_cuerpo"
+                tools:text="Programación Móvil 6A" />
+
+            <TextView
+                android:id="@+id/tvUltimoMensaje"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                tools:text="Ana: ¿La práctica es individual?" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:gravity="end"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvHora"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                tools:text="10:24" />
+
+            <TextView
+                android:id="@+id/tvNoLeidos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_badge_unread"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:minWidth="22dp"
+                android:minHeight="22dp"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:textColor="@color/colorOnPrimary"
+                android:textSize="@dimen/texto_secundario"
+                android:visibility="gone"
+                tools:text="3"
+                tools:visibility="visible" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:id="@+id/divisor"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/inicio_divisor_fila"
+        android:background="@color/colorDivider" />
+
+</LinearLayout>

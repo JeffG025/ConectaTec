@@ -1,215 +1,89 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla de Usuarios del Administrador: buscador + chips de filtro + TabLayout + RecyclerView -->
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- ADM-02 Usuarios y ADM-03 Pendientes: buscador, chips de rol desplazables y pestañas Todos / Pendientes (UX-A5, UX-B13). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorBackground"
     android:orientation="vertical">
 
-    <!-- ══ HEADER ══════════════════════════════════════════════════ -->
-    <LinearLayout
+    <include
+        android:id="@+id/encabezado"
+        layout="@layout/layout_encabezado" />
+
+    <include
+        android:id="@+id/buscador"
+        layout="@layout/layout_buscador"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alto_buscador"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/margen_pantalla" />
+
+    <include
+        android:id="@+id/chipsRol"
+        layout="@layout/layout_fila_chips"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="@color/colorSurface"
-        android:paddingTop="48dp"
-        android:paddingBottom="20dp"
-        android:paddingHorizontal="20dp">
+        android:layout_marginTop="8dp" />
 
-        <!-- Barra de acento izquierda -->
-        <View
-            android:layout_width="4dp"
-            android:layout_height="36dp"
-            android:background="@drawable/bg_accent_bar"
-            android:layout_marginEnd="14dp" />
-
-        <!-- Título + subtítulo -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Usuarios"
-                android:textColor="@color/colorOnSurface"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Gestión de accesos y roles"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:textSize="12sp"
-                android:letterSpacing="0.03" />
-
-        </LinearLayout>
-
-        <!-- Badge con total -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/tvHeaderTotalUsuarios"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="24"
-                android:textColor="@color/colorPrimary"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-medium" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="total"
-                android:textColor="@color/colorOnSurfaceVariant"
-                android:textSize="10sp"
-                android:letterSpacing="0.05"
-                android:gravity="center" />
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-    <!-- Barra de búsqueda -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp">
-
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/tilBuscar"
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/hint_buscar_usuario"
-            app:boxBackgroundColor="@color/colorSurface"
-            app:boxCornerRadiusTopStart="10dp"
-            app:boxCornerRadiusTopEnd="10dp"
-            app:boxCornerRadiusBottomStart="10dp"
-            app:boxCornerRadiusBottomEnd="10dp"
-            app:boxStrokeColor="@color/colorBorder"
-            app:boxStrokeWidth="1dp"
-            app:startIconDrawable="@android:drawable/ic_menu_search"
-            app:startIconTint="@color/colorOnSurfaceVariant"
-            app:hintTextColor="@color/colorOnSurfaceVariant">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/etBuscar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textFilter"
-                android:maxLines="1"
-                android:paddingVertical="10dp"
-                android:textColor="@color/colorOnSurface"
-                android:textSize="14sp" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-    </LinearLayout>
-
-    <!-- Chips de filtro por rol (scroll horizontal) -->
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:scrollbars="none"
-        android:paddingHorizontal="16dp"
-        android:paddingBottom="12dp">
-
-        <LinearLayout
-            android:id="@+id/chipGroupFiltros"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipTodos"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/filtro_todos"
-                android:checked="true" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipPendiente"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/filtro_pendiente" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipDocente"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/filtro_docente" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipEstudiante"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="@string/filtro_estudiante" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/chipAdmin"
-                style="@style/Widget.Material3.Chip.Filter"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/label_administrador" />
-
-        </LinearLayout>
-
-    </HorizontalScrollView>
-
-    <!-- Tabs: Todos / Pendientes -->
     <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tabLayoutUsuarios"
+        android:id="@+id/pestanas"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:background="@color/colorSurface"
-        app:tabTextColor="@color/colorOnSurfaceVariant"
-        app:tabSelectedTextColor="@color/colorPrimary"
-        app:tabIndicatorColor="@color/colorPrimary"
-        app:tabIndicatorFullWidth="false" />
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginEnd="@dimen/margen_pantalla"
+        app:tabGravity="fill"
+        app:tabMode="fixed" />
 
-    <!-- RecyclerView de usuarios -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvUsuarios"
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="@dimen/margen_pantalla"
+        android:layout_marginEnd="@dimen/margen_pantalla"
+        android:background="@color/colorDivider" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollUsuarios"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="88dp"
-        android:clipToPadding="false"
-        android:scrollbars="none" />
+        android:clipToPadding="false">
 
-    <!-- Estado vacío -->
-    <include
-        android:id="@+id/emptyState"
-        layout="@layout/layout_empty_state"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/margen_pantalla">
 
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/tarjetaLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaUsuarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tvNotaPendientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/adm_pendientes_nota"
+                android:textAppearance="@style/TextAppearance.ConectaTec.Secundario"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/estadoVacio"
+                layout="@layout/layout_empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </LinearLayout>

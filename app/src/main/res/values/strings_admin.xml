@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos del módulo Administrativo (ADM-01 a ADM-12) y del Perfil común (UX-E1). -->
+<resources>
+
+    <!-- ADM-01 Inicio -->
+    <string name="adm_hola">Hola, %1$s</string>
+    <string name="adm_ind_usuarios">Usuarios</string>
+    <string name="adm_ind_pendientes">Pendientes por aprobar</string>
+    <string name="adm_ind_grupos">Grupos activos</string>
+    <string name="adm_ind_tareas">Tareas publicadas</string>
+    <string name="graf_usuarios_rol">Usuarios por rol</string>
+    <string name="graf_tareas_tipo">Tareas por tipo</string>
+    <string name="graf_calificaciones">Calificaciones</string>
+    <string name="graf_estado_entregas">Estado de entregas</string>
+    <string name="graf_total">Total</string>
+    <string name="graf_sin_datos">Sin datos aún</string>
+    <string name="graf_pagina">Gráfica %1$d de %2$d</string>
+
+    <!-- ADM-02 / ADM-03 Usuarios -->
+    <string name="adm_usuarios_resumen">%1$d usuarios · %2$d pendientes</string>
+    <string name="adm_pestana_todos">Todos</string>
+    <string name="adm_pestana_pendientes_n">Pendientes  %1$d</string>
+    <string name="adm_filtro_todos">Todos</string>
+    <string name="adm_registrado_el">Registrado el %1$s</string>
+    <string name="adm_asignar_rol">Asignar rol</string>
+    <string name="adm_pendientes_nota">Al asignar un rol, la cuenta pasa a la pestaña Todos y el usuario recibe una notificación.</string>
+
+    <!-- ADM-04 / ADM-05 Detalle de usuario y cambiar rol -->
+    <string name="adm_info_cuenta">Información de cuenta</string>
+    <string name="adm_fecha_registro">Fecha de registro</string>
+    <string name="adm_foto_verificada">Foto verificada</string>
+    <string name="adm_ultimo_acceso">Último acceso</string>
+    <string name="adm_grupos_participa">Grupos donde participa</string>
+    <string name="adm_si">Sí</string>
+    <string name="adm_no">No</string>
+    <string name="adm_cambiar_rol">Cambiar rol</string>
+    <string name="adm_activar">Activar</string>
+    <string name="adm_cambiar_rol_de">Cambiar rol de %1$s</string>
+    <string name="adm_guardar">Guardar</string>
+    <string name="adm_rol_cambiado">Rol cambiado a %1$s</string>
+    <string name="adm_cuenta_activada">Cuenta activada</string>
+    <string name="adm_cuenta_desactivada">Cuenta desactivada</string>
+    <string name="adm_usuario_eliminado">Usuario eliminado</string>
+    <string name="adm_copiar_correo">Copiar correo</string>
+    <string name="adm_correo_copiado">Correo copiado</string>
+    <string name="adm_rol_administrativo">Administrativo</string>
+
+    <!-- ADM-06 / ADM-07 / ADM-08 Grupos -->
+    <string name="adm_grupos_resumen">%1$d grupos · %2$d activos</string>
+    <string name="adm_filtro_activos">Activos</string>
+    <string name="adm_filtro_desactivados">Desactivados</string>
+    <string name="adm_alumnos_docente">%1$s · %2$s</string>
+    <string name="adm_docente">Docente</string>
+    <string name="adm_codigo">Código</string>
+    <string name="adm_creado_el">Creado el</string>
+    <string name="adm_alumnos">Alumnos</string>
+    <string name="adm_tareas">Tareas</string>
+    <string name="adm_avisos">Avisos</string>
+    <string name="adm_miembros_n">Miembros (%1$d)</string>
+    <string name="adm_ver_todos">Ver todos</string>
+    <string name="adm_miembros">Miembros</string>
+    <string name="adm_miembros_subtitulo">%1$s · %2$s</string>
+    <string name="adm_buscar_alumno">Buscar alumno</string>
+    <string name="adm_matricula_n">Matrícula %1$s</string>
+    <string name="adm_grupo_activado">Grupo activado</string>
+    <string name="adm_grupo_desactivado">Grupo desactivado</string>
+    <string name="adm_grupo_eliminado">Grupo eliminado</string>
+
+    <!-- ADM-09 Perfil del alumno -->
+    <string name="adm_info_academica">Información académica</string>
+    <string name="adm_matricula">Matrícula</string>
+    <string name="adm_carrera">Carrera</string>
+    <string name="adm_semestre">Semestre</string>
+    <string name="adm_inscrita_el">Inscrito el</string>
+    <string name="adm_actividad_grupo">Actividad en el grupo</string>
+    <string name="adm_n_de_m">%1$d de %2$d</string>
+    <string name="adm_entregadas">Entregadas</string>
+    <string name="adm_calificadas">Calificadas</string>
+    <string name="adm_pendientes">Pendientes</string>
+
+    <!-- ADM-10 / ADM-11 Actividades -->
+    <string name="adm_actividades_resumen">%1$d tareas en todos los grupos</string>
+    <string name="adm_filtro_todas">Todas</string>
+    <string name="adm_filtro_en_curso">En curso</string>
+    <string name="adm_filtro_vencidas">Vencidas</string>
+    <string name="adm_filtro_completadas">Completadas</string>
+    <string name="adm_grupo_docente">%1$s · %2$s</string>
+    <string name="adm_datos_tarea">Datos de la tarea</string>
+    <string name="adm_bloque">Bloque</string>
+    <string name="adm_publicada_el">Publicada el</string>
+    <string name="adm_calificacion_max">Calificación máx.</string>
+    <string name="adm_puntos">%1$d puntos</string>
+    <string name="adm_progreso_entregas">Progreso de entregas</string>
+
+    <!-- Perfil común a los tres roles (UX-E1, UX-C2) -->
+    <string name="perfil_cambiar_foto">Cambiar foto</string>
+    <string name="perfil_eliminar_foto">Eliminar foto</string>
+    <string name="perfil_foto_subiendo">Subiendo tu foto…</string>
+    <string name="perfil_foto_lista">Foto de perfil actualizada</string>
+    <string name="perfil_foto_quitada">Foto de perfil eliminada</string>
+    <string name="perfil_foto_error">No pudimos guardar la foto. Revisa tu conexión e intenta de nuevo.</string>
+    <string name="perfil_tomar_foto">Tomar foto</string>
+    <string name="perfil_elegir_galeria">Elegir de galería</string>
+
+</resources>

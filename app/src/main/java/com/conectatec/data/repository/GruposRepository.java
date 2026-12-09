@@ -12,4 +12,12 @@ public interface GruposRepository {
     List<Miembro> getMiembros(int grupoId) throws Exception;
     AlumnoPerfil getAlumnoPerfil(int alumnoId, String nombre, String iniciales,
                                   String correo, String matricula) throws Exception;
+
+    default void crear(String nombre, String materia, String descripcion) throws Exception {
+        throw new UnsupportedOperationException();
+    }
+
+    default void publicarAviso(int grupoId, String texto) throws Exception {
+        throw new UnsupportedOperationException();
+    }
 }

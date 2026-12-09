@@ -1,5 +1,6 @@
 package com.conectatec.ui.docente.chat;
 
+import com.conectatec.ui.common.componentes.Esqueleto;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,35 +10,42 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.conectatec.R;
 import com.conectatec.data.model.Sala;
 import com.conectatec.databinding.FragmentDocenteChatBinding;
-import com.conectatec.ui.common.EntradaAnimator;
-import com.conectatec.ui.common.ScrollRevealAnimator;
+import com.conectatec.databinding.ItemSalaChatBinding;
 import com.conectatec.ui.common.UiState;
-import com.conectatec.ui.docente.chat.adapter.SalaDocenteAdapter;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.AdaptadorSimple;
+import com.conectatec.ui.common.componentes.Buscador;
+import com.conectatec.ui.common.componentes.ChipsFiltro;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstadoVacio;
+import com.conectatec.ui.common.componentes.FilaSala;
+import com.conectatec.ui.common.componentes.Margenes;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-15 Chat del Docente: salas de grupo y privadas con búsqueda y no leídos (UX-A5, UX-D6).
 @AndroidEntryPoint
 public class DocenteChatFragment extends Fragment {
 
+    private static final String[] TIPO_DE_CHIP = {null, "GRUPO", "PRIVADO"};
+
     private FragmentDocenteChatBinding binding;
-    private SalaDocenteAdapter adapter;
-    private ScrollRevealAnimator scrollRevealAnimator;
-    private DocenteChatViewModel viewModel;
+    private AdaptadorSimple<Sala, ItemSalaChatBinding> adaptador;
+    private final List<Sala> salas = new ArrayList<>();
+    private int chip = 0;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteChatBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -46,80 +54,63 @@ public class DocenteChatFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        setupRecyclerView();
-        setupChips();
-        scrollRevealAnimator = new ScrollRevealAnimator(binding.rvSalasChat);
+        Encabezado.principal(binding.encabezado, getString(R.string.nav_chat), null);
+        Margenes.sobreNavegacion(binding.scrollChat);
+        Buscador.configurar(binding.buscador, R.string.buscar_conversacion, texto -> mostrar());
+        ChipsFiltro.llenar(binding.chips.grupoChips, new String[]{getString(R.string.adm_filtro_todos),
+                getString(R.string.doc_filtro_grupos), getString(R.string.doc_filtro_privados)}, 0, i -> {
+            chip = i;
+            mostrar();
+        });
 
-        viewModel = new ViewModelProvider(this).get(DocenteChatViewModel.class);
-        observeViewModel();
+        adaptador = new AdaptadorSimple<>(ItemSalaChatBinding::inflate, (b, s, pos, total) ->
+                FilaSala.enlazar(b, s, pos == total - 1, v -> {
+                    Bundle args = new Bundle();
+                    args.putInt("salaId", s.id);
+                    args.putString("nombreSala", s.nombre);
+                    Navigation.findNavController(v).navigate(R.id.action_chat_to_conversacion, args);
+                }));
+        binding.listaSalas.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.listaSalas.setAdapter(adaptador);
+
+        DocenteChatViewModel viewModel = new ViewModelProvider(this).get(DocenteChatViewModel.class);
+        viewModel.getState().observe(getViewLifecycleOwner(), s -> {
+            Esqueleto.segun(binding.listaSalas, adaptador, s);
+            if (!(s instanceof UiState.Success)) return;
+            salas.clear();
+            salas.addAll(((UiState.Success<List<Sala>>) s).data);
+            mostrar();
+        });
         viewModel.cargarDatos();
-        EntradaAnimator.animar(
-            binding.headerChatDocente,
-            binding.scrollChipsChat,
-            binding.rvSalasChat
-        );
     }
 
-    private void setupRecyclerView() {
-        adapter = new SalaDocenteAdapter(sala -> {
-            NavController nav = NavHostFragment.findNavController(this);
-            Bundle args = new Bundle();
-            args.putInt("salaId", sala.id);
-            nav.navigate(R.id.action_chat_to_conversacion, args);
-        });
-        binding.rvSalasChat.setLayoutManager(new LinearLayoutManager(requireContext()));
-        binding.rvSalasChat.setAdapter(adapter);
-    }
+    private void mostrar() {
+        if (binding == null) return;
+        int sinLeer = 0;
+        for (Sala s : salas) sinLeer += s.noLeidos;
+        Encabezado.subtitulo(binding.encabezado, sinLeer > 0 ? getString(R.string.doc_sin_leer, sinLeer) : null);
 
-    private void observeViewModel() {
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            binding.progressBarSalas.setVisibility(
-                    state instanceof UiState.Loading ? View.VISIBLE : View.GONE);
-            if (state instanceof UiState.Success) {
-                List<Sala> salas = ((UiState.Success<List<Sala>>) state).data;
-                adapter.setLista(salas);
-                renderHeader();
-                toggleEmpty();
-                scrollRevealAnimator.triggerInicial();
-            } else if (state instanceof UiState.Error) {
-                Snackbar.make(binding.getRoot(),
-                        ((UiState.Error<?>) state).mensaje, Snackbar.LENGTH_LONG).show();
-            }
-        });
-    }
-
-    private void setupChips() {
-        binding.chipGroupChat.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty()) return;
-            int id = checkedIds.get(0);
-            if      (id == R.id.chipChatTodos)    adapter.setFiltroTipo(null);
-            else if (id == R.id.chipChatGrupos)   adapter.setFiltroTipo("GRUPO");
-            else if (id == R.id.chipChatPrivados) adapter.setFiltroTipo("PRIVADO");
-            toggleEmpty();
-            scrollRevealAnimator.triggerInicial();
-        });
-    }
-
-    private void renderHeader() {
-        int total = adapter.getTotalNoLeidos();
-        if (total > 0) {
-            binding.tvBadgeTotalNoLeidos.setVisibility(View.VISIBLE);
-            binding.tvBadgeTotalNoLeidos.setText(total + " no leídos");
-        } else {
-            binding.tvBadgeTotalNoLeidos.setVisibility(View.GONE);
+        String texto = Buscador.texto(binding.buscador).toLowerCase(Locale.ROOT);
+        List<Sala> lista = new ArrayList<>();
+        for (Sala s : salas) {
+            if (TIPO_DE_CHIP[chip] != null && !TIPO_DE_CHIP[chip].equals(s.tipo)) continue;
+            if (!texto.isEmpty() && !s.nombre.toLowerCase(Locale.ROOT).contains(texto)) continue;
+            lista.add(s);
         }
-    }
-
-    private void toggleEmpty() {
-        boolean empty = adapter.getItemCount() == 0;
-        binding.rvSalasChat.setVisibility(empty ? View.GONE : View.VISIBLE);
-        binding.emptyStateChat.getRoot().setVisibility(empty ? View.VISIBLE : View.GONE);
+        adaptador.setDatos(lista);
+        binding.tarjetaLista.setVisibility(lista.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!lista.isEmpty()) {
+            EstadoVacio.ocultar(binding.estadoVacio);
+        } else if (!texto.isEmpty()) {
+            EstadoVacio.sinResultados(binding.estadoVacio, Buscador.texto(binding.buscador));
+        } else {
+            EstadoVacio.mostrar(binding.estadoVacio, R.drawable.ic_empty_chat, getString(R.string.vacio_chat), null, null, null);
+        }
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        scrollRevealAnimator = null;
         binding = null;
     }
 }

@@ -1,53 +1,37 @@
 package com.conectatec.ui.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.navigation.NavController;
-import androidx.navigation.fragment.NavHostFragment;
 
-import com.conectatec.R;
 import com.conectatec.databinding.ActivityRegistroBinding;
+import com.conectatec.ui.common.componentes.Margenes;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/**
- * Activity contenedor del flujo de registro.
- * Solo maneja el NavHostFragment — toda la lógica
- * vive en RegistroViewModel compartido entre los fragments.
- */
+// Contenedor del registro (AUT-03 a AUT-07); los datos viven en RegistroViewModel.
 @AndroidEntryPoint
 public class RegistroActivity extends AppCompatActivity {
 
     private ActivityRegistroBinding binding;
-    private NavController navController;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         binding = ActivityRegistroBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        NavHostFragment navHost = (NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.navHostRegistro);
-
-        if (navHost != null) {
-            navController = navHost.getNavController();
-        }
+        Margenes.contenedorPantallas(binding.navHostRegistro);
     }
 
-    /**
-     * Llamado desde RegistroExitosoFragment para ir a WaitingApproval.
-     */
+    // Después de registrarse no se puede volver a Login ni al registro (UX-A7)
     public void irAEspera() {
-        startActivity(new android.content.Intent(this, WaitingApprovalActivity.class));
+        Intent intent = new Intent(this, WaitingApprovalActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
-        finish();
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        return navController.navigateUp() || super.onSupportNavigateUp();
     }
 
     @Override

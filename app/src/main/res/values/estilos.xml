@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sistema de diseño ConectaTec: tipografía y componentes según el documento UX (UX-B9 a UX-B16). -->
+<resources>
+
+    <!-- ===== Tipografía (UX-B9) ===== -->
+
+    <style name="TextAppearance.ConectaTec.TituloPrincipal" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">@dimen/texto_titulo_principal</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.TituloInterno" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/texto_titulo_interno</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.TituloSeccion" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/texto_titulo_seccion</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.Cuerpo" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/texto_cuerpo</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.CuerpoSecundario" parent="TextAppearance.ConectaTec.Cuerpo">
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.Secundario" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/texto_secundario</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.Etiqueta" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">@dimen/texto_secundario</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <!-- Título de sección en mayúsculas: PREFERENCIAS, TIPO, VISTA PREVIA -->
+    <style name="TextAppearance.ConectaTec.EtiquetaSeccion" parent="TextAppearance.ConectaTec.Etiqueta">
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.Boton" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textSize">@dimen/texto_cuerpo</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.ConectaTec.Indicador" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">@dimen/texto_indicador</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <!-- Código de grupo TC-XXXX -->
+    <style name="TextAppearance.ConectaTec.Codigo" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/texto_codigo</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="fontFamily">monospace</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <!-- ===== Botones (UX-B11) ===== -->
+
+    <style name="Widget.ConectaTec.Boton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/alto_boton</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/esquina_boton</item>
+        <item name="backgroundTint">@color/boton_primario_fondo</item>
+        <item name="android:textColor">@color/boton_primario_texto</item>
+        <item name="iconTint">@color/boton_primario_texto</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">@dimen/icono_tipo</item>
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+        <item name="rippleColor">@color/pulsacion</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Boton.Destructivo">
+        <item name="backgroundTint">@color/boton_destructivo_fondo</item>
+        <item name="icon">@drawable/ic_eliminar</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Boton.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/alto_boton_secundario</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/esquina_boton</item>
+        <item name="strokeColor">@color/texto_enlace</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/texto_enlace</item>
+        <item name="iconTint">@color/texto_enlace</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">@dimen/icono_tipo</item>
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+    </style>
+
+    <!-- Secundario en color de error: Desactivar cuenta o grupo -->
+    <style name="Widget.ConectaTec.Boton.SecundarioError" parent="Widget.ConectaTec.Boton.Secundario">
+        <item name="strokeColor">@color/colorError</item>
+        <item name="android:textColor">@color/colorError</item>
+        <item name="iconTint">@color/colorError</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Boton.Texto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/area_tactil</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textColor">@color/texto_enlace</item>
+        <item name="iconTint">@color/texto_enlace</item>
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+    </style>
+
+    <!-- Acción destructiva dentro de un diálogo: botón de texto en color de error -->
+    <style name="Widget.ConectaTec.Boton.TextoError" parent="Widget.ConectaTec.Boton.Texto">
+        <item name="android:textColor">@color/colorError</item>
+    </style>
+
+    <!-- Botón de ícono: área circular de 48 dp con ícono de 24 dp (UX-B11, UX-F2) -->
+    <style name="Widget.ConectaTec.BotonIcono" parent="Widget.Material3.Button.IconButton">
+        <item name="android:minWidth">@dimen/area_tactil</item>
+        <item name="android:minHeight">@dimen/area_tactil</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="iconSize">@dimen/icono</item>
+        <item name="iconTint">@color/colorOnSurface</item>
+        <item name="iconPadding">0dp</item>
+        <item name="rippleColor">@color/pulsacion</item>
+    </style>
+
+    <style name="Widget.ConectaTec.FAB" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/colorPrimary</item>
+        <item name="tint">@color/colorOnPrimary</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.ConectaTec.FAB</item>
+        <item name="srcCompat">@drawable/ic_agregar</item>
+    </style>
+
+    <style name="ShapeAppearance.ConectaTec.FAB" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- ===== Tarjetas (UX-B13) ===== -->
+
+    <style name="Widget.ConectaTec.Tarjeta" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/colorSurface</item>
+        <item name="cardCornerRadius">@dimen/esquina_tarjeta</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/colorBorder</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/pulsacion</item>
+    </style>
+
+    <!-- Tarjeta de acceso directo con fondo primario (Nueva tarea) -->
+    <style name="Widget.ConectaTec.Tarjeta.Primaria">
+        <item name="cardBackgroundColor">@color/colorPrimary</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- ===== Campos de texto (UX-B12) ===== -->
+
+    <style name="Widget.ConectaTec.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/colorSurfaceVariant</item>
+        <item name="boxStrokeColor">@color/campo_borde</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeErrorColor">@color/colorError</item>
+        <item name="boxCornerRadiusTopStart">@dimen/esquina_campo</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/esquina_campo</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/esquina_campo</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/esquina_campo</item>
+        <item name="hintTextColor">@color/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">@color/colorOnSurfaceVariant</item>
+        <item name="startIconTint">@color/colorOnSurfaceVariant</item>
+        <item name="endIconTint">@color/colorOnSurfaceVariant</item>
+        <item name="errorTextColor">@color/colorError</item>
+        <item name="errorIconTint">@color/colorError</item>
+        <item name="errorIconDrawable">@drawable/ic_error</item>
+        <item name="helperTextTextColor">@color/colorOnSurfaceVariant</item>
+        <item name="counterTextColor">@color/colorOnSurfaceVariant</item>
+        <item name="materialThemeOverlay">@style/ThemeOverlay.ConectaTec.Campo</item>
+    </style>
+
+    <style name="ThemeOverlay.ConectaTec.Campo" parent="">
+        <item name="editTextStyle">@style/Widget.ConectaTec.Campo.Texto</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Campo.Texto" parent="Widget.Material3.TextInputEditText.OutlinedBox">
+        <item name="android:textSize">@dimen/texto_campo</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <!-- ===== Chips ===== -->
+
+    <!-- Chip de filtro de selección única (UX-A5) -->
+    <style name="Widget.ConectaTec.ChipFiltro" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">@dimen/alto_chip_filtro</item>
+        <item name="chipCornerRadius">@dimen/esquina_chip_filtro</item>
+        <item name="chipBackgroundColor">@color/chip_filtro_fondo</item>
+        <item name="chipStrokeColor">@color/chip_filtro_borde</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="android:textColor">@color/chip_filtro_texto</item>
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+        <item name="checkedIcon">@drawable/ic_check</item>
+        <item name="checkedIconTint">@color/colorOnPrimary</item>
+        <item name="checkedIconVisible">true</item>
+        <item name="chipIconTint">@color/chip_filtro_texto</item>
+        <item name="chipIconSize">@dimen/icono_tipo</item>
+        <item name="rippleColor">@color/pulsacion</item>
+        <item name="ensureMinTouchTargetSize">true</item>
+    </style>
+
+    <!-- Chip de filtro con ícono propio (tipo de tarea): sin palomita, el ícono indica la selección -->
+    <style name="Widget.ConectaTec.ChipFiltro.ConIcono">
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">true</item>
+    </style>
+
+    <!-- Chip de estado relleno (UX-B5); el color se pone con backgroundTint desde EstilosChip -->
+    <style name="Widget.ConectaTec.ChipEstado" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/alto_chip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:background">@drawable/bg_chip_estado</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">@dimen/texto_secundario</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Chip de rol delineado (UX-B6); borde y texto del color del rol -->
+    <style name="Widget.ConectaTec.ChipRol" parent="Widget.ConectaTec.ChipEstado">
+        <item name="android:background">@drawable/bg_chip_rol</item>
+    </style>
+
+    <!-- ===== Avatar con iniciales (UX-C2) ===== -->
+
+    <style name="Widget.ConectaTec.Avatar" parent="">
+        <item name="android:layout_width">@dimen/avatar_lista</item>
+        <item name="android:layout_height">@dimen/avatar_lista</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_avatar_iniciales</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Foto de perfil circular (UX-C2) -->
+    <style name="ShapeAppearance.ConectaTec.Circulo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- ===== Hoja inferior, diálogo y Snackbar (UX-B14, UX-B15) ===== -->
+
+    <style name="ThemeOverlay.ConectaTec.HojaInferior" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.ConectaTec.HojaInferior</item>
+    </style>
+
+    <style name="Widget.ConectaTec.HojaInferior" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.ConectaTec.HojaInferior</item>
+    </style>
+
+    <style name="ShapeAppearance.ConectaTec.HojaInferior" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">@dimen/esquina_hoja</item>
+        <item name="cornerSizeTopRight">@dimen/esquina_hoja</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="ThemeOverlay.ConectaTec.Dialogo" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.ConectaTec.Dialogo</item>
+        <item name="colorSurfaceContainerHigh">@color/colorSurface</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/ConectaTec.Dialogo.Titulo</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/ConectaTec.Dialogo.Texto</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.ConectaTec.Boton.Texto</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.ConectaTec.Boton.Texto</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.ConectaTec.Boton.Texto</item>
+        <item name="android:backgroundDimAmount">0.5</item>
+    </style>
+
+    <!-- Diálogo cuya acción es destructiva: el botón positivo va en color de error -->
+    <style name="ThemeOverlay.ConectaTec.Dialogo.Destructivo">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.ConectaTec.Boton.TextoError</item>
+    </style>
+
+    <style name="ShapeAppearance.ConectaTec.Dialogo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/esquina_dialogo</item>
+    </style>
+
+    <style name="ConectaTec.Dialogo.Titulo" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.TituloInterno</item>
+        <item name="android:textColor">@color/colorOnSurface</item>
+    </style>
+
+    <style name="ConectaTec.Dialogo.Texto" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.CuerpoSecundario</item>
+        <item name="android:textColor">@color/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Snackbar" parent="Widget.Material3.Snackbar">
+        <item name="backgroundTint">@color/colorSnackbarFondo</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.ConectaTec.Snackbar</item>
+        <item name="android:layout_marginStart">@dimen/margen_pantalla</item>
+        <item name="android:layout_marginEnd">@dimen/margen_pantalla</item>
+    </style>
+
+    <style name="ShapeAppearance.ConectaTec.Snackbar" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Snackbar.Texto" parent="Widget.Material3.Snackbar.TextView">
+        <item name="android:textColor">@color/colorSnackbarTexto</item>
+        <item name="android:textSize">@dimen/texto_cuerpo</item>
+        <item name="android:maxLines">2</item>
+    </style>
+
+    <style name="Widget.ConectaTec.Snackbar.Accion" parent="Widget.Material3.Button.TextButton.Snackbar">
+        <item name="android:textColor">@color/colorSnackbarAccion</item>
+        <item name="android:textAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+    </style>
+
+    <!-- Pestañas (Usuarios: Todos / Pendientes) -->
+    <style name="Widget.ConectaTec.Pestanas" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="tabIndicatorColor">@color/colorPrimary</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabSelectedTextColor">@color/colorLink</item>
+        <item name="tabTextColor">@color/colorOnSurfaceVariant</item>
+        <item name="tabTextAppearance">@style/TextAppearance.ConectaTec.Boton</item>
+        <item name="tabRippleColor">@color/pulsacion</item>
+    </style>
+
+</resources>

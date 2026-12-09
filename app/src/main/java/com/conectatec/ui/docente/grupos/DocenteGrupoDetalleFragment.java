@@ -1,62 +1,52 @@
 package com.conectatec.ui.docente.grupos;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.Typeface;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
+import androidx.annotation.StringRes;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 import com.conectatec.R;
 import com.conectatec.data.model.Grupo;
+import com.conectatec.data.model.Miembro;
+import com.conectatec.databinding.DialogoAvisoBinding;
 import com.conectatec.databinding.FragmentDocenteGrupoDetalleBinding;
-import com.conectatec.ui.common.EntradaAnimator;
+import com.conectatec.databinding.ItemMiembroBreveBinding;
+import com.conectatec.databinding.ItemMiniDatoBinding;
 import com.conectatec.ui.common.UiState;
-import com.google.android.material.snackbar.Snackbar;
+import com.conectatec.ui.common.componentes.Avatar;
+import com.conectatec.ui.common.componentes.Avisos;
+import com.conectatec.ui.common.componentes.Encabezado;
+import com.conectatec.ui.common.componentes.EstilosChip;
+import com.conectatec.ui.common.componentes.Margenes;
+import com.conectatec.ui.common.componentes.Portapapeles;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+// DOC-04 Detalle de grupo: código con Copiar y accesos a Miembros, Bloques, Aviso y QR (UX-C5, UX-A4).
 @AndroidEntryPoint
 public class DocenteGrupoDetalleFragment extends Fragment {
 
-    private static final String[][] MIEMBROS_PREVIEW = {
-            {"Ana García", "Laura Méndez", "Carlos Torres"},
-            {"Pedro Ruiz", "María López", "Jorge Sánchez"},
-            {"Sofía Castro", "Luis Herrera", "Elena Vargas"}
-    };
+    @javax.inject.Inject com.conectatec.data.repository.GruposRepository gruposRepository;
 
-    private static final String[][] AVISOS_PREVIEW = {
-            {"Cambio de horario – Lunes 8:00 a 9:00", "Material adicional en Classroom"},
-            {"Examen parcial el viernes", "Revisar capítulos 5 y 6"},
-            {"Entrega del proyecto final – 30/05", "No habrá clase el jueves"}
-    };
-
-    private static final int[] TOTAL_TAREAS = {5, 4, 3};
+    private static final int MIEMBROS_VISTA_PREVIA = 3;
 
     private FragmentDocenteGrupoDetalleBinding binding;
-    private DocenteGrupoDetalleViewModel viewModel;
     private int grupoId;
-    private Grupo grupoActual;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             @Nullable ViewGroup container,
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         binding = FragmentDocenteGrupoDetalleBinding.inflate(inflater, container, false);
         return binding.getRoot();
@@ -65,218 +55,95 @@ public class DocenteGrupoDetalleFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        grupoId = getArguments() != null ? getArguments().getInt("grupoId", 1) : 1;
-        viewModel = new ViewModelProvider(this).get(DocenteGrupoDetalleViewModel.class);
-        observeViewModel();
-        viewModel.cargarDetalle(grupoId);
-        setupListeners();
+        grupoId = getArguments() == null ? 0 : getArguments().getInt("grupoId");
+        Encabezado.interno(binding.encabezado, "", getString(R.string.nav_grupos),
+                v -> Navigation.findNavController(v).navigateUp());
+        Margenes.sobreNavegacion(binding.scrollGrupo);
+
+        Bundle args = new Bundle();
+        args.putInt("grupoId", grupoId);
+        acceso(binding.accesoMiembros, R.drawable.ic_users, R.string.doc_acceso_miembros,
+                v -> Navigation.findNavController(v).navigate(R.id.action_grupo_detalle_to_miembros, args));
+        acceso(binding.accesoBloques, R.drawable.ic_clipboard, R.string.doc_acceso_bloques,
+                v -> Navigation.findNavController(v).navigate(R.id.action_grupo_detalle_to_tareas_grupo, args));
+        acceso(binding.accesoAviso, R.drawable.ic_megafono, R.string.doc_acceso_aviso, v -> publicarAviso());
+        binding.btnVerTodos.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.action_grupo_detalle_to_miembros, args));
+
+        DocenteGrupoDetalleViewModel grupoVm = new ViewModelProvider(this).get(DocenteGrupoDetalleViewModel.class);
+        grupoVm.getState().observe(getViewLifecycleOwner(), estado -> {
+            if (estado instanceof UiState.Success) mostrarGrupo(((UiState.Success<Grupo>) estado).data);
+        });
+        grupoVm.cargarDetalle(grupoId);
+
+        DocenteMiembrosViewModel miembrosVm = new ViewModelProvider(this).get(DocenteMiembrosViewModel.class);
+        miembrosVm.getState().observe(getViewLifecycleOwner(), estado -> {
+            if (estado instanceof UiState.Success) mostrarMiembros(((UiState.Success<List<Miembro>>) estado).data);
+        });
+        miembrosVm.cargarMiembros(grupoId);
     }
 
-    private void observeViewModel() {
-        viewModel.getState().observe(getViewLifecycleOwner(), state -> {
-            if (state instanceof UiState.Success) {
-                Grupo grupo = ((UiState.Success<Grupo>) state).data;
-                poblarVistas(grupo);
-            } else if (state instanceof UiState.Error) {
-                Snackbar.make(binding.getRoot(),
-                        ((UiState.Error<?>) state).mensaje, Snackbar.LENGTH_LONG).show();
-            }
+    private void mostrarGrupo(Grupo g) {
+        if (binding == null) return;
+        Encabezado.interno(binding.encabezado, g.nombre, getString(R.string.nav_grupos),
+                v -> Navigation.findNavController(v).navigateUp());
+        binding.tvMateria.setText(g.materia);
+        EstilosChip.estado(binding.chipEstado, g.activo ? "ACTIVO" : "INACTIVO");
+        binding.tvCodigoUnion.setText(g.codigoUnion);
+        binding.btnCopiar.setOnClickListener(v ->
+                Portapapeles.copiar(binding.getRoot(), g.codigoUnion, getString(R.string.snack_codigo_copiado)));
+        binding.tvResumen.setText(getString(R.string.doc_resumen_grupo,
+                getResources().getQuantityString(R.plurals.plural_alumnos, g.totalAlumnos, g.totalAlumnos),
+                getResources().getQuantityString(R.plurals.plural_tareas, g.totalTareas, g.totalTareas),
+                g.fechaCreacion));
+
+        acceso(binding.accesoQr, R.drawable.ic_qr, R.string.doc_acceso_qr, v -> {
+            Bundle qr = new Bundle();
+            qr.putInt("grupoId", g.id);
+            qr.putString("codigoUnion", g.codigoUnion);
+            qr.putString("nombreGrupo", g.nombre);
+            qr.putString("materiaGrupo", g.materia);
+            qr.putInt("totalAlumnos", g.totalAlumnos);
+            qr.putString("fechaCreacion", g.fechaCreacion);
+            Navigation.findNavController(v).navigate(R.id.action_grupo_detalle_to_qr, qr);
         });
     }
 
-    private void poblarVistas(Grupo grupo) {
-        grupoActual = grupo;
-        binding.tvInicialesHeroGrupo.setText(iniciales(grupo.nombre));
-        binding.tvNombreHeroGrupo.setText(grupo.nombre);
-        binding.tvMateriaHeroGrupo.setText(grupo.materia);
-        binding.tvCodigoHeroGrupo.setText(grupo.codigoUnion);
-        binding.tvFechaHeroGrupo.setText("Desde " + grupo.fechaCreacion);
-        binding.tvAlumnosHeroNum.setText(String.valueOf(grupo.totalAlumnos));
-
-        int idx = Math.max(0, Math.min(grupoId - 1, TOTAL_TAREAS.length - 1));
-        binding.tvTareasHeroNum.setText(String.valueOf(TOTAL_TAREAS[idx]));
-        cargarMiembrosPreview(MIEMBROS_PREVIEW[idx]);
-        cargarAvisosPreview(AVISOS_PREVIEW[idx]);
-        EntradaAnimator.animar(
-            binding.cardHeroGrupo,
-            binding.cardAccionesRapidas,
-            binding.cardMiembrosGrupo,
-            binding.cardAvisosGrupo
-        );
-    }
-
-    private void cargarMiembrosPreview(String[] nombres) {
-        binding.containerMiembrosGrupoDocente.removeAllViews();
-        for (int i = 0; i < nombres.length; i++) {
-            if (i > 0) {
-                View div = new View(requireContext());
-                LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(1));
-                dp.setMargins(dpToPx(52), dpToPx(8), 0, dpToPx(8));
-                div.setLayoutParams(dp);
-                div.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorDivider));
-                binding.containerMiembrosGrupoDocente.addView(div);
-            }
-
-            String nombre = nombres[i];
-            LinearLayout row = new LinearLayout(requireContext());
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dpToPx(4), 0, dpToPx(4));
-            row.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
-
-            FrameLayout frame = new FrameLayout(requireContext());
-            int size = dpToPx(40);
-            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(size, size);
-            fp.setMarginEnd(dpToPx(12));
-            frame.setLayoutParams(fp);
-            frame.setBackgroundResource(R.drawable.bg_avatar_placeholder);
-
-            TextView tvInic = new TextView(requireContext());
-            FrameLayout.LayoutParams ip = new FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.WRAP_CONTENT,
-                    FrameLayout.LayoutParams.WRAP_CONTENT);
-            ip.gravity = Gravity.CENTER;
-            tvInic.setLayoutParams(ip);
-            tvInic.setText(iniciales(nombre));
-            tvInic.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorOnSurface));
-            tvInic.setTextSize(11f);
-            tvInic.setTypeface(null, Typeface.BOLD);
-            frame.addView(tvInic);
-            row.addView(frame);
-
-            LinearLayout nameCol = new LinearLayout(requireContext());
-            nameCol.setOrientation(LinearLayout.VERTICAL);
-            nameCol.setLayoutParams(new LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-            TextView tvName = new TextView(requireContext());
-            tvName.setText(nombre);
-            tvName.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorOnSurface));
-            tvName.setTextSize(13f);
-            tvName.setTypeface(null, Typeface.BOLD);
-            nameCol.addView(tvName);
-
-            TextView tvRol = new TextView(requireContext());
-            tvRol.setText("Alumno");
-            tvRol.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorOnSurfaceVariant));
-            tvRol.setTextSize(11f);
-            nameCol.addView(tvRol);
-
-            row.addView(nameCol);
-            binding.containerMiembrosGrupoDocente.addView(row);
+    private void mostrarMiembros(List<Miembro> miembros) {
+        if (binding == null) return;
+        binding.contenedorMiembros.removeAllViews();
+        for (int i = 0; i < Math.min(MIEMBROS_VISTA_PREVIA, miembros.size()); i++) {
+            ItemMiembroBreveBinding fila = ItemMiembroBreveBinding.inflate(getLayoutInflater(),
+                    binding.contenedorMiembros, false);
+            Avatar.aplicar(fila.tvAvatar, miembros.get(i).nombre, miembros.get(i).id);
+            fila.tvNombre.setText(miembros.get(i).nombre);
+            binding.contenedorMiembros.addView(fila.getRoot());
         }
     }
 
-    private void cargarAvisosPreview(String[] avisos) {
-        binding.containerAvisosGrupoDocente.removeAllViews();
-        for (int i = 0; i < avisos.length; i++) {
-            if (i > 0) {
-                View div = new View(requireContext());
-                LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, dpToPx(1));
-                dp.setMargins(dpToPx(30), dpToPx(8), 0, dpToPx(8));
-                div.setLayoutParams(dp);
-                div.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.colorDivider));
-                binding.containerAvisosGrupoDocente.addView(div);
-            }
-
-            String aviso = avisos[i];
-            LinearLayout row = new LinearLayout(requireContext());
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, dpToPx(4), 0, dpToPx(4));
-            row.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT));
-
-            ImageView icon = new ImageView(requireContext());
-            int iconSize = dpToPx(18);
-            LinearLayout.LayoutParams iconP = new LinearLayout.LayoutParams(iconSize, iconSize);
-            iconP.setMarginEnd(dpToPx(10));
-            icon.setLayoutParams(iconP);
-            icon.setImageResource(R.drawable.ic_info);
-            icon.setColorFilter(ContextCompat.getColor(requireContext(), R.color.colorPrimary),
-                    PorterDuff.Mode.SRC_IN);
-            row.addView(icon);
-
-            TextView tvAviso = new TextView(requireContext());
-            tvAviso.setText(aviso);
-            tvAviso.setTextColor(ContextCompat.getColor(requireContext(), R.color.colorOnSurface));
-            tvAviso.setTextSize(13f);
-            tvAviso.setLayoutParams(new LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-            row.addView(tvAviso);
-
-            binding.containerAvisosGrupoDocente.addView(row);
-        }
+    // Acceso con ícono y etiqueta clara en una tarjeta tocable (UX-A4)
+    private void acceso(ItemMiniDatoBinding b, @DrawableRes int icono, @StringRes int etiqueta, View.OnClickListener alTocar) {
+        b.ivIcono.setImageResource(icono);
+        b.tvNumero.setVisibility(View.GONE);
+        b.tvEtiqueta.setText(etiqueta);
+        b.getRoot().setContentDescription(getString(etiqueta));
+        b.getRoot().setOnClickListener(alTocar);
     }
 
-    private void setupListeners() {
-        binding.btnBackDetalleGrupo.setOnClickListener(v ->
-                Navigation.findNavController(v).navigateUp());
-
-        binding.btnCopiarCodigo.setOnClickListener(v -> copiarCodigo());
-
-        binding.btnVerQrGrupo.setOnClickListener(v -> navegarQr(v));
-
-        binding.btnVerMiembrosGrupo.setOnClickListener(v -> navegarMiembros(v));
-        binding.tvVerTodosMiembrosDocente.setOnClickListener(v -> navegarMiembros(v));
-
-        binding.btnVerTareasGrupo.setOnClickListener(v -> {
-            Bundle args = new Bundle();
-            args.putInt("grupoId", grupoId);
-            Navigation.findNavController(v)
-                    .navigate(R.id.action_grupo_detalle_to_tareas_grupo, args);
-        });
-
-        binding.btnPublicarAviso.setOnClickListener(v ->
-                Snackbar.make(binding.getRoot(),
-                        "Función próximamente disponible", Snackbar.LENGTH_SHORT).show());
-    }
-
-    private void copiarCodigo() {
-        if (grupoActual == null) return;
-        ClipboardManager cm = (ClipboardManager)
-                requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cm != null) {
-            cm.setPrimaryClip(ClipData.newPlainText("Código", grupoActual.codigoUnion));
-            Snackbar.make(binding.getRoot(), "Código copiado", Snackbar.LENGTH_SHORT).show();
-        }
-    }
-
-    private void navegarQr(View v) {
-        if (grupoActual == null) return;
-        Bundle args = new Bundle();
-        args.putInt("grupoId", grupoId);
-        args.putString("codigoUnion",  grupoActual.codigoUnion);
-        args.putString("nombreGrupo",  grupoActual.nombre);
-        args.putString("materiaGrupo", grupoActual.materia);
-        args.putInt("totalAlumnos",    grupoActual.totalAlumnos);
-        args.putString("fechaCreacion", grupoActual.fechaCreacion);
-        Navigation.findNavController(v).navigate(R.id.action_grupo_detalle_to_qr, args);
-    }
-
-    private void navegarMiembros(View v) {
-        Bundle args = new Bundle();
-        args.putInt("grupoId", grupoId);
-        Navigation.findNavController(v)
-                .navigate(R.id.action_grupo_detalle_to_miembros, args);
-    }
-
-    private int dpToPx(int dp) {
-        return Math.round(dp * getResources().getDisplayMetrics().density);
-    }
-
-    private String iniciales(String nombre) {
-        String[] partes = nombre.trim().split("\\s+");
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < Math.min(2, partes.length); i++) {
-            if (!partes[i].isEmpty()) sb.append(partes[i].charAt(0));
-        }
-        return sb.toString().toUpperCase();
+    // Aviso para el grupo en un diálogo de varias líneas
+    private void publicarAviso() {
+        DialogoAvisoBinding campo = DialogoAvisoBinding.inflate(getLayoutInflater());
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.doc_publicar_aviso)
+                .setView(campo.getRoot())
+                .setNegativeButton(R.string.accion_cancelar, null)
+                .setPositiveButton(R.string.doc_publicar, (d, w) -> {
+                    if (campo.etAviso.getText() == null || campo.etAviso.getText().toString().trim().isEmpty()) return;
+                    String texto = campo.etAviso.getText().toString().trim();
+                    com.conectatec.ui.common.Envio.enviar(this, null, () -> gruposRepository.publicarAviso(grupoId, texto),
+                            () -> Avisos.mostrar(binding.getRoot(), getString(R.string.doc_aviso_publicado)));
+                })
+                .show();
     }
 
     @Override

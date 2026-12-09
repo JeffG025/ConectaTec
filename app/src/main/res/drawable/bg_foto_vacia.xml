@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Círculo de vista previa vacío con borde punteado de 2 dp (UX-C1). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/colorSurfaceVariant" />
+    <stroke android:width="2dp" android:color="@color/colorOnSurfaceVariant"
+        android:dashWidth="6dp" android:dashGap="4dp" />
+</shape>

@@ -10,7 +10,22 @@
     <fragment
         android:id="@+id/estudianteDashboardFragment"
         android:name="com.conectatec.ui.estudiante.dashboard.EstudianteDashboardFragment"
-        android:label="@string/title_estudiante_dashboard" />
+        android:label="@string/title_estudiante_dashboard" >
+        <action
+            android:id="@+id/action_dashboard_to_tarea_detalle"
+            app:destination="@id/estudianteTareaDetalleFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_dashboard_to_escanear_qr"
+            app:destination="@id/estudianteEscanearQrFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
 
     <!-- 1 · Grupos -->
     <fragment
@@ -139,6 +154,14 @@
             android:name="tareaId"
             app:argType="integer"
             android:defaultValue="0" />
+        <argument
+            android:name="tituloTarea"
+            app:argType="string"
+            android:defaultValue="" />
+        <argument
+            android:name="fechaVence"
+            app:argType="string"
+            android:defaultValue="" />
     </fragment>
 
     <!-- ───────────── Sub-destinos: Chat ───────────── -->
@@ -154,6 +177,14 @@
             android:name="nombreSala"
             app:argType="string"
             android:defaultValue="" />
+        <argument
+            android:name="grupo"
+            app:argType="boolean"
+            android:defaultValue="false" />
+        <argument
+            android:name="miembros"
+            app:argType="integer"
+            android:defaultValue="0" />
     </fragment>
 
 </navigation>
